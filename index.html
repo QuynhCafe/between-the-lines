@@ -4209,6 +4209,7 @@ var views = {};
     var to = idx + dir;
     if (to < 0 || to >= POEMS.length) return;
     busy = true;
+    solStop();
     var out = stage.querySelector('.leaf'),
         inc = document.createElement('div');
     inc.className = 'leaf in';
