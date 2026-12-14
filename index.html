@@ -4113,6 +4113,27 @@ var views = {};
       fk = c01((fall - it.fd) / (1 - it.fd));
       fe = Math.pow(fk, 1.5);
       var drift = Math.min(1, fk * 2.6);
+      if (it.conv){
+        var cv = it.conv, ttc = cv.tt;
+        var g2 = c01((gath - ttc.d) / (1 - ttc.d));
+        var ge2 = 1 - Math.pow(1 - g2, 3);
+        var A = (base + amp) * km, sc = 1;
+        if (t < cv.tg){
+          x = cv.x0; y = cv.y0; rot = cv.rot0; op = A;
+        } else {
+          var trav = smooth(Math.min(1, ge2 / 0.85));
+          var tx2 = ttc.x + ttc.ox * (1 - ge2);
+          var ty2 = ttc.y + ttc.oy * (1 - ge2);
+          x = cv.x0 + (tx2 - cv.x0) * trav;
+          y = cv.y0 + (ty2 - cv.y0) * trav;
+          rot = cv.rot0 + (ttc.rot * (1 - ge2) - cv.rot0) * trav;
+          op = A * (1 - ge2);
+          sc = 1 + (cv.scale - 1) * trav;
+        }
+        it.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+        it.el.style.opacity = (op * ent).toFixed(3);
+        continue;
+      }
       x = sx + it.dx * drift;
       y = sy + it.dy * fe;
       op = (base + amp * e) * km * (1 - smooth(c01((fk - 0.25) / 0.75)));
@@ -4235,6 +4256,41 @@ var views = {};
       w.dy = H * (1.10 + Math.random() * 0.30) - w.y1;
       w.frot = Math.random() * 34 - 17;
       w.fd = Math.pow(Math.random(), 1.6) * 0.65;
+    }
+
+    /* --- handover: chosen letters stop falling, fly into the title, swap with its spans --- */
+    var navR = 0;
+    var shel = document.querySelectorAll('.shelves .shelf');
+    for (var si = 0; si < shel.length; si++){
+      var sr = shel[si].getBoundingClientRect();
+      if (sr.right > navR) navR = sr.right;
+    }
+    if (mob){
+      for (var cl = 0; cl < words.length; cl++){
+        var wcl = words[cl], lim = navR + 8 - wcl.x1;
+        if (wcl.dx < lim) wcl.dx = lim;
+      }
+    }
+    var usedW = [];
+    for (var ti = 0; ti < title.length; ti++){
+      var want = title[ti].el.textContent, best = -1, bestScore = 1e9;
+      var wantFd = 0.05 + (ti / Math.max(1, title.length - 1)) * 0.55;
+      for (var wi = 0; wi < words.length; wi++){
+        if (usedW[wi]) continue;
+        var wq = words[wi];
+        var score = (wq.el.textContent === want ? 0 : 10) + Math.abs(wq.fd - wantFd);
+        if (score < bestScore){ bestScore = score; best = wi; }
+      }
+      if (best < 0) continue;
+      usedW[best] = 1;
+      var cw = words[best], ttc0 = title[ti];
+      var tg = TSTART + ttc0.d * (TEND - TSTART);
+      var fkAt = c01((((tg - HOLD) / (FALL - HOLD)) - cw.fd) / (1 - cw.fd));
+      cw.conv = {tt: ttc0, tg: tg, scale: tfs / fs,
+                 x0: cw.x1 + cw.dx * Math.min(1, fkAt * 2.6),
+                 y0: cw.y1 + cw.dy * Math.pow(fkAt, 1.5),
+                 rot0: cw.frot * fkAt};
+      cw.el.style.transformOrigin = '0 0';
     }
 
     built = true;
