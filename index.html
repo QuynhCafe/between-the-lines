@@ -63,8 +63,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 /* ---------- companions ---------- */
 .mates{margin:clamp(70px,14vh,150px) 0 0}
 .mates .mono{color:var(--sepia-2)}
-.mates-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:clamp(14px,1.8vw,26px) clamp(10px,1.5vw,24px);margin-top:clamp(16px,2.4vh,28px)}
-.ph-empty{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;border:.75px dashed var(--line2);color:var(--sepia);font-size:9px;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
+.mates-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3.4vw,44px) clamp(18px,2.4vw,34px);margin-top:clamp(16px,2.4vh,28px)}
+.ph-empty{display:flex;align-items:center;justify-content:center;text-align:center;height:104px;border:.75px dashed var(--line2);border-radius:2px;color:var(--sepia);font-size:9px;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
 .mf-img-empty{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;aspect-ratio:4/5;border:.75px dashed var(--line2);color:var(--sepia);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .mate{min-width:0}
 .mate{cursor:pointer}
@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .lnk:hover{color:var(--moss);border-color:var(--moss)}
 @media (max-width:720px){
   .mates{margin-top:clamp(54px,10vh,90px)}
-  .mates-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+  .mates-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
   .mate .n{font-size:13px}
   .mate .g{font-size:12px}
   .doc-inner{padding-top:9vh;padding-bottom:30vh}
@@ -380,6 +380,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .sol[aria-pressed="true"] svg .head{fill:currentColor}
 @keyframes solpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 
+@media (max-width:900px){
+  .mates-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width:720px){
   body[data-view^="tap-"] .sol-stack{opacity:0;pointer-events:none}
   .sol-stack{right:18px;top:16px}
