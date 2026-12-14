@@ -4496,7 +4496,8 @@ var views = {};
       shelfC.push((rb0.top + rb0.bottom) / 2 - (layer.getBoundingClientRect().top));
       if (rb0.right > shelfR) shelfR = rb0.right;
     }
-    var bx = mob ? (shelfR + 42) : W * 0.60;
+    var shelfR0 = shelvesAll.length ? (shelvesAll[0].getBoundingClientRect().right - ox) : shelfR;
+    var bx = mob ? (shelfR0 + 42) : W * 0.60;
     var by = (shelfC[0] || H * 0.5) - 2 * lh;
 
     var probe = document.createElement('div');
@@ -4511,7 +4512,7 @@ var views = {};
     if (mob){
       var pw = 0;
       for (var pi = 0; pi < probe.children.length; pi++) pw = Math.max(pw, probe.children[pi].getBoundingClientRect().width);
-      if (pw && bx + pw > W - 14) bx = Math.max(shelfR + 12, W - 14 - pw);
+      if (pw && bx + pw > W - 14) bx = Math.max(shelfR0 + 12, W - 14 - pw);
     }
 
     var total = 0;
