@@ -47,10 +47,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   letter-spacing:.005em;margin:0;color:var(--ink)}
 .mast .viet{font-family:var(--serif);font-size:clamp(16px,1.45vw,20px);line-height:1.4;
   color:var(--ink);margin:.3em 0 0;letter-spacing:.012em}
-.mast .intro{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.55;letter-spacing:.01em;
-  text-transform:none;color:var(--sepia);margin:clamp(54px,11vh,130px) 0 0}
+.mast .intro{font-family:var(--serif);font-style:normal;font-weight:600;font-size:15.5px;line-height:1.55;letter-spacing:.01em;
+  text-transform:none;color:var(--ink);margin:clamp(54px,11vh,130px) 0 0}
 .shelves{margin-top:clamp(90px,26vh,240px);display:block}
-.shelf{display:block;width:max-content;font-family:var(--serif);font-weight:400;
+.shelf{display:block;width:max-content;font-family:var(--serif);font-weight:400;text-transform:uppercase;
   font-size:clamp(19px,2.1vw,26px);line-height:1.35;color:var(--ink);
   padding-bottom:5px;position:relative;white-space:nowrap}
 .shelf::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
@@ -351,7 +351,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
     <header class="mast">
       <h1>Giữa Những Dòng</h1>
       <p class="viet en">Between The Lines</p>
-      <p class="intro">Người viết lòng mình dưới trời viễn xứ</p>
+      <p class="intro">Người Viết Lòng Mình Dưới Trời Viễn Xứ</p>
     </header>
     <nav class="shelves" aria-label="Sáu ngăn">
       <button class="shelf s1" data-go="ngan-tho">Ngăn Thơ</button>
@@ -4210,7 +4210,7 @@ var views = {};
       shelfC.push((rb0.top + rb0.bottom) / 2 - (layer.getBoundingClientRect().top));
       if (rb0.right > shelfR) shelfR = rb0.right;
     }
-    var bx = mob ? (shelfR + 20) : W * 0.60;
+    var bx = mob ? (shelfR + 42) : W * 0.60;
     var by = mob ? ((shelfC[0] || H * 0.5) - 2 * lh) : H * 0.16;
 
     var probe = document.createElement('div');
