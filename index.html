@@ -4271,9 +4271,7 @@ var views = {};
     var offX = mob ? (W - 22 - tmaxR) : (W - gut - tmaxR);
     var offY;
     if (mob){
-      var vis = [], i5;
-      for (i5 = 0; i5 < shelfC.length; i5++) if (shelfC[i5] > 20 && shelfC[i5] < H - 40) vis.push(shelfC[i5]);
-      var tCen = vis.length ? vis[vis.length - 1] : H * 0.75;
+      var tCen = (shelfC.length >= 6) ? (shelfC[4] + shelfC[5]) / 2 : H * 0.62;
       offY = tCen - (tminT + tfs * 0.6);
     } else {
       offY = H * 0.62 - tminT;
