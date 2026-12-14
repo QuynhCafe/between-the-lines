@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .shelf+.shelf{margin-top:clamp(52px,20vh,170px)}
 
 /* ---------- about: envelope ---------- */
-.about{display:block;width:max-content;margin:clamp(80px,16vh,160px) 0 0;text-decoration:none;color:inherit}
+.about{display:block;width:max-content;margin:clamp(30px,5vh,54px) 0 0;text-decoration:none;color:inherit}
 .about .mono{color:var(--sepia-2);transition:color .4s ease}
 .about .env{display:block;margin-top:14px;width:clamp(112px,10.5vw,152px)}
 .about .env svg{display:block;width:100%;height:auto;overflow:visible;color:var(--wavec);
@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .about:hover .env svg,.about:focus-visible .env svg{color:var(--moss)}
 .about:hover .env .stamp,.about:focus-visible .env .stamp{transform:rotate(-3deg) scale(1.06)}
 @media (max-width:720px){
-  .about{margin-top:clamp(64px,12vh,110px)}
+  .about{margin-top:clamp(24px,4vh,40px)}
   .about .env{width:112px;margin-top:12px}
 }
 .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
@@ -384,14 +384,6 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p class="viet en">Between The Lines</p>
       <p class="intro">Người Viết Lòng Mình Dưới Trời Viễn Xứ</p>
     </header>
-    <nav class="shelves" aria-label="Sáu ngăn">
-      <button class="shelf s1" data-go="ngan-tho">Ngăn Thơ</button>
-      <button class="shelf s2" data-go="tuyen-tap">Tuyển Tập</button>
-      <button class="shelf s3" data-go="tho-pho-nhac">Thơ Phổ Nhạc</button>
-      <button class="shelf s4" data-go="nhac">Nhạc</button>
-      <button class="shelf s5" data-go="su-kien">Sự Kiện</button>
-      <button class="shelf s6" data-go="tuong-tac">Tương Tác</button>
-    </nav>
     <a class="about" href="letter.html" aria-label="Đôi Dòng Về Người Viết — mở lá thư">
       <p class="mono">Đôi Dòng Về Người Viết</p>
       <span class="env" aria-hidden="true">
@@ -406,6 +398,15 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
         </svg>
       </span>
     </a>
+
+    <nav class="shelves" aria-label="Sáu ngăn">
+      <button class="shelf s1" data-go="ngan-tho">Ngăn Thơ</button>
+      <button class="shelf s2" data-go="tuyen-tap">Tuyển Tập</button>
+      <button class="shelf s3" data-go="tho-pho-nhac">Thơ Phổ Nhạc</button>
+      <button class="shelf s4" data-go="nhac">Nhạc</button>
+      <button class="shelf s5" data-go="su-kien">Sự Kiện</button>
+      <button class="shelf s6" data-go="tuong-tac">Tương Tác</button>
+    </nav>
   </div>
 </section>
 
