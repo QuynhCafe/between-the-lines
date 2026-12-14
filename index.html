@@ -138,11 +138,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .intro-j{max-width:44ch;margin:clamp(22px,3.4vh,34px) 0 0}
 .intro-j p{font-family:var(--serif);font-size:clamp(15px,1.25vw,17px);line-height:1.74;color:rgba(24,24,24,.62);margin:0 0 1.05em}
 .intro-j p:last-child{margin-bottom:0}
-.sol-cred{position:fixed;right:var(--gut);top:calc(clamp(14px,3vh,32px) + 56px + 18px);z-index:29;
-  display:flex;flex-direction:column;align-items:flex-end;gap:.46em;pointer-events:none;
-  font-family:var(--mono);font-size:8.5px;line-height:1;letter-spacing:.13em;
+.sol-cred{position:static;margin:0;
+  display:flex;flex-direction:column;align-items:center;gap:.46em;pointer-events:none;
+  text-align:center;font-family:var(--mono);font-size:8.5px;line-height:1;letter-spacing:.13em;
   color:rgba(24,24,24,.52);transition:color .3s ease}
-.sol-cred i{display:block;width:1px;height:74px;background:currentColor;opacity:.38;margin:14px 0 0}
+.sol-cred i{display:block;width:1px;height:34px;background:currentColor;opacity:.38;margin:0 0 .5em}
 .sol-cred.on-dark{color:rgba(246,243,235,.66)}
 .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
 
@@ -260,7 +260,9 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.16,.62,.2,1)}
 #reader.on .rband{clip-path:inset(0 0 0 0)}
 #reader.dark .rband{background-image:url(band-light.webp)}
-.sol{position:fixed;right:var(--gut);top:clamp(14px,3vh,32px);z-index:30;
+.sol-stack{position:fixed;right:var(--gut);top:clamp(14px,3vh,32px);z-index:30;
+  display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.sol{position:static;pointer-events:auto;
   display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 16px;
   color:var(--ink);border:.75px solid var(--line2);border-radius:999px;background:transparent;
   font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;
@@ -278,11 +280,12 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 @keyframes solpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 
 @media (max-width:720px){
-  .sol{height:46px;width:46px;padding:0;justify-content:center;gap:0;right:18px;top:16px}
+  .sol-stack{right:18px;top:16px}
+  .sol{height:46px;width:46px;padding:0;justify-content:center;gap:0}
   .sol svg{width:24px;height:34px}
   .sol #sol-label{display:none}
-  .sol-cred{top:calc(16px + 46px + 14px);right:18px;font-size:7.5px;letter-spacing:.1em}
-  .sol-cred i{height:52px;margin-top:10px}
+  .sol-cred{font-size:7.5px;letter-spacing:.1em}
+  .sol-cred i{height:24px;margin:0 0 .55em}
   :root{--gut:clamp(22px,7vw,34px)}
   .home-inner{padding-top:16vh;padding-bottom:34vh}
   .mast h1{font-size:38px}
@@ -441,19 +444,20 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 <body>
 
 
+  <div class="sol-stack" id="sol-stack">
   <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
     <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse class="head" cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse class="head" cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
     <span id="sol-label">Nghe nhạc</span>
   </button>
-  <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
-
   <div class="sol-cred" id="sol-cred" aria-hidden="true">
+    <i></i>
     <span>Cõi Lá Bay</span>
     <span>Nhạc Vĩnh Hà</span>
     <span>Lời Thuỵ Dương</span>
     <span>mùa thu 2024</span>
-    <i></i>
   </div>
+  </div>
+  <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
 
 <section id="home" class="view on">
     <div class="letters" id="letters" aria-hidden="true"></div>
