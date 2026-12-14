@@ -569,8 +569,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .hs-h{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia);margin:0 0 8px}
 .hs-sub{font-size:14px;color:var(--sepia);margin:0 0 22px}
 .hs-all{margin-top:28px}
+.hs-list,#tpn-list{max-width:900px}
 @media (max-width:720px){
-  .s4{grid-template-columns:minmax(0,1fr);gap:8px}
+  .s4{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px}
+  .s4-n{grid-column:1 / -1}
   .s4-a{justify-self:start}
   .s4-p{font-size:13.5px}
 }
