@@ -4698,10 +4698,14 @@ var views = {};
   function stopLoop(){ running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
   function run(){ T0 = performance.now(); startLoop(); }
   if (window.IntersectionObserver){
-    new IntersectionObserver(function(es){
-      for (var i = 0; i < es.length; i++){
-        if (es[i].isIntersecting) startLoop(); else stopLoop();
-      }
+    /* the layer is empty until build() runs, so the observer's first report is
+       "not intersecting"; if that report lands after the loop started it froze
+       the letters for good. ignore reports until the layer has letters, and
+       decide from the rect so a stale report cannot stop a visible layer. */
+    new IntersectionObserver(function(){
+      if (!built) return;
+      var r = layer.getBoundingClientRect(), vh = window.innerHeight || 0;
+      if (r.height > 0 && r.bottom > 0 && r.top < vh) startLoop(); else stopLoop();
     }, {threshold: 0}).observe(layer);
   }
 
