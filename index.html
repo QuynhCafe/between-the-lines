@@ -4111,8 +4111,8 @@ var views = {};
       sy = it.y0 + (it.y1 - it.y0) * e - (1 - ent) * 14;
       rot = it.rot * (1 - e);
       fk = c01((fall - it.fd) / (1 - it.fd));
-      fe = fk * fk;
-      var drift = Math.min(1, fk * 2);
+      fe = Math.pow(fk, 1.5);
+      var drift = Math.min(1, fk * 2.6);
       x = sx + it.dx * drift;
       y = sy + it.dy * fe;
       op = (base + amp * e) * km * (1 - smooth(c01((fk - 0.25) / 0.75)));
@@ -4234,7 +4234,7 @@ var views = {};
       w.dx = (Math.random() * 2 - 1) * 0.20 * W;
       w.dy = H * (1.10 + Math.random() * 0.30) - w.y1;
       w.frot = Math.random() * 34 - 17;
-      w.fd = Math.random() * 0.65;
+      w.fd = Math.pow(Math.random(), 1.6) * 0.65;
     }
 
     built = true;
