@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 
 /* ---------- home ---------- */
 .home-inner{padding:clamp(56px,15vh,150px) var(--gut) 30vh;position:relative;z-index:1}
-.home-waves{position:absolute;left:0;bottom:0;width:100%;height:min(78vh,760px);z-index:0;color:var(--wavec);opacity:.5;pointer-events:none}
+.home-waves{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;color:var(--wavec);opacity:.55;pointer-events:none;overflow:hidden}
 .mast{max-width:none}
 .mast h1{font-weight:400;font-size:clamp(38px,4.25vw,53px);line-height:1.12;
   letter-spacing:.005em;margin:0;color:var(--ink)}
@@ -4507,9 +4507,39 @@ var views = {};
     svg.innerHTML = defs + cross + g1 + g2;
   }
 
+  function homeWaves(svg){
+    var W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    var mob = window.innerWidth <= 720;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var out = '<defs>' +
+      '<linearGradient id="hwFade" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
+        '<stop offset="0.34" stop-color="#fff" stop-opacity=".45"/>' +
+        '<stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
+      '<mask id="hwM"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwFade)"/></mask>' +
+      '</defs><g mask="url(#hwM)" fill="none" stroke="currentColor" stroke-linecap="round">';
+    var N = mob ? 11 : 17;
+    for (var i = 0; i < N; i++){
+      var t = i / (N - 1);
+      var base = H * (0.30 + 0.68 * t);
+      var amp = (mob ? 5 : 8) + (mob ? 12 : 18) * t * (0.6 + Math.random() * 0.9);
+      var len = (mob ? 240 : 340) + Math.random() * (mob ? 260 : 420);
+      var ph = Math.random() * 6.283;
+      var d = 'M-30 ' + base.toFixed(1);
+      for (var x = -30; x <= W + 30; x += 9){
+        d += ' L' + x.toFixed(1) + ' ' + (base + amp * Math.sin(x / len * 6.283 + ph)).toFixed(1);
+      }
+      out += '<path d="' + d + '" stroke-width="' + (0.45 + 0.5 * (1 - t)).toFixed(2) +
+             '" opacity="' + (0.30 + 0.40 * t).toFixed(2) + '"/>';
+    }
+    out += '</g>';
+    svg.innerHTML = out;
+  }
+
   function draw(){
     var hw = document.getElementById('home-waves');
-    if (hw) waves(hw);
+    if (hw) homeWaves(hw);
     secs.forEach(function(sec){
       var r = sec.querySelector('.tp-rain'), w = sec.querySelector('.tp-waves');
       if (r) rain(r);
