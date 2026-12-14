@@ -574,6 +574,14 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .pl-box h3{font-size:clamp(19px,2vw,24px);font-weight:400;margin:0 0 6px}
 .pl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:0 0 16px}
 .pl-head .mono{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
+.tuyentap{margin:clamp(64px,10vh,120px) 0 0}
+.tt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,54px) clamp(20px,3vw,40px);margin-top:clamp(18px,2.6vh,30px)}
+.tt-i{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.tt-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border:.75px dashed var(--line2);border-radius:2px;color:var(--sepia);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.tt-n{display:block;font-size:clamp(16px,1.5vw,19px);font-weight:400;margin:14px 0 4px;color:var(--ink)}
+.tp-blurb{max-width:34em;font-size:clamp(16px,1.6vw,19px);line-height:1.7;font-style:italic;color:var(--ink-2);opacity:.92;margin:.9em 0 0}
+@media (max-width:900px){.tt-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tt-row{grid-template-columns:repeat(1,minmax(0,1fr))}}
 .hsongs{margin:clamp(56px,9vh,110px) 0 0}
 .hs-h{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia);margin:0 0 8px}
 .hs-sub{font-size:14px;color:var(--sepia);margin:0 0 22px}
@@ -642,6 +650,12 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <button class="shelf s6" data-go="tuong-tac">Góc Thương</button>
       <button class="shelf s7" data-go="home" data-scroll="mates">Vòng Tay Thơ Nhạc</button>
     </nav>
+
+    <section class="tuyentap" id="home-tuyen-tap">
+      <p class="hs-h">Thơ Tuyển Tập</p>
+      <p class="hs-sub">Mỗi tập một tấm bìa, một lời tựa ngắn.</p>
+      <div class="tt-row" id="tt-row"></div>
+    </section>
 
     <section class="mates" id="mates">
       <p class="mono">Những Người Đồng Hành</p>
@@ -1258,6 +1272,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   </div>
   <div class="tp-body">
     <h2 class="tp-title">Lòng Đã Cháy Khản Mùa Hoang</h2>
+    <p class="tp-blurb">Cảm xúc đi qua một đời người, từ tình khờ tới lúc lòng đã cháy khản.</p>
     <p class="tp-viet">Chín dòng cảm xúc</p>
     <div class="tp-rules">
       <span class="tp-rule dot"></span>
@@ -2059,6 +2074,7 @@ Ta thiết cần yêu em, một cuộc người.</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Màu Muôn Trùng Đã Hoá Không</h2>
+    <p class="tp-blurb">Những bài viết khi ngồi xuống thật lâu, để màu sắc rơi khỏi mắt và chỉ còn lại cái không.</p>
     <p class="tp-viet">Thiền</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">103 bài</span></div>
     <div class="tp-poem">
@@ -2631,6 +2647,7 @@ Nghe tiếng từ bi, này cố hương…</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Trăm Năm Lòng Ta Trên Đất Lạ</h2>
+    <p class="tp-blurb">Viết từ một nơi không ai biết mình là ai, mỗi lần gặp ai cũng phải tự giới thiệu mình trước.</p>
     <p class="tp-viet">Xa xứ</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">20 bài</span></div>
     <div class="tp-poem">
@@ -2736,6 +2753,7 @@ Hồn  thơ  khóc  miệt  mài</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Vĩnh Cữu</h2>
+    <p class="tp-blurb">Về những người mình không chọn mà vẫn thuộc về, và những điều ở lại sau họ.</p>
     <p class="tp-viet">Gia đình</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">39 bài</span></div>
     <div class="tp-poem">
@@ -2866,6 +2884,7 @@ bàn tay đời cong quá!</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Bước Qua Trăm Năm</h2>
+    <p class="tp-blurb">Chỉ một bài, viết cho một lời hẹn dài hơn một kiếp.</p>
     <p class="tp-viet">Tình trăm năm</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">1 bài</span></div>
     <div class="tp-poem">
@@ -2882,6 +2901,7 @@ Vẫn chưa cùng lối nhau</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Bình Yên Rất Lạ</h2>
+    <p class="tp-blurb">Bình yên ở đây không phải không còn gì, mà là thôi không cần gì nữa.</p>
     <p class="tp-viet">An</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">6 bài</span></div>
     <div class="tp-poem">
@@ -4105,6 +4125,8 @@ Hồn  thơ  khóc  miệt  mài</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Mưa Ngang Dòng Phố</h2>
+    <p class="tp-blurb">Thành phố qua ô cửa, qua cơn mưa ngang, qua người đi ngang đời mình.</p>
+    <p class="tp-blurb">Những mảnh sáng còn sót lại của một ngày, nhặt lúc chiều đã xuống.</p>
     <p class="tp-viet">Thành phố</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">9 bài</span></div>
     <div class="tp-poem">
@@ -4163,6 +4185,7 @@ Và em… người đã viết những bài thơ...</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Nắng Mật</h2>
+    <p class="tp-blurb">Nắng như mật ong, chậm và ngọt, đủ để một buổi chiều ở lại lâu hơn.</p>
     <p class="tp-viet">Amber Sunshine</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">11 bài</span></div>
     <div class="tp-poem">
@@ -4297,6 +4320,7 @@ Em thấy, đúng không em?</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Xuân Lạc</h2>
+    <p class="tp-blurb">Mùa xuân không hẹn trước, tới khi mình đã quên mất là đang chờ.</p>
     <p class="tp-viet">Mùa xuân</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">25 bài</span></div>
     <div class="tp-poem">
@@ -4405,6 +4429,7 @@ Hãy thức dậy nghe ngày màu hối hả, trong veo</p>
   <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho">Between Lines · Ngăn Thơ · Tập Thơ</button></div>
   <div class="tp-body">
     <h2 class="tp-title">Tập Không Tên</h2>
+    <p class="tp-blurb">Những bài chưa kịp thuộc về tập nào, để riêng một chỗ như vậy.</p>
     <p class="tp-viet">Chưa thuộc chỗ nào</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">15 bài</span></div>
     <div class="tp-poem">
@@ -5587,6 +5612,20 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
     });
     var all = document.querySelector('.hs-all');
     if (all) all.textContent = 'Xem tất cả ' + total + ' bài đã phổ thơ';
+  }
+
+  var ttr = document.getElementById('tt-row');
+  if (ttr){
+    var subs = document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]');
+    Array.prototype.forEach.call(subs, function(b){
+      var id = b.getAttribute('data-go');
+      var sec = document.getElementById(id);
+      var card = el('button','tt-i'); card.type='button'; card.setAttribute('data-go', id);
+      card.appendChild(el('span','tt-cover','nháp · chờ ảnh bìa'));
+      card.appendChild(el('span','tt-n', b.textContent.trim()));
+
+      ttr.appendChild(card);
+    });
   }
 })();
 </script>
