@@ -4513,27 +4513,33 @@ var views = {};
     var mob = window.innerWidth <= 720;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     var out = '<defs>' +
-      '<linearGradient id="hwFade" x1="0" y1="0" x2="0" y2="1">' +
+      '<linearGradient id="hwV" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
-        '<stop offset="0.45" stop-color="#fff" stop-opacity=".6"/>' +
+        '<stop offset="0.42" stop-color="#fff" stop-opacity=".55"/>' +
         '<stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
-      '<mask id="hwM"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwFade)"/></mask>' +
-      '</defs><g mask="url(#hwM)" fill="none" stroke="currentColor" stroke-linecap="round">';
-    var N = mob ? 12 : 16;
+      '<linearGradient id="hwH" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
+        '<stop offset="0.10" stop-color="#fff" stop-opacity="1"/>' +
+        '<stop offset="0.90" stop-color="#fff" stop-opacity="1"/>' +
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<mask id="hwMv"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwV)"/></mask>' +
+      '<mask id="hwMh"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwH)"/></mask>' +
+      '</defs><g mask="url(#hwMh)"><g mask="url(#hwMv)" fill="none" stroke="currentColor" stroke-linecap="round">';
+    var N = mob ? 7 : 8;
+    var len = mob ? 260 : 430;
     for (var i = 0; i < N; i++){
       var t = i / (N - 1);
-      var base = H * (0.97 - 0.80 * t);
-      var amp = (mob ? 4 : 6) + (mob ? 7 : 10) * t * (0.7 + Math.random() * 0.7);
-      var len = (mob ? 230 : 330) + Math.random() * (mob ? 200 : 300);
-      var ph = Math.random() * 6.283;
+      var base = H * (0.90 - 0.74 * t);
+      var amp = (mob ? 5 : 7) + (mob ? 3 : 5) * t;
+      var ph = 0.45 * t;
       var d = 'M-30 ' + base.toFixed(1);
-      for (var x = -30; x <= W + 30; x += 9){
+      for (var x = -30; x <= W + 30; x += 8){
         d += ' L' + x.toFixed(1) + ' ' + (base + amp * Math.sin(x / len * 6.283 + ph)).toFixed(1);
       }
-      out += '<path d="' + d + '" stroke-width="' + (0.45 + 0.5 * (1 - t)).toFixed(2) +
-             '" opacity="' + (0.30 + 0.40 * t).toFixed(2) + '"/>';
+      out += '<path d="' + d + '" stroke-width="' + (0.55 + 0.25 * (1 - t)).toFixed(2) +
+             '" opacity="' + (0.55 + 0.25 * t).toFixed(2) + '"/>';
     }
-    out += '</g>';
+    out += '</g></g>';
     svg.innerHTML = out;
   }
 
