@@ -4211,7 +4211,7 @@ var views = {};
       if (rb0.right > shelfR) shelfR = rb0.right;
     }
     var bx = mob ? (shelfR + 42) : W * 0.60;
-    var by = mob ? ((shelfC[0] || H * 0.5) - 2 * lh) : H * 0.16;
+    var by = (shelfC[0] || H * 0.5) - 2 * lh;
 
     var probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;left:' + (bx - ox) + 'px;top:' + (by - oy) + 'px;font-family:var(--serif);' +
