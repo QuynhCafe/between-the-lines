@@ -4117,7 +4117,7 @@ var views = {};
 
     for (i = 0; i < title.length; i++){
       var tt = title[i];
-      var g = c01((t - (TA1 + tt.d * (TA2 - TA1))) / 0.9);
+      var g = c01((t - (TA2 - 0.45 + tt.d * 0.45)) / 0.45);
       var ge = 1 - Math.pow(1 - g, 3);
       var out = c01((t - (T_A_END - 0.5)) / 0.5);
       var op = ge * (1 - out) * ent;
