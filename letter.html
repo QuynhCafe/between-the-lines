@@ -152,8 +152,31 @@ body{
       setTimeout(function(){ assemble(h, wrap, 0.10); }, 900);
     }, 200);
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(open, 120); });
-  else setTimeout(open, 220);
+  /* the letters are measured from their own layout, so the faces must be in
+     place first: font-display:block keeps the fallback metrics live for a
+     moment, and a measurement taken then strands the last letter on a
+     second line. load the faces, wait for the font set, then let layout
+     settle for two frames before measuring. */
+  function whenFontsReady(cb){
+    if (!document.fonts || !document.fonts.load){ setTimeout(cb, 240); return; }
+    var faces = [
+      '400 42px "Cormorant Garamond"',
+      'italic 400 42px "Cormorant Garamond"',
+      '300 20px "Helvetica Neue"'
+    ];
+    var loads = faces.map(function(f){
+      try { return document.fonts.load(f).catch(function(){}); }
+      catch (e){ return Promise.resolve(); }
+    });
+    Promise.all(loads).then(function(){ return document.fonts.ready; })
+      .then(function(){
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ setTimeout(cb, 60); });
+        });
+      })
+      .catch(function(){ setTimeout(cb, 240); });
+  }
+  whenFontsReady(open);
 })();
 </script>
 </body>
