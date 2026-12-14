@@ -58,6 +58,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   background:var(--moss);transition:width .62s cubic-bezier(.22,.6,.2,1)}
 .shelf:hover::after,.shelf:focus-visible::after{width:100%}
 .shelf+.shelf{margin-top:clamp(52px,20vh,170px)}
+
+/* ---------- about: envelope ---------- */
+.about{display:block;width:max-content;margin:clamp(80px,16vh,160px) 0 0;text-decoration:none;color:inherit}
+.about .mono{color:var(--sepia-2);transition:color .4s ease}
+.about .env{display:block;margin-top:14px;width:clamp(112px,10.5vw,152px)}
+.about .env svg{display:block;width:100%;height:auto;overflow:visible;color:var(--wavec);
+  fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:color .5s ease}
+.about .env .edge{stroke-width:.9;opacity:.95}
+.about .env .fold{stroke-width:.75;opacity:.72}
+.about .env .stamp{stroke:none;fill:#7C784C;transform-box:fill-box;transform-origin:50% 60%;
+  transition:transform .5s cubic-bezier(.22,.6,.2,1)}
+.about:hover .mono,.about:focus-visible .mono{color:var(--moss)}
+.about:hover .env svg,.about:focus-visible .env svg{color:var(--moss)}
+.about:hover .env .stamp,.about:focus-visible .env .stamp{transform:rotate(-3deg) scale(1.06)}
+@media (max-width:720px){
+  .about{margin-top:clamp(64px,12vh,110px)}
+  .about .env{width:112px;margin-top:12px}
+}
 .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
 
 /* ---------- section ---------- */
@@ -374,6 +392,20 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <button class="shelf s5" data-go="su-kien">Sự Kiện</button>
       <button class="shelf s6" data-go="tuong-tac">Tương Tác</button>
     </nav>
+    <a class="about" href="letter.html" aria-label="Đôi Dòng Về Người Viết — mở lá thư">
+      <p class="mono">Đôi Dòng Về Người Viết</p>
+      <span class="env" aria-hidden="true">
+        <svg viewBox="0 0 150 100">
+          <rect class="edge" x=".8" y=".8" width="148.4" height="98.4"/>
+          <path class="edge" d="M1 1 L75 58 L149 1"/>
+          <path class="fold" d="M1 99 L58 53"/>
+          <path class="fold" d="M149 99 L92 53"/>
+          <svg class="stamp" x="103" y="6" width="26" height="26" viewBox="0 0 24 24" style="transform:rotate(-11deg)">
+            <path d="M12 21s-8-4.9-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 16.1 12 21 12 21z"/>
+          </svg>
+        </svg>
+      </span>
+    </a>
   </div>
 </section>
 
