@@ -4203,8 +4203,15 @@ var views = {};
     var W = window.innerWidth, H = window.innerHeight, mob = W <= 720;
     var hb = layer.getBoundingClientRect(), ox = hb.left, oy = hb.top;
     var fs = mob ? 12.5 : 15, lh = mob ? 21 : 26;
-    var bx = mob ? W * 0.45 : W * 0.60;
-    var by = mob ? H * 0.635 : H * 0.16;
+    var shelvesAll = document.querySelectorAll('.shelves .shelf');
+    var shelfC = [], shelfR = 0, i0;
+    for (i0 = 0; i0 < shelvesAll.length; i0++){
+      var rb0 = shelvesAll[i0].getBoundingClientRect();
+      shelfC.push((rb0.top + rb0.bottom) / 2 - (layer.getBoundingClientRect().top));
+      if (rb0.right > shelfR) shelfR = rb0.right;
+    }
+    var bx = mob ? (shelfR + 20) : W * 0.60;
+    var by = mob ? ((shelfC[0] || H * 0.5) - 2 * lh) : H * 0.16;
 
     var probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;left:' + (bx - ox) + 'px;top:' + (by - oy) + 'px;font-family:var(--serif);' +
@@ -4262,7 +4269,15 @@ var views = {};
     var shelfEl = document.querySelector('.shelves .shelf');
     var gut = shelfEl ? shelfEl.getBoundingClientRect().left : W * 0.09;
     var offX = mob ? (W - 22 - tmaxR) : (W - gut - tmaxR);
-    var offY = H * 0.62 - tminT;
+    var offY;
+    if (mob){
+      var vis = [], i5;
+      for (i5 = 0; i5 < shelfC.length; i5++) if (shelfC[i5] > 20 && shelfC[i5] < H - 40) vis.push(shelfC[i5]);
+      var tCen = vis.length ? vis[vis.length - 1] : H * 0.75;
+      offY = tCen - (tminT + tfs * 0.6);
+    } else {
+      offY = H * 0.62 - tminT;
+    }
     for (var q2 = 0; q2 < trecs.length; q2++){
       var tspan = document.createElement('span');
       tspan.textContent = trecs[q2].ch;
