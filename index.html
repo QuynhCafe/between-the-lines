@@ -261,7 +261,10 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 #reader.on .rband{clip-path:inset(0 0 0 0)}
 #reader.dark .rband{background-image:url(band-light.webp)}
 .sol-stack{position:fixed;right:var(--gut);top:clamp(14px,3vh,32px);z-index:30;
-  display:flex;flex-direction:column;align-items:center;pointer-events:none}
+  display:flex;flex-direction:column;align-items:center;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease}
+.sol-stack.sol-away{opacity:0;transform:translateY(-6px);pointer-events:none}
+.sol-stack.sol-away .sol{pointer-events:none}
 .sol{position:static;pointer-events:auto;
   display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 16px;
   color:var(--ink);border:.75px solid var(--line2);border-radius:999px;background:transparent;
@@ -4283,6 +4286,14 @@ var views = {};
     } else { solStop(); }
   });
   solAudio.addEventListener('ended', solStop);
+  var solStack = document.getElementById('sol-stack'), solAway = false;
+  function solSyncScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var away = y > 8;
+    if (away !== solAway){ solAway = away; if (solStack) solStack.classList.toggle('sol-away', away); }
+  }
+  window.addEventListener('scroll', solSyncScroll, {passive:true});
+  solSyncScroll();
   function closeReader(){
     closeToc(); hideJump(); solStop();
     reader.classList.remove('on');
