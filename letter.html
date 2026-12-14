@@ -56,6 +56,18 @@ body{
   stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .sign{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;font-weight:300;
   font-size:clamp(17px,1.45vw,20px);color:var(--ink);margin:clamp(34px,6vh,64px) 0 0;letter-spacing:.1em}
+.jhead{font-family:var(--mono);font-size:8.5px;line-height:1.9;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sepia-2);margin:0 0 clamp(24px,3.6vh,36px)}
+.jtext{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.74;color:var(--sepia);
+  margin:0 0 clamp(18px,2.8vh,28px);max-width:62ch}
+.jtext em{font-style:italic}
+.jtext strong{font-weight:600;font-style:normal}
+.jquote{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.7;color:var(--sepia);
+  text-align:center;max-width:60ch;margin:clamp(26px,4vh,40px) auto;padding:clamp(18px,2.6vh,26px) clamp(18px,2.4vw,30px);
+  background:rgba(99,95,58,.07)}
+.jsign{font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.15vw,16px);line-height:1.62;
+  color:rgba(110,106,99,.8);margin:clamp(30px,5vh,54px) 0 0;letter-spacing:.01em}
+@media (max-width:720px){.jtext,.jquote{font-size:18px}}
 .rule{height:0;border:0;border-top:1px dotted var(--line2);margin:clamp(18px,2.6vh,30px) 0 clamp(20px,3.4vh,34px)}
 .loi-ngo{font-style:italic;font-size:clamp(18px,1.55vw,21px);line-height:1.72;color:var(--sepia);
   margin:0;max-width:62ch}
@@ -78,10 +90,14 @@ body{
     <p>Between The Lines</p>
   </header>
   <div class="dearest-wrap" id="wrap"><h1 class="dearest" id="dearest">Dearest,</h1></div>
-  <div class="body-slot"><span class="mono">(phần chữ J viết)</span></div>
-  <hr class="rule">
-  <p class="loi-ngo">Một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ tiếng lá thở bên nhịp trôi thong thả của thời gian. Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống năm dòng kẻ ngang, gửi gắm vào từng ô chữ dịu dàng. Nơi đây, thật gần gũi trong niềm riêng mang.</p>
-  <div class="sign">/ nvlmdtvx <svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg> /</div>
+  <div class="jbody">
+  <p class="jhead">Cảm ơn người đã mở thư!</p>
+  <p class="jtext">Vốn dĩ, <em>Jammy Nguyễn - J. Chim Gõ Kiến - Thuỵ Dương  - Tuệ Hương - Minh Đan…  Dù là vệt mực nào, cũng đều là tôi - một phiến thơ độc hành, một người</em> <em>viết lại lòng mình</em> dưới trời viễn xứ. <em>Và, một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui và trân trọng vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ còn tiếng lá thở bên nhịp trôi thong thả của thời gian.</em></p>
+  <p class="jtext"><em>Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống từng nét chữ ngổn ngang. Nơi đây, thật gần gũi… <strong>Giữa Những Dòng</strong>… riêng mang.</em></p>
+  <p class="jquote">"Và ta đi, những bước chân mộng mị. Mang trái tim thương đời si luỵ, như phận phàm trần, sống - còn vẫn phải đi. "</p>
+  <p class="jtext">Dẫu trên hành trình nào, vẫn thương chúc tách trà trên tay người luôn giữ được hơi ấm, thân - tâm người bình an, luôn gặp được những khoảng lặng để trái tim nở hoa và đôi môi nở nụ cười rực rỡ chan hoà.</p>
+  <p class="jsign">Biển Đảo, Bali<br>Mùa mưa. Tháng 12. 2026</p>
+  </div>
   </div>
 </main>
 <script>

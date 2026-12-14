@@ -135,6 +135,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   .about{margin-top:clamp(24px,4vh,40px)}
   .about .env{width:112px;margin-top:12px}
 }
+.intro-j{max-width:44ch;margin:clamp(22px,3.4vh,34px) 0 0}
+.intro-j p{font-family:var(--serif);font-size:clamp(15px,1.25vw,17px);line-height:1.74;color:rgba(24,24,24,.62);margin:0 0 1.05em}
+.intro-j p:last-child{margin-bottom:0}
+.sol-cred{position:fixed;right:var(--gut);top:calc(clamp(14px,3vh,32px) + 56px + 18px);z-index:29;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.46em;pointer-events:none;
+  font-family:var(--mono);font-size:8.5px;line-height:1;letter-spacing:.13em;
+  color:rgba(24,24,24,.52);transition:color .3s ease}
+.sol-cred i{display:block;width:1px;height:74px;background:currentColor;opacity:.38;margin:14px 0 0}
+.sol-cred.on-dark{color:rgba(246,243,235,.66)}
 .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
 
 /* ---------- section ---------- */
@@ -272,6 +281,8 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   .sol{height:46px;width:46px;padding:0;justify-content:center;gap:0;right:18px;top:16px}
   .sol svg{width:24px;height:34px}
   .sol #sol-label{display:none}
+  .sol-cred{top:calc(16px + 46px + 14px);right:18px;font-size:7.5px;letter-spacing:.1em}
+  .sol-cred i{height:52px;margin-top:10px}
   :root{--gut:clamp(22px,7vw,34px)}
   .home-inner{padding-top:16vh;padding-bottom:34vh}
   .mast h1{font-size:38px}
@@ -436,6 +447,14 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   </button>
   <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
 
+  <div class="sol-cred" id="sol-cred" aria-hidden="true">
+    <span>Cõi Lá Bay</span>
+    <span>Nhạc Vĩnh Hà</span>
+    <span>Lời Thuỵ Dương</span>
+    <span>mùa thu 2024</span>
+    <i></i>
+  </div>
+
 <section id="home" class="view on">
     <div class="letters" id="letters" aria-hidden="true"></div>
   <svg class="home-waves" id="home-waves" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -460,6 +479,10 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
         <span class="open">Mở Thư</span>
       </span>
     </a>
+    <div class="intro-j">
+      <p>Thơ đã như một chiếc cầu mỏng âm thầm bắc ngang ranh giới giữa biến động và bình yên. Bên thơ cũng là khoảnh khắc duy nhất tôi cho phép mình ngồi xuống, lặng lẽ đối thoại cùng những đọng trũng của cuộc người.</p>
+      <p>Vốn dĩ, hành trình đời luôn đó những đoạn đường rực rỡ, hân hoan, cũng không thiếu những chương ngắn - dài, dở dang và đầy gai góc. Viết, vì thế là một cuộc bước ra. Viết, để cúi xuống chấp nhận, giang tay bao dung với chính mình. Viết, để âm thầm dìu trái tim qua hai miền tối – sáng. Viết, để tiếp tục ôm đời, cưu mang.</p>
+    </div>
 
     <nav class="shelves" aria-label="Bảy ngăn">
       <button class="shelf s1" data-go="ngan-tho">Ngăn Thơ</button>
@@ -4151,6 +4174,8 @@ var views = {};
     reader.classList.toggle('dark', _i > _p);
     var _sol = document.getElementById('sol');
     if (_sol) _sol.classList.toggle('on-dark', _i > _p);
+    var _cred = document.getElementById('sol-cred');
+    if (_cred) _cred.classList.toggle('on-dark', _i > _p);
   }
 
   function setSource(tapId, i){
