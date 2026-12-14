@@ -11,7 +11,7 @@
   --sepia:#4A4640; --sepia-2:#6E6A63; --moss:#635F3A;
   --line:rgba(24,24,24,.5); --line2:rgba(24,24,24,.24); --wavec:rgba(24,24,24,.45);
   --weave:overlay;
-  --serif:"EB Garamond",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;
   --mono:"Roboto Mono","Liberation Mono",ui-monospace,"Courier New",monospace;
   --gut:clamp(26px,9vw,150px);
 }
@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 /* ---------- home ---------- */
 .home-inner{padding:clamp(56px,15vh,150px) var(--gut) 30vh;position:relative;z-index:1}
 .mast{max-width:none}
-.mast h1{font-weight:400;font-size:clamp(23px,2.5vw,31px);line-height:1.2;
+.mast h1{font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.14;
   letter-spacing:.005em;margin:0;color:var(--ink)}
 .mast .viet{font-family:var(--serif);font-size:clamp(16px,1.45vw,20px);line-height:1.4;
   color:var(--ink);margin:2.6em 0 0;letter-spacing:.012em}
@@ -189,7 +189,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 @media (max-width:720px){
   :root{--gut:clamp(22px,7vw,34px)}
   .home-inner{padding-top:16vh;padding-bottom:34vh}
-  .mast h1{font-size:26px}
+  .mast h1{font-size:30px}
   .mast .mono{font-size:8.5px;letter-spacing:.18em;line-height:2}
   .shelves{margin-top:24vh}
   .shelf{font-size:20px}
@@ -349,8 +349,8 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
     <div class="letters" id="letters" aria-hidden="true"></div>
   <div class="home-inner">
     <header class="mast">
-      <h1>Between The Lines</h1>
-      <p class="viet">Giữa Những Dòng</p>
+      <h1>Giữa Những Dòng</h1>
+      <p class="viet en">Between The Lines</p>
       <p class="intro">Thơ, nhạc, và những người viết cùng mình</p>
     </header>
     <nav class="shelves" aria-label="Sáu ngăn">
@@ -4285,7 +4285,7 @@ var views = {};
       title.push({el: tspan, x: trecs[q2].left + offX, y: trecs[q2].top + offY, d: (q2 / trecs.length) * 0.30});
     }
 
-    var h1 = document.querySelector('.mast h1');
+    var h1 = document.querySelector('.mast .en');
     var brecs = [], bfs = 15;
     if (h1){
       var cs = getComputedStyle(h1);
