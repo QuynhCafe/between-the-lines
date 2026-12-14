@@ -263,9 +263,10 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .sol.on-dark:hover{border-color:#F6F3EB}
 .sol:hover{border-color:var(--line)}
 .sol:focus-visible{outline:2px solid var(--line);outline-offset:3px}
-.sol[aria-pressed="true"]{border-color:var(--ink);animation:solpulse 2.8s ease-in-out infinite}
+.sol[aria-pressed="true"]{border-color:var(--line);background:rgba(24,24,24,.045)}
+.sol.on-dark[aria-pressed="true"]{border-color:rgba(246,243,235,.72);background:rgba(246,243,235,.07)}
+.sol[aria-pressed="true"] svg .head{fill:currentColor}
 @keyframes solpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-@media (prefers-reduced-motion:reduce){.sol[aria-pressed="true"]{animation:none}}
 
 @media (max-width:720px){
   .sol{height:46px;width:46px;padding:0;justify-content:center;gap:0;right:18px;top:16px}
@@ -430,7 +431,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 
 
   <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
-    <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
+    <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse class="head" cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse class="head" cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
     <span id="sol-label">Nghe nhạc</span>
   </button>
   <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
@@ -4037,7 +4038,9 @@ var views = {};
   var titles = {'tuyen-tap':'Tuyển Tập','tho-pho-nhac':'Thơ Phổ Nhạc',
                 'nhac':'Nhạc','su-kien':'Sự Kiện','tuong-tac':'Tương Tác'};
 
+  var curView = 'home';
   function show(id){
+    if (id !== curView){ solStop(); curView = id; }
     var v = views[id] || views.soon;
     if (id === 'soon' || titles[id]) document.getElementById('soon-title').textContent = titles[id] || '';
     for (var k in views){ views[k].classList.remove('on'); }
@@ -4237,7 +4240,6 @@ var views = {};
       solLabel = document.getElementById('sol-label');
   function solState(on){
     solBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    solLabel.textContent = on ? 'Đang phát' : 'Nghe nhạc';
     solBtn.setAttribute('aria-label', on ? 'Tạm dừng nhạc nền' : 'Phát nhạc nền');
   }
   function solStop(){
