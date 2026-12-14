@@ -78,6 +78,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .mate .yl{display:inline-block;margin-top:7px;font-size:7.6px;letter-spacing:.08em;color:var(--sepia-2);
   text-transform:none;border-bottom:1px solid var(--line2);padding-bottom:1px;word-break:break-all}
 .mate .yl:hover{color:var(--moss);border-color:var(--moss)}
+.mate .pl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  margin:0 0 9px;min-height:2.9em;font-family:var(--mono);font-size:8px;line-height:1.45;
+  letter-spacing:.05em;color:var(--sepia-2);text-decoration:none}
+.mate a.pl:hover{color:var(--moss)}
+.mate .pl-empty{color:rgba(110,106,99,.5);font-style:italic;border-bottom:1px dashed rgba(110,106,99,.3);
+  padding-bottom:1px;cursor:default}
 
 /* ---------- companions: full articles ---------- */
 .doc-inner{padding:clamp(30px,8vh,86px) var(--gut) clamp(120px,22vh,220px)}
@@ -505,6 +511,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p class="mono">Những Người Đồng Hành</p>
       <div class="mates-row">
         <div class="mate" data-go="dong-hanh-bai" data-to="m-khang" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/khang.jpg?v=2" alt="Đỗ Thanh Khang" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
@@ -514,6 +521,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-namvinh" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/namvinh.jpg?v=2" alt="Nam Vĩnh" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
@@ -522,6 +530,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-tomai" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/tomai.jpg?v=2" alt="Tố Mai" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
@@ -530,6 +539,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-vinhha" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/vinhha.jpg?v=2" alt="Vĩnh Hà" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
@@ -539,6 +549,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-philjjet" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/philjjet.jpg?v=2" alt="Philjjet" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
@@ -547,6 +558,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-duehi" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/duehi.jpg?v=2" alt="Thường Duệ Hi" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
@@ -556,6 +568,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-thanhlam" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/thanhlam.jpg?v=2" alt="Thanh Lãm" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">CA SĨ</span>
@@ -565,6 +578,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-lehoa" role="link" tabindex="0">
+          <span class="pl pl-empty">Chưa có playlist</span>
           <span class="ph"><img src="img/nguoi/lehoa.jpg?v=2" alt="Lệ Hoa" loading="lazy"></span>
           <span class="tx">
             <span class="r mono">CA SĨ</span>
@@ -4294,6 +4308,9 @@ var views = {};
   }
   window.addEventListener('scroll', solSyncScroll, {passive:true});
   solSyncScroll();
+  Array.prototype.forEach.call(document.querySelectorAll('.mate a[href]'), function(a){
+    a.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
   function closeReader(){
     closeToc(); hideJump(); solStop();
     reader.classList.remove('on');
