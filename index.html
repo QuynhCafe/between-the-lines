@@ -254,7 +254,9 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   padding:clamp(118px,16vh,158px) var(--gut) clamp(140px,20vh,200px);
   transform-origin:left center;backface-visibility:hidden;
   transform:rotateY(0deg);opacity:1;
-  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 46px,#000 calc(100% - clamp(88px,12vh,140px)),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 46px,#000 calc(100% - clamp(88px,12vh,140px)),transparent 100%)}
 .leaf.in{animation:leafIn .6s cubic-bezier(.45,.05,.35,1) both}
 .leaf.out{animation:leafOut .6s cubic-bezier(.45,.05,.35,1) both;z-index:2}
 @keyframes leafIn{from{transform:rotateY(72deg);opacity:0}to{transform:rotateY(0);opacity:1}}
@@ -277,7 +279,10 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .lines{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.75;color:var(--ink-2);
   white-space:pre-line}
 .rback{position:absolute;left:var(--gut);top:clamp(22px,4vh,44px);z-index:5;
-  padding:0 0 9px;white-space:nowrap}
+  padding:0 0 9px;white-space:nowrap;max-width:calc(100% - 2*var(--gut));overflow:hidden;text-overflow:ellipsis;
+  transition:opacity .32s ease,transform .32s ease}
+#reader.scrolled .rback{opacity:0;transform:translateY(-5px);pointer-events:none}
+body.reading .sol-stack{opacity:0;pointer-events:none}
 .rback::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--line2)}
 .rback:hover{color:var(--ink)}
 .rfoot{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(80px,9.6vh,108px);z-index:6;
@@ -4363,9 +4368,16 @@ var views = {};
     var p = POEMS[i];
     return '<div class="poem"><h3 class="ptitle">'+esc(p.t)+'</h3><p class="lines">'+esc(p.b)+'</p>'+SIGN+'</div>';
   }
+  function leafScroll(e){
+    var t = e.target.scrollTop || 0;
+    reader.classList.toggle('scrolled', t > 8);
+  }
   function paint(i){
     idx = i;
     stage.innerHTML = '<div class="leaf">'+poemHTML(i)+'</div>';
+    var lf = stage.querySelector('.leaf');
+    if (lf) lf.addEventListener('scroll', leafScroll, {passive:true});
+    reader.classList.remove('scrolled');
     prevB.disabled = (i === 0);
     nextB.disabled = (i === POEMS.length - 1);
     syncFoot();
@@ -4401,6 +4413,8 @@ var views = {};
         inc = document.createElement('div');
     inc.className = 'leaf in';
     inc.innerHTML = poemHTML(to);
+    inc.addEventListener('scroll', leafScroll, {passive:true});
+    reader.classList.remove('scrolled');
     stage.insertBefore(inc, out);
     out.classList.add('out');
     idx = to;
@@ -4424,6 +4438,7 @@ var views = {};
     lastFocus = document.activeElement;
     reader.classList.add('on');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('reading');
     var rb = document.getElementById('rback');
     if (rb) setTimeout(function(){ rb.focus({preventScroll:true}); }, 30);
   }
@@ -4459,7 +4474,9 @@ var views = {};
   function closeReader(){
     closeToc(); hideJump(); solStop();
     reader.classList.remove('on');
+    reader.classList.remove('scrolled');
     document.body.style.overflow = '';
+    document.body.classList.remove('reading');
     if (lastFocus && lastFocus.focus){ try { lastFocus.focus({preventScroll:true}); } catch(_){} lastFocus = null; }
   }
   document.getElementById('rback').addEventListener('click', closeReader);
