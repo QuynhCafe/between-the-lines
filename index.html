@@ -377,6 +377,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 @keyframes solpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 
 @media (max-width:720px){
+  body[data-view^="tap-"] .sol-stack{opacity:0;pointer-events:none}
   .sol-stack{right:18px;top:16px}
   .sol{height:46px;width:46px;padding:0;justify-content:center;gap:0}
   .sol svg{width:24px;height:34px}
@@ -4255,6 +4256,7 @@ var views = {};
   var curView = 'home';
   function show(id){
     if (id !== curView){ solStop(); curView = id; }
+    document.body.setAttribute('data-view', id);
     var v = views[id] || views.soon;
     if (id === 'soon' || titles[id]) document.getElementById('soon-title').textContent = titles[id] || '';
     for (var k in views){ views[k].classList.remove('on'); }
