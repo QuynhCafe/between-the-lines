@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 
 /* ---------- falling letters ---------- */
-.letters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.letters{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .letters span{position:absolute;top:0;left:0;font-family:var(--serif);font-style:italic;
   color:var(--ink);line-height:1;will-change:transform,opacity;transform-origin:50% 50%}
 
@@ -344,9 +344,9 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 </head>
 <body>
 
-<div class="letters" id="letters" aria-hidden="true"></div>
 
 <section id="home" class="view on">
+    <div class="letters" id="letters" aria-hidden="true"></div>
   <div class="home-inner">
     <header class="mast">
       <h1>Between Lines</h1>
@@ -4201,12 +4201,13 @@ var views = {};
   function build(){
     layer.innerHTML = ''; words = []; title = []; fill = [];
     var W = window.innerWidth, H = window.innerHeight, mob = W <= 720;
+    var hb = layer.getBoundingClientRect(), ox = hb.left, oy = hb.top;
     var fs = mob ? 12.5 : 15, lh = mob ? 21 : 26;
     var bx = mob ? W * 0.45 : W * 0.60;
     var by = mob ? H * 0.635 : H * 0.16;
 
     var probe = document.createElement('div');
-    probe.style.cssText = 'position:absolute;left:' + bx + 'px;top:' + by + 'px;font-family:var(--serif);' +
+    probe.style.cssText = 'position:absolute;left:' + (bx - ox) + 'px;top:' + (by - oy) + 'px;font-family:var(--serif);' +
       'font-size:' + fs + 'px;line-height:' + lh + 'px;white-space:pre;visibility:hidden;pointer-events:none';
     for (var li = 0; li < LINES.length; li++){
       var d = document.createElement('div');
@@ -4232,7 +4233,7 @@ var views = {};
         sp.textContent = text[i2];
         sp.style.fontSize = fs + 'px';
         layer.appendChild(sp);
-        words.push({el: sp, ch: text[i2], x1: Math.round(rect.left), y1: Math.round(rect.top),
+        words.push({el: sp, ch: text[i2], x1: Math.round(rect.left - ox), y1: Math.round(rect.top - oy),
                     x0: 0, y0: 0, rot: 0, d: (seq / total) * 0.15, fd: 0, dx: 0, dy: 0, frot: 0, a: -1, b: -1});
         seq++;
       }
@@ -4252,7 +4253,7 @@ var views = {};
       tr.setStart(tnode, q); tr.setEnd(tnode, q + 1);
       var trc = tr.getBoundingClientRect();
       if (!trc.width) continue;
-      trecs.push({ch: TITLE[q], left: trc.left, top: trc.top});
+      trecs.push({ch: TITLE[q], left: trc.left - ox, top: trc.top - oy});
       if (trc.left < tminL) tminL = trc.left;
       if (trc.right > tmaxR) tmaxR = trc.right;
       if (trc.top < tminT) tminT = trc.top;
@@ -4283,7 +4284,7 @@ var views = {};
         hr.setStart(hn, q3); hr.setEnd(hn, q3 + 1);
         var hrc = hr.getBoundingClientRect();
         if (!hrc.width) continue;
-        brecs.push({ch: TITLE_B[q3], x: hrc.left, y: hrc.top});
+        brecs.push({ch: TITLE_B[q3], x: hrc.left - ox, y: hrc.top - oy});
       }
     }
 
@@ -4366,25 +4367,23 @@ var views = {};
     apply(reduce ? T_SETTLE - 0.01 : elapsed());
   }
 
-  function run(){
-    T0 = performance.now();
-    (function step(now){
-      var sec = (now - T0) / 1000;
-      ent = Math.min(1, sec / 1.2);
-      apply(sec);
-      requestAnimationFrame(step);
-    })(T0);
+  var rafId = 0, running = false;
+  function frame(now){
+    var sec = (now - T0) / 1000;
+    ent = Math.min(1, sec / 1.2);
+    apply(sec);
+    rafId = requestAnimationFrame(frame);
   }
-
-  var faded = false;
-  window.addEventListener('scroll', function(){
-    if (faded) return;
-    if (elapsed() % P <= T_DISP && window.pageYOffset > 80){
-      faded = true;
-      layer.style.transition = 'opacity 300ms linear';
-      layer.style.opacity = '0';
-    }
-  }, {passive: true});
+  function startLoop(){ if (running) return; running = true; rafId = requestAnimationFrame(frame); }
+  function stopLoop(){ running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
+  function run(){ T0 = performance.now(); startLoop(); }
+  if (window.IntersectionObserver){
+    new IntersectionObserver(function(es){
+      for (var i = 0; i < es.length; i++){
+        if (es[i].isIntersecting) startLoop(); else stopLoop();
+      }
+    }, {threshold: 0}).observe(layer);
+  }
 
   function start(){ build(); if (reduce){ ent = 1; apply(T_SETTLE - 0.01); } else run(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
