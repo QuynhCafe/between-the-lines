@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Between Lines · Giữa Những Dòng</title>
-<link rel="stylesheet" href="fonts.css?v=nr2">
+<link rel="stylesheet" href="fonts.css?v=cg1">
 <style>
 :root{
   --paper:#F6F3EB; --ink:#181818; --ink-2:#212121;
   --sepia:#4A4640; --sepia-2:#6E6A63; --moss:#635F3A;
   --line:rgba(24,24,24,.5); --line2:rgba(24,24,24,.24); --wavec:rgba(24,24,24,.45);
   --weave:overlay;
-  --serif:"Newsreader",Georgia,serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
   --mono:"Roboto Mono","Liberation Mono",ui-monospace,"Courier New",monospace;
   --gut:clamp(26px,9vw,150px);
 }
@@ -42,16 +42,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 
 /* ---------- home ---------- */
 .home-inner{padding:clamp(56px,15vh,150px) var(--gut) 30vh;position:relative;z-index:1}
+.home-waves{position:absolute;left:0;bottom:0;width:100%;height:min(78vh,760px);z-index:0;color:var(--wavec);opacity:.5;pointer-events:none}
 .mast{max-width:none}
-.mast h1{font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.14;
+.mast h1{font-weight:400;font-size:clamp(38px,4.25vw,53px);line-height:1.12;
   letter-spacing:.005em;margin:0;color:var(--ink)}
-.mast .viet{font-family:var(--serif);font-size:clamp(16px,1.45vw,20px);line-height:1.4;
+.mast .viet{font-family:var(--serif);font-size:clamp(20px,1.8vw,25px);line-height:1.3;
   color:var(--ink);margin:.3em 0 0;letter-spacing:.012em}
-.mast .intro{font-family:var(--serif);font-style:normal;font-weight:600;font-size:15.5px;line-height:1.55;letter-spacing:.01em;
+.mast .intro{font-family:var(--serif);font-style:normal;font-weight:600;font-size:19.5px;line-height:1.45;letter-spacing:.01em;
   text-transform:none;color:var(--ink);margin:clamp(54px,11vh,130px) 0 0}
 .shelves{margin-top:clamp(90px,26vh,240px);display:block}
 .shelf{display:block;width:max-content;font-family:var(--serif);font-weight:400;text-transform:uppercase;
-  font-size:clamp(19px,2.1vw,26px);line-height:1.35;color:var(--ink);
+  font-size:clamp(24px,2.6vw,33px);line-height:1.3;color:var(--ink);
   padding-bottom:5px;position:relative;white-space:nowrap}
 .shelf::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
   background:var(--moss);transition:width .62s cubic-bezier(.22,.6,.2,1)}
@@ -120,7 +121,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .poem{max-width:50ch;transform-origin:left center}
 .ptitle{font-weight:400;font-size:clamp(19px,1.6vw,22px);color:var(--ink);
   margin:0 0 clamp(20px,4vh,36px);letter-spacing:.005em}
-.lines{margin:0;font-size:clamp(14.5px,1.2vw,17px);line-height:2.02;color:var(--ink-2);
+.lines{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.75;color:var(--ink-2);
   white-space:pre-line}
 .rback{position:absolute;left:var(--gut);top:clamp(22px,4vh,44px);z-index:5;
   padding:0 0 9px;white-space:nowrap}
@@ -189,10 +190,10 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 @media (max-width:720px){
   :root{--gut:clamp(22px,7vw,34px)}
   .home-inner{padding-top:16vh;padding-bottom:34vh}
-  .mast h1{font-size:30px}
+  .mast h1{font-size:38px}
   .mast .mono{font-size:8.5px;letter-spacing:.18em;line-height:2}
   .shelves{margin-top:24vh}
-  .shelf{font-size:20px}
+  .shelf{font-size:22px}
   .shelf+.shelf{margin-top:18vh}
   .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
   .sec-inner{padding-top:9vh;padding-bottom:34vh}
@@ -201,7 +202,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   .lede{margin-bottom:9vh}
   .band{height:40px}
   .leaf{padding:15vh var(--gut) 20vh;align-items:flex-start}
-  .lines{font-size:15px;line-height:1.95}
+  .lines{font-size:19px;line-height:1.7}
   .ptitle{font-size:20px;margin-bottom:22px}
   .rband{width:150px;height:34px}
   .rnav{bottom:26px;gap:18px}
@@ -219,7 +220,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .tp-crumb:hover{color:var(--ink)}
 .tp-body{position:relative;z-index:2;padding:clamp(120px,17vh,168px) var(--gut) var(--tpb,240px);
   max-width:52%}
-.tp-title{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1.06;letter-spacing:.005em;
+.tp-title{font-family:var(--serif);font-weight:400;font-size:clamp(43px,4.5vw,58px);line-height:1.02;letter-spacing:.005em;
   margin:0;color:var(--ink)}
 .tp-viet{font-style:italic;font-size:clamp(15px,1.35vw,17px);line-height:1.5;color:var(--ink);
   margin:clamp(18px,2.4vh,26px) 0 0;letter-spacing:.012em}
@@ -231,13 +232,13 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   text-transform:uppercase;color:var(--sepia-2);margin:13px 0 0;max-width:250px}
 .tp-wave{display:block;width:140px;height:26px;margin:clamp(20px,3.4vh,30px) 0 0;color:var(--wavec)}
 .tp-poem{margin:clamp(30px,5vh,52px) 0 0;max-width:332px}
-.tp-st{margin:0;font-family:var(--serif);font-size:clamp(15px,1.25vw,16.5px);line-height:1.88;
+.tp-st{margin:0;font-family:var(--serif);font-size:clamp(19px,1.6vw,21px);line-height:1.7;
   color:var(--ink-2);white-space:pre-line}
 .tp-st+.tp-st{margin-top:1.55em;font-style:italic;color:var(--sepia)}
 .tp-list{margin:clamp(26px,4.4vh,44px) 0 0;max-width:262px}
 .tp-item{display:block;width:100%;position:relative;padding:0 0 4px}
 .tp-item+.tp-item{margin-top:clamp(30px,4.6vh,46px)}
-.tp-item .t{display:block;font-family:var(--serif);font-size:clamp(15px,1.25vw,16.5px);
+.tp-item .t{display:block;font-family:var(--serif);font-size:clamp(19px,1.6vw,21px);
   line-height:1.62;color:var(--ink);position:relative;width:max-content;max-width:100%;padding-bottom:2px}
 .tp-item .t::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
   background:var(--moss);opacity:.6;transition:width .55s cubic-bezier(.22,.6,.2,1)}
@@ -259,7 +260,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   .tp-body{max-width:none;padding:clamp(86px,12vh,110px) var(--gut) clamp(6px,1.5vh,14px)}
   .tp-crumb{font-size:8px;letter-spacing:.18em;padding-bottom:10px}
   .tp-head{top:clamp(22px,4.4vh,34px)}
-  .tp-title{font-size:34px}
+  .tp-title{font-size:40px}
   .tp-viet{font-size:15px;margin-top:16px}
   .tp-rules{margin-top:18px}
   .tp-rule.dot{width:58px}
@@ -294,7 +295,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .tpm-scorch{position:absolute;width:7px;height:6px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,25,20,.50),rgba(30,25,20,.16) 55%,rgba(30,25,20,0))}
 
 #tap-mau-muon .tp-body{padding-top:clamp(120px,17vh,168px);max-width:none}
-#tap-mau-muon .tp-title{font-size:clamp(27px,2.5vw,33px)}
+#tap-mau-muon .tp-title{font-size:clamp(34px,3.1vw,42px)}
 #tap-mau-muon .tp-poem{max-width:26ch;margin-top:clamp(20px,3vh,28px)}
 #tap-mau-muon .tp-st{font-size:clamp(13.5px,1.02vw,14.5px);line-height:2.1}
 
@@ -334,7 +335,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 @media (max-width:720px){
   #tap-mau-muon .tp-body{padding-top:clamp(86px,12vh,110px);max-width:none}
   #tap-mau-muon .tp-poem{max-width:none}
-  #tap-mau-muon .tp-title{font-size:30px}
+  #tap-mau-muon .tp-title{font-size:37px}
   .tpm-burn{width:100%}
     .tpm-crane{width:3.5px;height:3.5px}
   .tpm-horizon,.tpm-crane{display:none}
@@ -347,6 +348,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 
 <section id="home" class="view on">
     <div class="letters" id="letters" aria-hidden="true"></div>
+  <svg class="home-waves" id="home-waves" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="home-inner">
     <header class="mast">
       <h1>Giữa Những Dòng</h1>
@@ -4202,7 +4204,7 @@ var views = {};
     layer.innerHTML = ''; words = []; title = []; fill = [];
     var W = window.innerWidth, H = window.innerHeight, mob = W <= 720;
     var hb = layer.getBoundingClientRect(), ox = hb.left, oy = hb.top;
-    var fs = mob ? 12.5 : 15, lh = mob ? 21 : 26;
+    var fs = mob ? 14 : 17, lh = mob ? 23 : 28;
     var shelvesAll = document.querySelectorAll('.shelves .shelf');
     var shelfC = [], shelfR = 0, i0;
     for (i0 = 0; i0 < shelvesAll.length; i0++){
@@ -4222,6 +4224,11 @@ var views = {};
       probe.appendChild(d);
     }
     layer.appendChild(probe);
+    if (mob){
+      var pw = 0;
+      for (var pi = 0; pi < probe.children.length; pi++) pw = Math.max(pw, probe.children[pi].getBoundingClientRect().width);
+      if (pw && bx + pw > W - 14) bx = Math.max(shelfR + 12, W - 14 - pw);
+    }
 
     var total = 0;
     for (var a0 = 0; a0 < LINES.length; a0++)
@@ -4501,6 +4508,8 @@ var views = {};
   }
 
   function draw(){
+    var hw = document.getElementById('home-waves');
+    if (hw) waves(hw);
     secs.forEach(function(sec){
       var r = sec.querySelector('.tp-rain'), w = sec.querySelector('.tp-waves');
       if (r) rain(r);
