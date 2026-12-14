@@ -4114,7 +4114,7 @@ var views = {};
       fk = c01((fall - it.fd) / (1 - it.fd));
       fe = Math.pow(fk, 1.5);
       var drift = Math.min(1, fk * 2.6);
-      if (it.conv){
+      if (it.conv && fk >= it.conv.fkAt){
         var cv = it.conv, ttc = cv.tt;
         var g2 = c01((gath - ttc.d) / (1 - ttc.d));
         var ge2 = 1 - Math.pow(1 - g2, 3);
@@ -4287,7 +4287,7 @@ var views = {};
       var cw = words[best], ttc0 = title[ti];
       var tg = TSTART + ttc0.d * (TEND - TSTART);
       var fkAt = c01((((tg - HOLD) / (FALL - HOLD)) - cw.fd) / (1 - cw.fd));
-      cw.conv = {tt: ttc0, tg: tg, scale: tfs / fs,
+      cw.conv = {tt: ttc0, tg: tg, scale: tfs / fs, fkAt: fkAt,
                  x0: cw.x1 + cw.dx * Math.min(1, fkAt * 2.6),
                  y0: cw.y1 + cw.dy * Math.pow(fkAt, 1.5),
                  rot0: cw.frot * fkAt};
