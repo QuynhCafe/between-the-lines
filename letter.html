@@ -31,10 +31,12 @@ body{
 .letter.open{opacity:1;transform:none}
 .col-text{max-width:62ch;min-width:0}
 .col-img{min-width:0;margin:0}
-.col-img img{display:block;width:100%;height:auto;
-  mix-blend-mode:multiply;
-  -webkit-mask-image:radial-gradient(120% 110% at 50% 45%,#000 58%,rgba(0,0,0,.55) 82%,rgba(0,0,0,0) 100%);
-  mask-image:radial-gradient(120% 110% at 50% 45%,#000 58%,rgba(0,0,0,.55) 82%,rgba(0,0,0,0) 100%)}
+.col-img img{display:block;width:100%;height:auto;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 11%,#000 89%,rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 11%,#000 89%,rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(46px,6vw,86px);line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
