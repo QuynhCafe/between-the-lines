@@ -64,7 +64,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .mates .mono{color:var(--sepia-2)}
 .mates-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);margin-top:clamp(16px,2.4vh,28px)}
 .mate{min-width:0}
-.mate .ph{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.mate{cursor:pointer}
+.mate .ph{display:block;width:100%}
 .mate img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;
   filter:saturate(.92) contrast(1.02);transition:filter .5s ease,transform 1.2s cubic-bezier(.22,.6,.2,1)}
 .mate .ph:hover img,.mate .ph:focus-visible img{filter:none;transform:scale(1.012)}
@@ -73,7 +74,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .mate .n{display:block;margin-top:5px;font-family:var(--serif);font-weight:600;font-size:13.5px;line-height:1.22;
   letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
 .mate .g{display:block;margin-top:5px;font-style:italic;font-size:12.5px;line-height:1.45;color:var(--sepia-2)}
-.mate .tx:hover .n,.mate .tx:focus-visible .n{color:var(--moss)}
+.mate .tx:hover .n,.mate:hover .n{color:var(--moss)}
+.mate .yl{display:inline-block;margin-top:7px;font-size:7.6px;letter-spacing:.08em;color:var(--sepia-2);
+  text-transform:none;border-bottom:1px solid var(--line2);padding-bottom:1px;word-break:break-all}
+.mate .yl:hover{color:var(--moss);border-color:var(--moss)}
 
 /* ---------- companions: full articles ---------- */
 .doc-inner{padding:clamp(30px,8vh,86px) var(--gut) clamp(120px,22vh,220px)}
@@ -87,6 +91,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   letter-spacing:.02em;color:var(--ink);margin:0 0 8px;text-transform:uppercase}
 .mf-tag{font-style:italic;font-size:clamp(15px,1.35vw,17px);line-height:1.6;color:var(--sepia);margin:0 0 clamp(18px,2.6vh,26px)}
 .mf-body p{font-size:clamp(15.5px,1.25vw,17px);line-height:1.78;color:var(--ink-2);margin:0 0 1.15em;max-width:66ch}
+.mf-works{margin:0 0 clamp(18px,2.6vh,26px);display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.mf-works .mono{font-size:8px;letter-spacing:.2em;color:var(--sepia-2)}
+.pend{font-style:italic;font-size:14px;color:var(--sepia-2)}
 .lnk{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:.14em;color:var(--sepia-2);text-decoration:none;
   border-bottom:1px solid var(--line2);padding-bottom:2px}
 .lnk:hover{color:var(--moss);border-color:var(--moss)}
@@ -452,69 +459,74 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
     <section class="mates" id="mates">
       <p class="mono">Những Người Đồng Hành</p>
       <div class="mates-row">
-        <div class="mate">
-          <a class="ph" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener" aria-label="Đỗ Thanh Khang trên YouTube"><img src="img/nguoi/khang.jpg" alt="Đỗ Thanh Khang" loading="lazy"></a>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-khang">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-khang" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/khang.jpg" alt="Đỗ Thanh Khang" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
             <span class="n">Đỗ Thanh Khang</span>
             <span class="g">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
-          </button>
+            <a class="yl mono" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">youtube.com/@nhacsiothanhkhang7669</a>
+          </span>
         </div>
-        <div class="mate">
-          <button class="ph" type="button" data-go="dong-hanh-bai" data-to="m-namvinh" aria-label="Bài viết về Nam Vĩnh"><img src="img/nguoi/namvinh.jpg" alt="Nam Vĩnh" loading="lazy"></button>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-namvinh">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-namvinh" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/namvinh.jpg" alt="Nam Vĩnh" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
             <span class="n">Nam Vĩnh</span>
             <span class="g">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</span>
-          </button>
+          </span>
         </div>
-        <div class="mate">
-          <button class="ph" type="button" data-go="dong-hanh-bai" data-to="m-tomai" aria-label="Bài viết về Tố Mai"><img src="img/nguoi/tomai.jpg" alt="Tố Mai" loading="lazy"></button>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-tomai">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-tomai" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/tomai.jpg" alt="Tố Mai" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
             <span class="n">Tố Mai</span>
             <span class="g">một tiếng hát trắc ẩn - một trái tim tài hoa</span>
-          </button>
+          </span>
         </div>
-        <div class="mate">
-          <a class="ph" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener" aria-label="Vĩnh Hà trên YouTube"><img src="img/nguoi/vinhha.jpg" alt="Vĩnh Hà" loading="lazy"></a>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-vinhha">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-vinhha" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/vinhha.jpg" alt="Vĩnh Hà" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
             <span class="n">Vĩnh Hà</span>
             <span class="g">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</span>
-          </button>
+            <a class="yl mono" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener">youtube.com/watch?v=Zh8woPxWEIU</a>
+          </span>
         </div>
-        <div class="mate">
-          <button class="ph" type="button" data-go="dong-hanh-bai" data-to="m-philjjet" aria-label="Bài viết về Philjjet"><img src="img/nguoi/philjjet.jpg" alt="Philjjet" loading="lazy"></button>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-philjjet">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-philjjet" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/philjjet.jpg" alt="Philjjet" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
             <span class="n">Philjjet</span>
             <span class="g">Nốt nhạc chữa lành & Ánh nắng California</span>
-          </button>
+          </span>
         </div>
-        <div class="mate">
-          <a class="ph" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener" aria-label="Thường Duệ Hi trên YouTube"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi" loading="lazy"></a>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-duehi">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-duehi" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">NHẠC SĨ</span>
             <span class="n">Thường Duệ Hi</span>
             <span class="g">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
-          </button>
+            <a class="yl mono" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">youtube.com/@QuynhCafe</a>
+          </span>
         </div>
-        <div class="mate">
-          <a class="ph" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener" aria-label="Thanh Lãm trên YouTube"><img src="img/nguoi/thanhlam.jpg" alt="Thanh Lãm" loading="lazy"></a>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-thanhlam">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-thanhlam" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/thanhlam.jpg" alt="Thanh Lãm" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">CA SĨ</span>
             <span class="n">Thanh Lãm</span>
             <span class="g">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</span>
-          </button>
+            <a class="yl mono" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener">youtube.com/watch?v=GcgEqPx8I24</a>
+          </span>
         </div>
-        <div class="mate">
-          <a class="ph" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener" aria-label="Lệ Hoa trên YouTube"><img src="img/nguoi/lehoa.jpg" alt="Lệ Hoa" loading="lazy"></a>
-          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-lehoa">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-lehoa" role="link" tabindex="0">
+          <span class="ph"><img src="img/nguoi/lehoa.jpg" alt="Lệ Hoa" loading="lazy"></span>
+          <span class="tx">
             <span class="r mono">CA SĨ</span>
             <span class="n">Lệ Hoa</span>
             <span class="g">Tiếng hát mộc mạc sâu lắng như tiếng lòng</span>
-          </button>
+            <a class="yl mono" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">youtube.com/@huongtrahuynhthi691</a>
+          </span>
         </div>
       </div>
     </section>
@@ -537,6 +549,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Những kiệt tác như 'Giọt Nước Mắt Ba Vì', 'Đoá Hoa Đời' – những nỗi niềm Tuệ Hương thành kính tặng Đấng sinh thành – đã được chú trân trọng dệt nên bằng tất cả sự thấu cảm thiêng liêng nhất. Trong mỗi đêm sự kiện thiện tâm, nơi lòng người gieo hạt lành vào con chữ và đời, chú đều hiện diện như một vầng sáng dung dị, kiên định. Trân quý chú – người chú, người thầy đời đã thắp lại tình yêu cho chiếc ngòi bút đơn sơ trên chặng đường viết giữa thực hư và mộng mị.</p>
       </div>
       <a class="lnk mono" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">youtube.com/@nhacsiothanhkhang7669</a>
+          <p class="mf-works"><span class="mono">Tác phẩm</span><a class="lnk" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">Album nhạc phổ thơ trên YouTube</a></p>
     </article>
     <article class="mate-full" id="m-namvinh">
       <img class="mf-img" src="img/nguoi/namvinh.jpg" alt="Nam Vĩnh">
@@ -548,6 +561,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Không chỉ sở hữu 'ngón đàn guitar trứ danh' với tiếng tơ ma mị, anh còn là một nhạc sĩ đa tài hiếm có. Ở nhạc sĩ Nam Vĩnh, người ta thấy sự giao thoa tinh tế giữa phong thái hiện đại phóng khoáng và nét cổ điển chỉn chu, pha lẫn chút u hoài của Blues cùng tiếng Saxophone da diết, nồng nàn. Bằng tư duy hòa âm phối khí tài hoa và một trái tim yêu nghề, anh biến mỗi vần thơ thành một không gian âm nhạc sống động, nơi giai điệu và ca từ cùng hòa quyện. 'Đêm Đông Ba Mươi' - một tác phẩm kinh điển đã lấy đi bao giọt nước mắt và nhận về những tràng pháo tay đong đầy xúc cảm của người nghe trong các đêm sự kiện. Rất da diết, rất đời.</p>
       </div>
 
+          <p class="mf-works"><span class="mono">Tác phẩm</span><span class="pend">Danh sách đang cập nhật</span></p>
     </article>
     <article class="mate-full" id="m-tomai">
       <img class="mf-img" src="img/nguoi/tomai.jpg" alt="Tố Mai">
@@ -559,6 +573,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Là một nhà giáo mang trái tim nhạy cảm, một nhà thơ luôn đắm đuối với từng vệt sáng của con chữ, chị đón nhận thi ca bằng sự trân quý sâu sắc của một tâm hồn gieo mầm tri thức. Sự kết hợp tự nhiên giữa tư duy sâu lắng của người cầm phấn và tâm hồn mềm mại của người làm thơ đã giúp chị dệt nên những giai điệu phổ thơ Tuệ Hương (giai đoạn 2023 – 2025) vừa tràn ngập tính triết lý, vừa dạt dào tình người. Những khúc ca viết về Sài Gòn và chặng đường nhân sinh ấy đơm hoa từ sự đồng điệu, bản nào cũng chan chứa tình cảm cùng niềm khắc nhớ thiết tha. Nổi bật trong số đó là 'Hạc Nhớ' - tác phẩm khắc họa bóng hình Mẹ và nỗi lòng đằng đẵng hai mươi năm của người con xa xứ. Đó không chỉ là một bài hát, mà là chốn trở về thầm lặng, một khoảng dừng để Tuệ Hương lại được lặng lẽ nghe trong mỗi mùa xa xứ nhớ thương.</p>
       </div>
 
+          <p class="mf-works"><span class="mono">Tác phẩm</span><span class="pend">Danh sách đang cập nhật</span></p>
     </article>
     <article class="mate-full" id="m-vinhha">
       <img class="mf-img" src="img/nguoi/vinhha.jpg" alt="Vĩnh Hà">
@@ -570,6 +585,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Đồng hành cùng anh trên hành trình đẹp đẽ ấy là bà xã - nữ sĩ Tô Mỹ Phượng, cũng là người chị dịu dàng của Tuệ Hương. Nhiều đêm, chị lặng lẽ ngồi lại cùng nhạc và thơ, tỉ mỉ dệt nên những thước phim đầy nghệ thuật, chỉn chu và lắng đọng bằng tất cả tình yêu cùng sự trân quý dành cho người gieo chữ. Anh và chị - những người thầy, người cô cao quý vẫn đang ngày ngày dìu dắt từng chiếc vĩ cầm bé xinh ngân vang giữa những giấc mơ rực rỡ của đời. Trân quý biết bao một sự hữu duyên hiền hòa, một điểm giao thoa đẹp của những tâm hồn đồng điệu.</p>
       </div>
       <a class="lnk mono" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener">www.youtube.com/watch?v=Zh8woPxWEIU</a>
+          <p class="mf-works"><span class="mono">Tác phẩm</span><a class="lnk" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener">Album nhạc phổ thơ trên YouTube</a></p>
     </article>
     <article class="mate-full" id="m-philjjet">
       <img class="mf-img" src="img/nguoi/philjjet.jpg" alt="Philjjet">
@@ -581,6 +597,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Dùng cả y đức lẫn âm nhạc để chữa lành, anh gửi gắm vào từng nốt nhạc sự trân quý sâu sắc dành cho thơ ca và tình người. Tác phẩm "Ta Vẫn Là Đứa Trẻ" (2021) là một dấu ấn sâu đậm, là cõi trở về trong trẻo. Nơi những lo âu kiếp người khép lại, nhường chỗ cho hồn nhiên nguyên sơ được thắp sáng. Trân quý một tâm hồn nghệ sĩ đã vỗ về từng câu chữ bằng những giai điệu ngập tràn ánh nắng.đã vỗ về và nâng niu từng câu chữ thi thơ.</p>
       </div>
 
+          <p class="mf-works"><span class="mono">Tác phẩm</span><span class="pend">Danh sách đang cập nhật</span></p>
     </article>
     <article class="mate-full" id="m-duehi">
       <img class="mf-img" src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi">
@@ -592,6 +609,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Âm nhạc qua bàn tay và tâm tưởng của chị mang dải phổ màu ngập tràn sắc thái, có lúc rộn rã reo vui như tia nắng hờn dỗi của bình minh, lại có khi chìm lắng u hoài như vệt sáng muộn mằn nơi hoàng hôn tắt bóng. Dù mối hữu duyên giữa hai tâm hồn chỉ mới chớm nở trong những ngày đầu năm 2026, nhưng chuỗi tác phẩm thơ được chị thắp nốt cứ nối dài, tự nhiên như dòng chảy vốn phải thế. "Những Bước Trần Mộng Mị " - bản hòa ca được Tuệ Hương nâng niu viết ra giữa một chiều rối ren của kiếp vô thường đã được Duệ Hi dệt nhạc không bằng sự gò gẫm của kỹ nghệ, mà bằng sự thấu cảm nhẹ nhàng của một người bạn đồng hành, cùng nắm tay bước qua những chao ôi của cuộc đời.</p>
       </div>
       <a class="lnk mono" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">www.youtube.com/@QuynhCafe</a>
+          <p class="mf-works"><span class="mono">Tác phẩm</span><a class="lnk" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">Album nhạc phổ thơ trên YouTube</a></p>
     </article>
     <article class="mate-full" id="m-thanhlam">
       <img class="mf-img" src="img/nguoi/thanhlam.jpg" alt="Thanh Lãm">
@@ -603,6 +621,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Trở thành 'linh hồn thanh âm' gắn bó bền bỉ qua hàng loạt tác phẩm, Thanh Lãm chính là chiếc cầu nối đưa những vần thơ của Tuệ Hương chạm sâu vào trái tim người nghe. Trân quý biết bao một tiếng hát tri kỷ - người chị đã dùng từng hơi thở và trái tim mình để nâng niu, thắp sáng cho những mùa thơ thêm trọn vẹn.</p>
       </div>
       <a class="lnk mono" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener">www.youtube.com/watch?v=GcgEqPx8I24</a>
+          <p class="mf-works"><span class="mono">Tác phẩm</span><a class="lnk" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener">Album nhạc phổ thơ trên YouTube</a></p>
     </article>
     <article class="mate-full" id="m-lehoa">
       <img class="mf-img" src="img/nguoi/lehoa.jpg" alt="Lệ Hoa">
@@ -614,6 +633,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       <p>Sở hữu chất giọng rầm mộc mạc mang dấu vết của thời gian, nghệ sĩ Lệ Hoa là người chị lớn lặng lẽ ôm đàn guitar dệt nên những nốt nhạc tự sự giữa chốn đời xao động. Chị hát không phải để phô diễn kỹ nghệ hay tìm kiếm ánh đèn sân khấu, mà hát như một cách trải lòng hát trong cơn vui, cơn buồn, hát khi tâm hồn hoàn toàn thấu cảm từng con chữ, từng thanh nốt.</p>
       </div>
       <a class="lnk mono" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">www.youtube.com/@huongtrahuynhthi691</a>
+          <p class="mf-works"><span class="mono">Tác phẩm</span><a class="lnk" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">Album nhạc phổ thơ trên YouTube</a></p>
     </article>
   </div>
 </section>
@@ -4285,6 +4305,7 @@ var views = {};
       if (found){ POEMS = TAPS[found.tap].poems; TAPNAME = TAPS[found.tap].name; rebuildToc(); openPoem(found.i); }
       return;
     }
+    if (e.target.closest('a[href]')) return;
     var open = e.target.closest('[data-open]');
     if (open){
       var oi = parseInt(open.getAttribute('data-open'), 10);

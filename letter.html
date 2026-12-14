@@ -31,7 +31,10 @@ body{
 .letter.open{opacity:1;transform:none}
 .col-text{max-width:62ch;min-width:0}
 .col-img{min-width:0;margin:0}
-.col-img img{display:block;width:100%;height:auto}
+.col-img img{display:block;width:100%;height:auto;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(120% 110% at 50% 45%,#000 58%,rgba(0,0,0,.55) 82%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(120% 110% at 50% 45%,#000 58%,rgba(0,0,0,.55) 82%,rgba(0,0,0,0) 100%)}
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(46px,6vw,86px);line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
@@ -63,7 +66,7 @@ body{
   <p class="loi-ngo">Một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ tiếng lá thở bên nhịp trôi thong thả của thời gian. Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống năm dòng kẻ ngang, gửi gắm vào từng ô chữ dịu dàng. Nơi đây, thật gần gũi trong niềm riêng mang.</p>
   <div class="sign">/ nvlmdtvx /</div>
   </div>
-  <aside class="col-img" aria-hidden="true"></aside>
+  <aside class="col-img"><img src="img/j.jpg" alt="Chân dung người viết" width="864" height="1152"></aside>
 </main>
 <script>
 (function(){
