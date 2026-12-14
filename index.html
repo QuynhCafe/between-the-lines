@@ -4226,6 +4226,7 @@ var views = {};
     }, 620);
   }
   function openReader(i){
+    solStop();
     if (!POEMS.length){
       var ks = Object.keys(TAPS);
       if (ks.length){ POEMS = TAPS[ks[0]].poems; TAPNAME = TAPS[ks[0]].name; rebuildToc(); }
