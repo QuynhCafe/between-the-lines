@@ -4310,6 +4310,17 @@ var views = {};
     })(T0);
   }
 
+  var faded = false;
+  window.addEventListener('scroll', function(){
+    if (faded) return;
+    var sec = T0 ? (performance.now() - T0) / 1000 : 0;
+    if (sec <= TEND && window.pageYOffset > 80){
+      faded = true;
+      layer.style.transition = 'opacity 300ms linear';
+      layer.style.opacity = '0';
+    }
+  }, {passive: true});
+
   function start(){ build(); if (reduce){ ent = 1; apply(S1); } else run(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
   else start();
