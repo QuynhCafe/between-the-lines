@@ -4088,7 +4088,7 @@ var views = {};
   var TITLE = 'Giữa Những Dòng'.normalize('NFC');
   var POOL = 'aăâbcdđeêghiklmnopqrstuvxy';
   var words = [], title = [], fill = [], ent = 0, raf = 0, built = false;
-  var S1 = 0.25, HOLD = 0.60, FALL = 1.08, TSTART = 1.00, TEND = 1.46;
+  var S1 = 0.25, HOLD = 0.60, FALL = 1.10, TSTART = 1.04, TEND = 1.46;
 
   function isLetter(c){ return /^\p{L}$/u.test(c); }
   function progress(){ return window.pageYOffset / Math.max(1, window.innerHeight); }
@@ -4112,10 +4112,11 @@ var views = {};
       rot = it.rot * (1 - e);
       fk = c01((fall - it.fd) / (1 - it.fd));
       fe = fk * fk;
-      x = sx + it.dx * fe;
+      var drift = Math.min(1, fk * 2);
+      x = sx + it.dx * drift;
       y = sy + it.dy * fe;
-      op = (base + amp * e) * km * (1 - smooth(c01((fk - 0.22) / 0.78)));
-      it.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (rot + it.frot * fe).toFixed(2) + 'deg)';
+      op = (base + amp * e) * km * (1 - smooth(c01((fk - 0.25) / 0.75)));
+      it.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (rot + it.frot * fk).toFixed(2) + 'deg)';
       it.el.style.opacity = (op * ent).toFixed(3);
     }
 
@@ -4171,7 +4172,7 @@ var views = {};
         layer.appendChild(sp);
         words.push({el: sp, x1: Math.round(rect.left), y1: Math.round(rect.top),
                     x0: 0, y0: 0, rot: 0, d: (seq / total) * 0.15,
-                    fd: (seq / total) * 0.45, dx: 0, dy: 0, frot: 0});
+                    fd: 0, dx: 0, dy: 0, frot: 0});
         seq++;
       }
     }
@@ -4230,9 +4231,10 @@ var views = {};
       w.x0 = Math.round(-0.06 * W + Math.random() * 1.12 * W);
       w.y0 = Math.round(-0.10 * H + Math.random() * 1.20 * H);
       w.rot = Math.random() * 24 - 12;
-      w.dx = Math.random() * 32 - 16;
-      w.dy = (H * 1.16) - w.y1;
-      w.frot = Math.random() * 30 - 15;
+      w.dx = (Math.random() * 2 - 1) * 0.20 * W;
+      w.dy = H * (1.10 + Math.random() * 0.30) - w.y1;
+      w.frot = Math.random() * 34 - 17;
+      w.fd = Math.random() * 0.65;
     }
 
     built = true;
