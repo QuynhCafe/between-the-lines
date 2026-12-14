@@ -59,6 +59,46 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .shelf:hover::after,.shelf:focus-visible::after{width:100%}
 .shelf+.shelf{margin-top:clamp(52px,20vh,170px)}
 
+/* ---------- companions ---------- */
+.mates{margin:clamp(70px,14vh,150px) 0 0}
+.mates .mono{color:var(--sepia-2)}
+.mates-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);margin-top:clamp(16px,2.4vh,28px)}
+.mate{min-width:0}
+.mate .ph{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.mate img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;
+  filter:saturate(.92) contrast(1.02);transition:filter .5s ease,transform 1.2s cubic-bezier(.22,.6,.2,1)}
+.mate .ph:hover img,.mate .ph:focus-visible img{filter:none;transform:scale(1.012)}
+.mate .tx{display:block;width:100%;text-align:left;margin-top:10px;padding:0}
+.mate .r{display:block;font-size:7.6px;letter-spacing:.2em;color:var(--sepia-2)}
+.mate .n{display:block;margin-top:5px;font-family:var(--serif);font-weight:600;font-size:13.5px;line-height:1.22;
+  letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
+.mate .g{display:block;margin-top:5px;font-style:italic;font-size:12.5px;line-height:1.45;color:var(--sepia-2)}
+.mate .tx:hover .n,.mate .tx:focus-visible .n{color:var(--moss)}
+
+/* ---------- companions: full articles ---------- */
+.doc-inner{padding:clamp(30px,8vh,86px) var(--gut) clamp(120px,22vh,220px)}
+.doc-inner h2{font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.08;color:var(--ink);margin:0 0 clamp(18px,3vh,26px)}
+.doc-inner .lede{font-size:clamp(15px,1.35vw,17.5px);color:var(--sepia);margin:0 0 clamp(16px,2.4vh,22px);max-width:74ch}
+.doc-inner .hint{font-size:9px;line-height:1.95;letter-spacing:.16em;color:rgba(110,106,99,.8);margin:0 0 clamp(50px,9vh,90px);max-width:74ch}
+.mate-full{max-width:640px;margin:0 0 clamp(70px,11vh,120px)}
+.mf-img{display:block;width:min(100%,340px);height:auto;margin:0 0 clamp(20px,3vh,30px)}
+.mf-label{font-size:8.5px;letter-spacing:.2em;color:var(--sepia-2);margin:0 0 10px}
+.mf-name{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.1vw,28px);line-height:1.25;
+  letter-spacing:.02em;color:var(--ink);margin:0 0 8px;text-transform:uppercase}
+.mf-tag{font-style:italic;font-size:clamp(15px,1.35vw,17px);line-height:1.6;color:var(--sepia);margin:0 0 clamp(18px,2.6vh,26px)}
+.mf-body p{font-size:clamp(15.5px,1.25vw,17px);line-height:1.78;color:var(--ink-2);margin:0 0 1.15em;max-width:66ch}
+.lnk{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:.14em;color:var(--sepia-2);text-decoration:none;
+  border-bottom:1px solid var(--line2);padding-bottom:2px}
+.lnk:hover{color:var(--moss);border-color:var(--moss)}
+@media (max-width:720px){
+  .mates{margin-top:clamp(54px,10vh,90px)}
+  .mates-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+  .mate .n{font-size:13px}
+  .mate .g{font-size:12px}
+  .doc-inner{padding-top:9vh;padding-bottom:30vh}
+  .doc-inner h2{font-size:32px}
+}
+
 /* ---------- about: envelope ---------- */
 .about{display:block;width:max-content;margin:clamp(30px,5vh,54px) 0 0;text-decoration:none;color:inherit}
 .about .mono{color:var(--sepia-2);transition:color .4s ease}
@@ -399,14 +439,182 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
       </span>
     </a>
 
-    <nav class="shelves" aria-label="Sáu ngăn">
+    <nav class="shelves" aria-label="Bảy ngăn">
       <button class="shelf s1" data-go="ngan-tho">Ngăn Thơ</button>
       <button class="shelf s2" data-go="tuyen-tap">Tuyển Tập</button>
       <button class="shelf s3" data-go="tho-pho-nhac">Thơ Phổ Nhạc</button>
       <button class="shelf s4" data-go="nhac">Nhạc</button>
       <button class="shelf s5" data-go="su-kien">Sự Kiện</button>
       <button class="shelf s6" data-go="tuong-tac">Tương Tác</button>
+      <button class="shelf s7" data-go="home" data-scroll="mates">Những Người Đồng Hành</button>
     </nav>
+
+    <section class="mates" id="mates">
+      <p class="mono">Những Người Đồng Hành</p>
+      <div class="mates-row">
+        <div class="mate">
+          <a class="ph" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener" aria-label="Đỗ Thanh Khang trên YouTube"><img src="img/nguoi/khang.jpg" alt="Đỗ Thanh Khang" loading="lazy"></a>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-khang">
+            <span class="r mono">NHẠC SĨ</span>
+            <span class="n">Đỗ Thanh Khang</span>
+            <span class="g">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
+          </button>
+        </div>
+        <div class="mate">
+          <button class="ph" type="button" data-go="dong-hanh-bai" data-to="m-namvinh" aria-label="Bài viết về Nam Vĩnh"><img src="img/nguoi/namvinh.jpg" alt="Nam Vĩnh" loading="lazy"></button>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-namvinh">
+            <span class="r mono">NHẠC SĨ</span>
+            <span class="n">Nam Vĩnh</span>
+            <span class="g">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</span>
+          </button>
+        </div>
+        <div class="mate">
+          <button class="ph" type="button" data-go="dong-hanh-bai" data-to="m-tomai" aria-label="Bài viết về Tố Mai"><img src="img/nguoi/tomai.jpg" alt="Tố Mai" loading="lazy"></button>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-tomai">
+            <span class="r mono">NHẠC SĨ</span>
+            <span class="n">Tố Mai</span>
+            <span class="g">một tiếng hát trắc ẩn - một trái tim tài hoa</span>
+          </button>
+        </div>
+        <div class="mate">
+          <a class="ph" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener" aria-label="Vĩnh Hà trên YouTube"><img src="img/nguoi/vinhha.jpg" alt="Vĩnh Hà" loading="lazy"></a>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-vinhha">
+            <span class="r mono">NHẠC SĨ</span>
+            <span class="n">Vĩnh Hà</span>
+            <span class="g">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</span>
+          </button>
+        </div>
+        <div class="mate">
+          <button class="ph" type="button" data-go="dong-hanh-bai" data-to="m-philjjet" aria-label="Bài viết về Philjjet"><img src="img/nguoi/philjjet.jpg" alt="Philjjet" loading="lazy"></button>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-philjjet">
+            <span class="r mono">NHẠC SĨ</span>
+            <span class="n">Philjjet</span>
+            <span class="g">Nốt nhạc chữa lành & Ánh nắng California</span>
+          </button>
+        </div>
+        <div class="mate">
+          <a class="ph" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener" aria-label="Thường Duệ Hi trên YouTube"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi" loading="lazy"></a>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-duehi">
+            <span class="r mono">NHẠC SĨ</span>
+            <span class="n">Thường Duệ Hi</span>
+            <span class="g">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
+          </button>
+        </div>
+        <div class="mate">
+          <a class="ph" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener" aria-label="Thanh Lãm trên YouTube"><img src="img/nguoi/thanhlam.jpg" alt="Thanh Lãm" loading="lazy"></a>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-thanhlam">
+            <span class="r mono">CA SĨ</span>
+            <span class="n">Thanh Lãm</span>
+            <span class="g">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</span>
+          </button>
+        </div>
+        <div class="mate">
+          <a class="ph" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener" aria-label="Lệ Hoa trên YouTube"><img src="img/nguoi/lehoa.jpg" alt="Lệ Hoa" loading="lazy"></a>
+          <button class="tx" type="button" data-go="dong-hanh-bai" data-to="m-lehoa">
+            <span class="r mono">CA SĨ</span>
+            <span class="n">Lệ Hoa</span>
+            <span class="g">Tiếng hát mộc mạc sâu lắng như tiếng lòng</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section id="dong-hanh-bai" class="view doc">
+  <div class="doc-inner">
+    <button class="back mono" data-go="home">‹ Trang chủ</button>
+    <h2>Những Người Đồng Hành</h2>
+    <p class="lede">/ Trân quý từng mối hữu duyên giữa nhạc và thơ, giữa những nghệ sĩ đồng hành - những tâm hồn tri kỷ, trong mỗi hành trình thắp nốt cho chữ đều là một kỷ niệm vô cùng dịu dàng. Xin lưu ký nơi đây, những tuyệt vời này. /</p>
+    <p class="hint">Đường link nơi ảnh từng vị nhạc sĩ là lối đi vào không gian YouTube Album những tác phẩm đã phổ thơ. Đường link nơi giới thiệu là ngôi nhà sáng tác của nhạc sĩ.</p>
+    <article class="mate-full" id="m-khang">
+      <img class="mf-img" src="img/nguoi/khang.jpg" alt="Đỗ Thanh Khang">
+      <p class="mono mf-label">Album Nhạc Phổ Thơ</p>
+      <h3 class="mf-name">Đỗ Thanh Khang</h3>
+      <p class="mf-tag">Ngọn hải đăng thắp nốt thơ Tuệ Hương</p>
+      <div class="mf-body">
+      <p>Một tấm lòng nhân hậu, một người cha, người chú dịu dàng đã mở lối đưa ngòi bút thơ Tuệ Hương trở lại với chốn văn chương. Là nhạc sĩ đầu tiên dệt nhạc trên những vần thơ ấy, nhạc sĩ Đỗ Thanh Khang đã khởi đầu cho một hành trình nghệ thuật mênh mang, khai sinh biết bao album nhạc Tình – Đời đong đầy trải nghiệm nhân sinh. Với tâm hồn giàu lòng trắc ẩn, chú thấu hiểu từng biến thiên, từng sự kiện lẫn những ẩn ức nghẹn ngào chôn giấu đằng sau mỗi lời thơ. Không chỉ 'thắp nốt' cho vô vàn tác phẩm mang ý nghĩa thiêng liêng, chú còn là hiện thân của một tâm hồn nghệ sĩ rực rỡ, chan hòa và không ngừng sáng tạo. Một người nhạc sĩ luôn thầm lặng dõi theo, nâng niu từng câu chữ, đọc thật chậm từng dòng trạng thái để rồi nhắn gửi riêng những lời sửa sang tỉ mỉ như một điểm tựa tinh thần ấm áp.</p>
+      <p>Những kiệt tác như 'Giọt Nước Mắt Ba Vì', 'Đoá Hoa Đời' – những nỗi niềm Tuệ Hương thành kính tặng Đấng sinh thành – đã được chú trân trọng dệt nên bằng tất cả sự thấu cảm thiêng liêng nhất. Trong mỗi đêm sự kiện thiện tâm, nơi lòng người gieo hạt lành vào con chữ và đời, chú đều hiện diện như một vầng sáng dung dị, kiên định. Trân quý chú – người chú, người thầy đời đã thắp lại tình yêu cho chiếc ngòi bút đơn sơ trên chặng đường viết giữa thực hư và mộng mị.</p>
+      </div>
+      <a class="lnk mono" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">youtube.com/@nhacsiothanhkhang7669</a>
+    </article>
+    <article class="mate-full" id="m-namvinh">
+      <img class="mf-img" src="img/nguoi/namvinh.jpg" alt="Nam Vĩnh">
+      <p class="mono mf-label">Album Nhạc Phổ Thơ</p>
+      <h3 class="mf-name">Nam Vĩnh</h3>
+      <p class="mf-tag">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</p>
+      <div class="mf-body">
+      <p>Gắn bó và đong đầy tâm huyết với từng dòng thơ Tuệ Hương từ năm 2021 đến nay, nhạc sĩ Nam Vĩnh là hiện thân của một người anh lớn, một nghệ sĩ bền bỉ, mẫn cán và giàu cảm xúc. Anh luôn nâng niu, trân trọng từng tác phẩm phổ thơ của Tuệ Hương cũng như của các thi sĩ đồng điệu trong khu vườn thi ca. Trong suốt ngần ấy năm chặng đường, anh không chỉ dệt nên những giai điệu đong đầy tình nghĩa, mà còn sẵn sàng trải lòng, chia sẻ những câu chuyện sâu lắng đằng sau mỗi lần khai sinh một tác phẩm. Những bản hòa ca có sự hiện diện của anh luôn được chăm chút tỉ mỉ, trân quý và ngân vang trong nhiều đêm sự kiện thiện tâm.</p>
+      <p>Không chỉ sở hữu 'ngón đàn guitar trứ danh' với tiếng tơ ma mị, anh còn là một nhạc sĩ đa tài hiếm có. Ở nhạc sĩ Nam Vĩnh, người ta thấy sự giao thoa tinh tế giữa phong thái hiện đại phóng khoáng và nét cổ điển chỉn chu, pha lẫn chút u hoài của Blues cùng tiếng Saxophone da diết, nồng nàn. Bằng tư duy hòa âm phối khí tài hoa và một trái tim yêu nghề, anh biến mỗi vần thơ thành một không gian âm nhạc sống động, nơi giai điệu và ca từ cùng hòa quyện. 'Đêm Đông Ba Mươi' - một tác phẩm kinh điển đã lấy đi bao giọt nước mắt và nhận về những tràng pháo tay đong đầy xúc cảm của người nghe trong các đêm sự kiện. Rất da diết, rất đời.</p>
+      </div>
+
+    </article>
+    <article class="mate-full" id="m-tomai">
+      <img class="mf-img" src="img/nguoi/tomai.jpg" alt="Tố Mai">
+      <p class="mono mf-label">Album Nhạc Phổ Thơ</p>
+      <h3 class="mf-name">Tố Mai</h3>
+      <p class="mf-tag">một tiếng hát trắc ẩn - một trái tim tài hoa</p>
+      <div class="mf-body">
+      <p>Sở hữu chất giọng mộc mạc, da diết và đong đầy tính tự sự, tiếng hát của Tố Mai không chọn lối phô diễn kỹ nghệ, mà lẳng lặng đi thẳng vào tâm khảm người nghe bằng sự chân thành nguyên sơ nhất. Mỗi nốt nhạc chị cất lên tựa như lời thì thầm của một tâm hồn đã đi qua đủ xôn xao lẫn trầm mặc của kiếp người, để rồi khi tiếng hát ấy vang lên, không gian như đọng lại chút hoài niệm xa xăm cùng nét du dương dịu ngọt của những ngày xưa cũ.</p>
+      <p>Là một nhà giáo mang trái tim nhạy cảm, một nhà thơ luôn đắm đuối với từng vệt sáng của con chữ, chị đón nhận thi ca bằng sự trân quý sâu sắc của một tâm hồn gieo mầm tri thức. Sự kết hợp tự nhiên giữa tư duy sâu lắng của người cầm phấn và tâm hồn mềm mại của người làm thơ đã giúp chị dệt nên những giai điệu phổ thơ Tuệ Hương (giai đoạn 2023 – 2025) vừa tràn ngập tính triết lý, vừa dạt dào tình người. Những khúc ca viết về Sài Gòn và chặng đường nhân sinh ấy đơm hoa từ sự đồng điệu, bản nào cũng chan chứa tình cảm cùng niềm khắc nhớ thiết tha. Nổi bật trong số đó là 'Hạc Nhớ' - tác phẩm khắc họa bóng hình Mẹ và nỗi lòng đằng đẵng hai mươi năm của người con xa xứ. Đó không chỉ là một bài hát, mà là chốn trở về thầm lặng, một khoảng dừng để Tuệ Hương lại được lặng lẽ nghe trong mỗi mùa xa xứ nhớ thương.</p>
+      </div>
+
+    </article>
+    <article class="mate-full" id="m-vinhha">
+      <img class="mf-img" src="img/nguoi/vinhha.jpg" alt="Vĩnh Hà">
+      <p class="mono mf-label">Album Nhạc Phổ Thơ</p>
+      <h3 class="mf-name">Vĩnh Hà</h3>
+      <p class="mf-tag">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</p>
+      <div class="mf-body">
+      <p>Một tâm hồn nghệ sĩ thực thụ, nơi tiếng piano dạt dào hòa cùng làn vĩ cầm da diết để dệt nên những vệt sáng không gian mênh mang. Không chọn lối đi phô trương hay hào nhoáng dưới ánh đèn sân khấu, anh lặng lẽ cống hiến trọn vẹn cho nghệ thuật bằng vai trò của một người hòa âm, phối khí tài hoa và một người thầy tận tụy gieo mầm âm nhạc, nâng niu từng tiếng đàn vĩ cầm cho thế hệ thanh thiếu nhi. Từ năm 2020, anh đã trở thành người nhạc sĩ, người anh lớn đồng hành và nâng đỡ thơ ca Tuệ Hương qua biết bao chặng đường sáng tạo, thắp những vầng thơ thành thanh âm da diết. Mùa thu 2025, qua tác phẩm 'Cõi Lá Bay' - một nốt trầm xao xuyến thuộc tập thơ Màu Muôn Trùng Đã Hoá Không - anh không chỉ gửi gắm nốt nhạc qua từng phím tơ mà còn trực tiếp cất lời ca đong đầy tự sự.</p>
+      <p>Đồng hành cùng anh trên hành trình đẹp đẽ ấy là bà xã - nữ sĩ Tô Mỹ Phượng, cũng là người chị dịu dàng của Tuệ Hương. Nhiều đêm, chị lặng lẽ ngồi lại cùng nhạc và thơ, tỉ mỉ dệt nên những thước phim đầy nghệ thuật, chỉn chu và lắng đọng bằng tất cả tình yêu cùng sự trân quý dành cho người gieo chữ. Anh và chị - những người thầy, người cô cao quý vẫn đang ngày ngày dìu dắt từng chiếc vĩ cầm bé xinh ngân vang giữa những giấc mơ rực rỡ của đời. Trân quý biết bao một sự hữu duyên hiền hòa, một điểm giao thoa đẹp của những tâm hồn đồng điệu.</p>
+      </div>
+      <a class="lnk mono" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener">www.youtube.com/watch?v=Zh8woPxWEIU</a>
+    </article>
+    <article class="mate-full" id="m-philjjet">
+      <img class="mf-img" src="img/nguoi/philjjet.jpg" alt="Philjjet">
+      <p class="mono mf-label">Album Nhạc Phổ Thơ</p>
+      <h3 class="mf-name">Philjjet</h3>
+      <p class="mf-tag">Nốt nhạc chữa lành & Ánh nắng California</p>
+      <div class="mf-body">
+      <p>Một nụ cười rạng rỡ, một trái tim đong đầy sức sống. Nhạc sĩ Philjjet là mảnh ghép rực rỡ trong các bản Slow Rock và Ballad phổ thơ Tuệ Hương, bác sĩ - nhạc sĩ Philjjet mang nét ấm áp, tự do của vùng đất California vào từng phím đàn guitar. Một tiếng đàn uyển chuyển, mộc mạc nhưng dạt dào sức sống.</p>
+      <p>Dùng cả y đức lẫn âm nhạc để chữa lành, anh gửi gắm vào từng nốt nhạc sự trân quý sâu sắc dành cho thơ ca và tình người. Tác phẩm "Ta Vẫn Là Đứa Trẻ" (2021) là một dấu ấn sâu đậm, là cõi trở về trong trẻo. Nơi những lo âu kiếp người khép lại, nhường chỗ cho hồn nhiên nguyên sơ được thắp sáng. Trân quý một tâm hồn nghệ sĩ đã vỗ về từng câu chữ bằng những giai điệu ngập tràn ánh nắng.đã vỗ về và nâng niu từng câu chữ thi thơ.</p>
+      </div>
+
+    </article>
+    <article class="mate-full" id="m-duehi">
+      <img class="mf-img" src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi">
+      <p class="mono mf-label">Album Nhạc Phổ Thơ</p>
+      <h3 class="mf-name">Thường Duệ Hi</h3>
+      <p class="mf-tag">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</p>
+      <div class="mf-body">
+      <p>Một tâm hồn đồng điệu với nét hoài niệm và triết lý phương Đông, người luôn lấy ngũ hành làm thước đo cho từng nhịp thở của cuộc sống, thơ ca và âm nhạc. Trở về từ một vùng biển tuyệt đẹp của Canada, nghệ sĩ Duệ Hi chọn cho mình lối đi ẩn danh, gửi gắm trọn vẹn nỗi lòng qua những giai điệu acoustic mộc mạc và tiếng guitar nylon trầm sâu, nắn nón thổi hồn vào từng vần thơ của Tuệ Hương.</p>
+      <p>Âm nhạc qua bàn tay và tâm tưởng của chị mang dải phổ màu ngập tràn sắc thái, có lúc rộn rã reo vui như tia nắng hờn dỗi của bình minh, lại có khi chìm lắng u hoài như vệt sáng muộn mằn nơi hoàng hôn tắt bóng. Dù mối hữu duyên giữa hai tâm hồn chỉ mới chớm nở trong những ngày đầu năm 2026, nhưng chuỗi tác phẩm thơ được chị thắp nốt cứ nối dài, tự nhiên như dòng chảy vốn phải thế. "Những Bước Trần Mộng Mị " - bản hòa ca được Tuệ Hương nâng niu viết ra giữa một chiều rối ren của kiếp vô thường đã được Duệ Hi dệt nhạc không bằng sự gò gẫm của kỹ nghệ, mà bằng sự thấu cảm nhẹ nhàng của một người bạn đồng hành, cùng nắm tay bước qua những chao ôi của cuộc đời.</p>
+      </div>
+      <a class="lnk mono" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">www.youtube.com/@QuynhCafe</a>
+    </article>
+    <article class="mate-full" id="m-thanhlam">
+      <img class="mf-img" src="img/nguoi/thanhlam.jpg" alt="Thanh Lãm">
+      <p class="mono mf-label">Tiếng Hát</p>
+      <h3 class="mf-name">Thanh Lãm</h3>
+      <p class="mf-tag">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</p>
+      <div class="mf-body">
+      <p>Sở hữu chất giọng nữ trầm sâu, thấu cảm và đong đầy hoài niệm, ca sĩ Thanh Lãm đã đồng hành cùng Tuệ Hương qua hầu hết mọi chặng đường nghệ thuật, thổi hồn vào biết bao tác phẩm phổ thơ của nhiều nhạc sĩ khác nhau. Chị không chỉ hát bằng kỹ thuật truyền tải cảm xúc vào ca từ, mà cất lời bằng chính những trải nghiệm nhân sinh bằng nỗi đau, niềm hạnh phúc, tình yêu và cả sự dãi dầm, nếm trải của chính đời mình. Mỗi giai điệu qua tiếng hát Thanh Lãm đều trở nên lắng đọng và mênh mang lạ thường. Chị đón nhận từng câu thơ, từng nốt nhạc như đón nhận một niềm tâm sự thầm kín, để rồi rút hết ruột gan mà diễn đạt trọn vẹn những ẩn ức nghẹn ngào lẫn khoảng lặng mênh mông chốn câu chữ. Tiếng hát ấy có sự dịu dàng của một người phụ nữ thấu đời, lại có nét nồng nàn, da diết của một tâm hồn trân trọng từng giọt mắt người.</p>
+      <p>Trở thành 'linh hồn thanh âm' gắn bó bền bỉ qua hàng loạt tác phẩm, Thanh Lãm chính là chiếc cầu nối đưa những vần thơ của Tuệ Hương chạm sâu vào trái tim người nghe. Trân quý biết bao một tiếng hát tri kỷ - người chị đã dùng từng hơi thở và trái tim mình để nâng niu, thắp sáng cho những mùa thơ thêm trọn vẹn.</p>
+      </div>
+      <a class="lnk mono" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener">www.youtube.com/watch?v=GcgEqPx8I24</a>
+    </article>
+    <article class="mate-full" id="m-lehoa">
+      <img class="mf-img" src="img/nguoi/lehoa.jpg" alt="Lệ Hoa">
+      <p class="mono mf-label">Tiếng Hát</p>
+      <h3 class="mf-name">Lệ Hoa</h3>
+      <p class="mf-tag">Tiếng hát mộc mạc sâu lắng như tiếng lòng</p>
+      <div class="mf-body">
+      <p>Ở tiếng hát chị Lệ Hoa, người ta tìm thấy sự bao dung và lắng đọng của một tâm hồn đã đi qua bao giông bão nhân gian. Chị lặng lẽ đón nhận từng tác phẩm, tự tay bấm từng phím đàn guitar, tự thu âm trong không gian riêng tư của chính mình. Những bản thu ấy chẳng cầu kỳ kỹ xảo, nhưng đong đầy năng lượng là chiều sâu thấu cảm của thời gian. Để rồi sau mỗi lần nắn nót xong xuôi, chị lại thầm lặng gửi tặng Tuệ Hương trao đi một món quà tinh thần vô giá. Trân quý biết bao một người chị lớn, một tâm hồn hoài niệm đã dùng tiếng đàn mộc cùng giọng hát trầm sâu ấy để vỗ về, nâng niu từng vần thơ giữa đời.</p>
+      <p>Sở hữu chất giọng rầm mộc mạc mang dấu vết của thời gian, nghệ sĩ Lệ Hoa là người chị lớn lặng lẽ ôm đàn guitar dệt nên những nốt nhạc tự sự giữa chốn đời xao động. Chị hát không phải để phô diễn kỹ nghệ hay tìm kiếm ánh đèn sân khấu, mà hát như một cách trải lòng hát trong cơn vui, cơn buồn, hát khi tâm hồn hoàn toàn thấu cảm từng con chữ, từng thanh nốt.</p>
+      </div>
+      <a class="lnk mono" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">www.youtube.com/@huongtrahuynhthi691</a>
+    </article>
   </div>
 </section>
 
@@ -4086,6 +4294,11 @@ var views = {};
     if (t){
       var go = t.getAttribute('data-go');
       show(go === 'home' ? 'home' : (titles[go] ? 'soon' : go));
+      var to = t.getAttribute('data-to') || t.getAttribute('data-scroll');
+      if (to){
+        var el = document.getElementById(to);
+        if (el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 80);
+      }
       return;
     }
     var s = e.target.closest('.sub');
