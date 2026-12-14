@@ -253,7 +253,8 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .leaf{position:absolute;inset:0;display:flex;align-items:flex-start;
   padding:clamp(118px,16vh,158px) var(--gut) clamp(140px,20vh,200px);
   transform-origin:left center;backface-visibility:hidden;
-  transform:rotateY(0deg);opacity:1}
+  transform:rotateY(0deg);opacity:1;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .leaf.in{animation:leafIn .6s cubic-bezier(.45,.05,.35,1) both}
 .leaf.out{animation:leafOut .6s cubic-bezier(.45,.05,.35,1) both;z-index:2}
 @keyframes leafIn{from{transform:rotateY(72deg);opacity:0}to{transform:rotateY(0);opacity:1}}
@@ -4420,9 +4421,13 @@ var views = {};
     }
     if (!POEMS.length) return;
     paint(typeof i === 'number' ? i : 0);
+    lastFocus = document.activeElement;
     reader.classList.add('on');
     document.body.style.overflow = 'hidden';
+    var rb = document.getElementById('rback');
+    if (rb) setTimeout(function(){ rb.focus({preventScroll:true}); }, 30);
   }
+  var lastFocus = null;
   var solBtn = document.getElementById('sol'),
       solAudio = document.getElementById('sol-audio'),
       solLabel = document.getElementById('sol-label');
@@ -4455,8 +4460,18 @@ var views = {};
     closeToc(); hideJump(); solStop();
     reader.classList.remove('on');
     document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus){ try { lastFocus.focus({preventScroll:true}); } catch(_){} lastFocus = null; }
   }
   document.getElementById('rback').addEventListener('click', closeReader);
+  /* bấm ra ngoài để đóng: mục lục đóng trước, rồi tới bảng đọc */
+  reader.addEventListener('click', function(e){
+    if (tocOpen()){
+      if (e.target.closest('.toc-item, .tocclose')) return;
+      closeToc(); return;
+    }
+    if (e.target.closest('.poem, .rfoot, .rback, .rnav, #toc, button, a, input')) return;
+    closeReader();
+  });
   document.getElementById('toc-close').addEventListener('click', closeToc);
   tocBtn.addEventListener('click', function(){ tocOpen() ? closeToc() : openToc(); });
   pageB.addEventListener('click', showJump);
