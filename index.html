@@ -253,15 +253,15 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 #reader.dark .rband{background-image:url(band-light.webp)}
 .sol{position:fixed;right:var(--gut);top:clamp(14px,3vh,32px);z-index:30;
   display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 16px;
-  color:var(--ink);border:.75px solid var(--line);border-radius:999px;background:transparent;
+  color:var(--ink);border:.75px solid var(--line2);border-radius:999px;background:transparent;
   font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;
   transition:color .25s ease,border-color .25s ease,background .25s ease}
 .sol svg{display:block;width:30px;height:44px;flex:0 0 auto;fill:none;
   stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .sol svg *{vector-effect:non-scaling-stroke}
-.sol.on-dark{color:#F6F3EB;border-color:rgba(246,243,235,.55)}
+.sol.on-dark{color:#F6F3EB;border-color:rgba(246,243,235,.42)}
 .sol.on-dark:hover{border-color:#F6F3EB}
-.sol:hover{border-color:var(--ink)}
+.sol:hover{border-color:var(--line)}
 .sol:focus-visible{outline:2px solid var(--line);outline-offset:3px}
 .sol[aria-pressed="true"]{border-color:var(--ink);animation:solpulse 2.8s ease-in-out infinite}
 @keyframes solpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
