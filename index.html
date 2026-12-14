@@ -151,6 +151,67 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .sol-cred.on-dark{color:rgba(246,243,235,.66)}
 .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
 
+
+/* ---------- new shelves ---------- */
+.draft{display:inline-block;font-family:var(--mono);font-size:7px;line-height:1.8;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(110,106,99,.82);border:1px dotted rgba(110,106,99,.55);
+  padding:0 5px;border-radius:2px;white-space:nowrap;font-style:normal}
+.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,34px) clamp(14px,2vw,26px);
+  margin:clamp(24px,4vh,40px) 0 0}
+.tt-card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;
+  font:inherit;color:inherit}
+.tt-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;
+  border:1px dotted rgba(110,106,99,.42);background:rgba(99,95,58,.045)}
+.tt-name{display:block;margin-top:10px;font-family:var(--serif);font-size:15px;line-height:1.3;color:var(--ink)}
+.tt-meta{display:block;margin-top:4px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--sepia-2)}
+.tt-card:hover .tt-name,.tt-card:focus-visible .tt-name{color:var(--moss)}
+.tt-card:focus-visible{outline:2px solid var(--line2);outline-offset:6px}
+.row-album{margin:0 0 clamp(26px,4vh,42px)}
+.row-album h3{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sepia-2);margin:0 0 10px;font-weight:400}
+.row-item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--line2)}
+.row-item .rt{font-family:var(--serif);font-size:17px;line-height:1.4;color:var(--ink)}
+.row-item .ra{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--sepia-2);
+  text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px;white-space:nowrap}
+.row-item .ra:hover{color:var(--moss);border-color:var(--moss)}
+.albums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);margin:clamp(24px,4vh,40px) 0 0}
+.album{border-top:1px solid var(--line2);padding-top:14px}
+.album .an{display:block;font-family:var(--serif);font-size:15px;line-height:1.35;color:var(--ink)}
+.album .am{display:block;margin-top:6px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--sepia-2)}
+.album .al{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;
+  color:var(--sepia-2);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px}
+.album .al:hover{color:var(--moss);border-color:var(--moss)}
+.tl{margin:clamp(24px,4vh,40px) 0 0;border-left:1px solid var(--line2);padding-left:clamp(16px,2.4vw,28px)}
+.tl-item{position:relative;padding:0 0 clamp(24px,4vh,38px)}
+.tl-item::before{content:'';position:absolute;left:calc(-1 * clamp(16px,2.4vw,28px) - 3.5px);top:9px;
+  width:6px;height:6px;border-radius:50%;background:var(--sepia-2);opacity:.55}
+.tl-when{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--sepia-2)}
+.tl-what{display:block;margin-top:6px;font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink)}
+.tac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,42px);margin:clamp(24px,4vh,40px) 0 0}
+.tac-block{border-top:1px solid var(--line2);padding-top:16px}
+.tac-block h3{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sepia-2);margin:0 0 12px;font-weight:400}
+.tac-block p{font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--sepia);margin:0 0 14px}
+.btn-line{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);background:none;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer}
+.btn-line:hover,.btn-line:focus-visible{border-color:var(--line);color:var(--moss)}
+.quat{margin:14px 0 0;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.75;
+  color:var(--sepia);min-height:5.2em}
+.quat .qt{display:block;font-style:normal;font-size:12px;color:var(--sepia-2);margin-top:10px;letter-spacing:.02em}
+.empty{border:1px dotted rgba(110,106,99,.45);padding:16px 18px;font-family:var(--serif);font-size:15px;
+  line-height:1.65;color:var(--sepia-2);font-style:italic}
+@media (max-width:900px){
+  .tt-grid,.albums{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tac{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .tt-grid,.albums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tac{grid-template-columns:1fr}
+  .row-item .rt{font-size:16px}
+  .row-item{gap:12px}
+}
+
 /* ---------- section ---------- */
 .sec-inner{padding:clamp(30px,8vh,86px) var(--gut) clamp(120px,22vh,220px);
   position:relative;z-index:1}
@@ -798,6 +859,87 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
   </div>
   <div class="tp-rain" aria-hidden="true"></div>
   <svg class="tp-waves" aria-hidden="true" preserveAspectRatio="none"></svg>
+</section>
+
+<section id="tuyen-tap" class="view">
+  <div class="sec-inner">
+    <button class="back mono" data-go="home">‹ Trang chủ</button>
+    <h2>Tuyển Tập</h2>
+    <p class="lede">Mỗi tập một tấm bìa, một lời tựa, một chặng thơ.</p>
+    <div class="tt-grid" id="tt-grid"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tho-pho-nhac" class="view">
+  <div class="sec-inner">
+    <button class="back mono" data-go="home">‹ Trang chủ</button>
+    <h2>Thơ Phổ Nhạc</h2>
+    <p class="lede">Những bài thơ đã thành bài hát, xếp theo album trên kênh.</p>
+    <p class="mono" style="margin:0 0 26px">Bảng bài thơ ứng với bài hát <span class="draft">nháp</span></p>
+    <div id="tpn-list"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="nhac" class="view">
+  <div class="sec-inner">
+    <button class="back mono" data-go="home">‹ Trang chủ</button>
+    <h2>Nhạc</h2>
+    <p class="lede">Tám album trên kênh Quỳnh Cafe, mỗi album một ly.</p>
+    <div class="albums" id="nhac-list"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="su-kien" class="view">
+  <div class="sec-inner">
+    <button class="back mono" data-go="home">‹ Trang chủ</button>
+    <h2>Sự Kiện</h2>
+    <p class="lede">Ký ức theo dòng sự kiện: ảnh, người, và những đêm đã đi qua.</p>
+    <div class="tl">
+      <div class="tl-item">
+        <span class="tl-when">Mùa thu 2024 <span class="draft">nháp</span></span>
+        <span class="tl-what">Đêm thơ và nhạc đầu tiên — chờ ảnh và lời kể của J.</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-when">Mùa xuân 2025 <span class="draft">nháp</span></span>
+        <span class="tl-what">Buổi ra mắt tập thơ — chờ ngày chính xác.</span>
+      </div>
+      <div class="tl-item">
+        <span class="tl-when">Một ngày chưa đặt tên <span class="draft">nháp</span></span>
+        <span class="tl-what">Chỗ dành cho sự kiện kế tiếp. Ảnh sự kiện đặt ở đây khi có.</span>
+      </div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tuong-tac" class="view">
+  <div class="sec-inner">
+    <button class="back mono" data-go="home">‹ Trang chủ</button>
+    <h2>Tương Tác</h2>
+    <p class="lede">Ba góc nhỏ để người đọc chạm vào: lời nhắn, một quẻ thơ, một đoá hoa gửi lại.</p>
+    <div class="tac">
+      <div class="tac-block">
+        <h3>Góc Thương</h3>
+        <p>Nơi để lại lời nhắn và cảm nhận. Đoạn nào người viết cho phép thì đưa lên đây.</p>
+        <div class="empty">Chưa có lời nhắn nào. <span class="draft">nháp</span></div>
+      </div>
+      <div class="tac-block">
+        <h3>Thông Điệp Bình Yên</h3>
+        <p>Một quẻ thơ ngẫu nhiên, như bên quán: bấm để rút một đoạn.</p>
+        <button class="btn-line" id="que-btn" type="button">Rút một quẻ</button>
+        <div class="quat" id="que-out" aria-live="polite"></div>
+      </div>
+      <div class="tac-block">
+        <h3>Gửi Lại Một Đoá Hoa</h3>
+        <p>Cảm ơn người đã ghé lại. Thư gửi về hộp thư của J.</p>
+        <div class="empty">Địa chỉ nhận thư <span class="draft">nháp</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
 </section>
 
 <section id="soon" class="view">
@@ -4078,8 +4220,7 @@ Lòng phiêu lãng hết hôm nay
 (function(){
 var views = {};
   document.querySelectorAll('.view').forEach(function(v){ views[v.id]=v; });
-  var titles = {'tuyen-tap':'Tuyển Tập','tho-pho-nhac':'Thơ Phổ Nhạc',
-                'nhac':'Nhạc','su-kien':'Sự Kiện','tuong-tac':'Tương Tác'};
+  var titles = {};
 
   var curView = 'home';
   function show(id){
@@ -4914,5 +5055,152 @@ var views = {};
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw();
 })();
 </script>
+<script>
+window.BTL_ALBUMS = [{"n": "No More Negroni - Sau 00:00", "id": "PLN-Nxlzws638", "c": 11}, {"n": "A Glass Of Red Wine - Rượu Chát Không Cồn", "id": "PLLbW5jjhEgOE", "c": 2}, {"n": "Slow Drip - Giai Điệu Phương Đông", "id": "PLBrCV-VNZ9i4", "c": 6}, {"n": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "id": "PLHdlgX_IhP-I", "c": 10}, {"n": "House Beans - Quê Hương Trong Hành Lý", "id": "PLRaAsKh1mdB8", "c": 5}, {"n": "Long Black - Cafe Đen - Beat For Lovers & Kin", "id": "PLJRwBPulPl0s", "c": 4}, {"n": "A Cup Of Tea- Những Dòng Nhạc Yên", "id": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "c": 10}, {"n": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "id": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "c": 23}];
+window.BTL_SONGS = [
+  {"t": "Cánh Chim Bay Ngang Trời Nhật Thực", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "x11EJ4Im55w"},
+  {"t": "Rót, Rót Nữa Đi!", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "6pAxUua53Vs"},
+  {"t": "Đắng!", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "9LLUbNILH1k"},
+  {"t": "Một Chén Ái Hững Hờ", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "o9f09bn0LFI"},
+  {"t": "Đêm Cháy", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "NtVIoJr3co0"},
+  {"t": "Buồn Thế Kỷ", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "sNaxvg-FMtM"},
+  {"t": "Thôi Ta Quên", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "_xRT0a_AW_Q"},
+  {"t": "Đừng Bắt Đầu Tình Yêu Này", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "3Ryqrb2BTkw"},
+  {"t": "Jane, Ám Ảnh Đêm!", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "7-JNuRbLsEY"},
+  {"t": "Em, Vừa Thu Bên Thềm", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "TGlBp9OdRLc"},
+  {"t": "Cuốn Hết Lá Hồ Mơ", "a": "No More Negroni - Sau 00:00", "p": "PLN-Nxlzws638", "v": "nZu8Xik2Hhs"},
+  {"t": "Không Một Người Thứ Ba", "a": "A Glass Of Red Wine - Rượu Chát Không Cồn", "p": "PLLbW5jjhEgOE", "v": "ioSzyiO_2HM"},
+  {"t": "Đừng Xa Anh Mùa Đông", "a": "A Glass Of Red Wine - Rượu Chát Không Cồn", "p": "PLLbW5jjhEgOE", "v": "XJU8xYHPyrg"},
+  {"t": "Quỳnh, Em Nói Gì Đi!", "a": "Slow Drip - Giai Điệu Phương Đông", "p": "PLBrCV-VNZ9i4", "v": "LpnLbQApAMY"},
+  {"t": "Những Kẻ  Mơ Đời Qua Mắt Khổ", "a": "Slow Drip - Giai Điệu Phương Đông", "p": "PLBrCV-VNZ9i4", "v": "I3wn-G1Ks7w"},
+  {"t": "Mùa Cỏ Ướt", "a": "Slow Drip - Giai Điệu Phương Đông", "p": "PLBrCV-VNZ9i4", "v": "5QfccHwT4RA"},
+  {"t": "Đoá Mênh Man", "a": "Slow Drip - Giai Điệu Phương Đông", "p": "PLBrCV-VNZ9i4", "v": "z1VlLAAKOgI"},
+  {"t": "Thu Trút Lá Miệt Mài", "a": "Slow Drip - Giai Điệu Phương Đông", "p": "PLBrCV-VNZ9i4", "v": "GgbWBESpVyw"},
+  {"t": "Em Viết Đi, Vài Dòng Ru Nắng Hạ", "a": "Slow Drip - Giai Điệu Phương Đông", "p": "PLBrCV-VNZ9i4", "v": "ICIn8MR72ZU"},
+  {"t": "Đừng Bắt Đền Đêm Tìm Huyên Náo", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "Fc10sVdgo0U"},
+  {"t": "Ru Nhau Qua Vết Lầm Than", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "vrWXDpVI8C8"},
+  {"t": "Ru Mùa Em Trên Đỉnh Muộn Sầu", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "yZUicrexp0o"},
+  {"t": "Yêu Một Cánh Chim Bay", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "l9R2CV5TN4o"},
+  {"t": "Giã Biệt", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "xaCzyPPhsco"},
+  {"t": "Tàn Cuộc", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "qGfCNt5w6oM"},
+  {"t": "■ Chiều Còn Vương Màu Ái Ân ■", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "8FQLRca7SzM"},
+  {"t": "Giọt Mắt Hoang Đường", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "3YsXaBKjkFc"},
+  {"t": "Khi Giọt Buồn Người Đàn Bà Rơi", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "7RV3GtbSKvg"},
+  {"t": "Anh Trong Tình Em, Mê Sảng Tơi Bời", "a": "Doppio - Hai Shot Đậm Đắng - Nốt Blues", "p": "PLHdlgX_IhP-I", "v": "tUF45vQWuys"},
+  {"t": "Sài Gòn Đang Gối Đầu Lên Tiếng Sấm", "a": "House Beans - Quê Hương Trong Hành Lý", "p": "PLRaAsKh1mdB8", "v": "V_6FyqEeV5U"},
+  {"t": "Hương Tết Còn Vương Trên Mái Ngói", "a": "House Beans - Quê Hương Trong Hành Lý", "p": "PLRaAsKh1mdB8", "v": "qMLBGffxXZ0"},
+  {"t": "Mai Đã Nở Trong Đêm 30", "a": "House Beans - Quê Hương Trong Hành Lý", "p": "PLRaAsKh1mdB8", "v": "ORYPZGyf-4w"},
+  {"t": "Sài Gòn, Tháng 12, Tôi Về Nghe Cơn Gió Đổ Dài - |  Don't Cry Dear Strangers |", "a": "House Beans - Quê Hương Trong Hành Lý", "p": "PLRaAsKh1mdB8", "v": "k_Lv06RTj1c"},
+  {"t": "Sài Gòn, Mộng Còn Vấn Vương", "a": "House Beans - Quê Hương Trong Hành Lý", "p": "PLRaAsKh1mdB8", "v": "deaNWH7Y9zc"},
+  {"t": "Thành Phố Quen Mùi Xa Vắng", "a": "Long Black - Cafe Đen - Beat For Lovers & Kin", "p": "PLJRwBPulPl0s", "v": "yUSAAsWRjrE"},
+  {"t": "Tôi Bước Trở Về Từ Bến Viễn Phương", "a": "Long Black - Cafe Đen - Beat For Lovers & Kin", "p": "PLJRwBPulPl0s", "v": "2qXaYVK4aB0"},
+  {"t": "Thiên Thai Chìm Trong Mắt", "a": "Long Black - Cafe Đen - Beat For Lovers & Kin", "p": "PLJRwBPulPl0s", "v": "HIM0Vsq0UY8"},
+  {"t": "Những Bước Xô Dày Em Đã Qua", "a": "Long Black - Cafe Đen - Beat For Lovers & Kin", "p": "PLJRwBPulPl0s", "v": "BH-6p_eE7OA"},
+  {"t": "Vô Vi", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "IjKiwrpVebs"},
+  {"t": "Vé Số Chiều Sổ", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "ycqKfdTM_FQ"},
+  {"t": "Đứa Bé Thổi Lửa", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "Tv3QnerTGuI"},
+  {"t": "Giữa Vạn Nẻo Đăng Trình", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "IonfHIdjAzA"},
+  {"t": "Mai Em Đi", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "ZHrKUL_FmCE"},
+  {"t": "Kệ Tháng Năm Đã Làm Ta Xước Xát", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "ZyUVETwF9yg"},
+  {"t": "Quỳnh", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "gyC5JFQFLfQ"},
+  {"t": "Nói Về Màu Xanh", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "Q0_wFdnxZdI"},
+  {"t": "Lá Từ Bi", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "7TibtJ-jVfk"},
+  {"t": "Những Bước Trần Mộng Mị", "a": "A Cup Of Tea- Những Dòng Nhạc Yên", "p": "PLNw-vRfq5py0QnIEOk7NjAgM6BEuAsODO", "v": "BSWJdLDDTTI"},
+  {"t": "Bão Đêm", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "1ePwQuCYjh0"},
+  {"t": "Tí Tách Mưa Chiều", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "rGz_AYFTyto"},
+  {"t": "Em Yêu Dấu, Đừng Trốn Trong Chiếc Kén Sầu", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "UMH0VOEJFG0"},
+  {"t": "Em Yêu Rồi À?", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "MkuoObBMVjI"},
+  {"t": "Một Khoảng Không Đầy Gió", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "kxtWpoZ7P5M"},
+  {"t": "Vẫn Là Em - My Darling, Jazz & Roses", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "D0w9Fe-T5Rk"},
+  {"t": "Có Phải Em Quá Mong Manh?", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "paMGmGP4Www"},
+  {"t": "Mùa Xuân Đã Hoá Hồng Bóng Đêm Rồi", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "qt5CYhv4Cw4"},
+  {"t": "Đoá Tường Vi Nghe Gió Thở", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "FYHCOm0YLkA"},
+  {"t": "Mùa Đông Bên Ngoài Sân Mây", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "Mvo-ARHBR9w"},
+  {"t": "Lá Trên Cành Ngủ Mơ", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "HELNa6xXZac"},
+  {"t": "Dậy Đi Em", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "l-k_Lj6tWcw"},
+  {"t": "Đôi Mắt Thưở Ban Sơ", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "8yk4eqg7hCM"},
+  {"t": "Vụn Sáng Hoa", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "4WCMDNRDBug"},
+  {"t": "Được Anh Yêu Một Khắc", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "BjOq_m4GbCQ"},
+  {"t": "Đêm - Nỗi Buồn Người Cứ Thế Dày Sâu", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "vjjoR889pU0"},
+  {"t": "Tôi  Em  Bittersweet", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "oUYTJJ-pDCE"},
+  {"t": "Xin Em Đôi Chút Dại Khờ", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "AwGKH3Z35JU"},
+  {"t": "Nơi Em Bồng Bềnh Một Trái Tim Hoang Vu", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "tyXVHHrpG9o"},
+  {"t": "Một Khoảng Không Đầy Gió", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "5128xQpPMGY"},
+  {"t": "Cuốn Hểt Lá Hồ Mơ", "a": "Bitter Hours – Sài Gòn 2AM Urban Midnight", "p": "PLNw-vRfq5py1nrVdUarjIuko5wZbGim71", "v": "0GB3yJYQhzg"}
+];
+</script>
+
+<script>
+(function(){
+  function mk(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  var grid = document.getElementById('tt-grid');
+  if (grid){
+    var subs = document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]');
+    Array.prototype.forEach.call(subs, function(b){
+      var id = b.getAttribute('data-go');
+      var sec = document.getElementById(id);
+      var n = sec ? sec.querySelectorAll('.tp-ptitle').length : 0;
+      var card = document.createElement('button');
+      card.type = 'button'; card.className = 'tt-card'; card.setAttribute('data-go', id);
+      var cover = mk('span','tt-cover'); cover.appendChild(mk('span','draft','nháp · chờ ảnh bìa'));
+      card.appendChild(cover);
+      card.appendChild(mk('span','tt-name', b.textContent.trim()));
+      card.appendChild(mk('span','tt-meta', n + ' bài'));
+      grid.appendChild(card);
+    });
+  }
+
+  var list = document.getElementById('tpn-list');
+  if (list && window.BTL_ALBUMS && window.BTL_SONGS){
+    window.BTL_ALBUMS.forEach(function(a){
+      var songs = window.BTL_SONGS.filter(function(x){ return x.p === a.id; });
+      if (!songs.length) return;
+      var box = mk('div','row-album');
+      box.appendChild(mk('h3', null, a.n));
+      songs.forEach(function(x){
+        var row = mk('div','row-item');
+        row.appendChild(mk('span','rt', x.t));
+        var a2 = document.createElement('a');
+        a2.className = 'ra'; a2.href = 'https://www.youtube.com/watch?v=' + x.v;
+        a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = 'nghe';
+        row.appendChild(a2);
+        box.appendChild(row);
+      });
+      list.appendChild(box);
+    });
+  }
+
+  var nh = document.getElementById('nhac-list');
+  if (nh && window.BTL_ALBUMS){
+    window.BTL_ALBUMS.forEach(function(a){
+      var card = mk('div','album');
+      card.appendChild(mk('span','an', a.n));
+      card.appendChild(mk('span','am', a.c + ' bài'));
+      var l = document.createElement('a');
+      l.className = 'al'; l.href = 'https://www.youtube.com/playlist?list=' + a.id;
+      l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Mở playlist';
+      card.appendChild(l);
+      nh.appendChild(card);
+    });
+  }
+
+  var qb = document.getElementById('que-btn'), qo = document.getElementById('que-out');
+  if (qb && qo){
+    var titles = document.querySelectorAll('.view.tp .tp-ptitle');
+    qb.addEventListener('click', function(){
+      if (!titles.length) return;
+      var t = titles[Math.floor(Math.random() * titles.length)];
+      var body = t.nextElementSibling && t.nextElementSibling.classList.contains('tp-st') ? t.nextElementSibling.textContent : '';
+      var lines = body.replace(/\s+$/,'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean).slice(0, 4);
+      qo.innerHTML = '';
+      lines.forEach(function(line, i){ if (i) qo.appendChild(document.createElement('br')); qo.appendChild(document.createTextNode(line)); });
+      var s = mk('span','qt', '— ' + t.textContent.trim());
+      qo.appendChild(s);
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
