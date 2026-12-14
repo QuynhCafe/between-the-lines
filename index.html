@@ -4483,7 +4483,7 @@ var views = {};
   /* bấm ra ngoài để đóng: mục lục đóng trước, rồi tới bảng đọc */
   reader.addEventListener('click', function(e){
     if (tocOpen()){
-      if (e.target.closest('.toc-item, .tocclose')) return;
+      if (e.target.closest('.toc-item, .tocclose, #toc-open')) return;
       closeToc(); return;
     }
     if (e.target.closest('.poem, .rfoot, .rback, .rnav, #toc, button, a, input')) return;
