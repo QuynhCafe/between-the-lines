@@ -4088,10 +4088,11 @@ var views = {};
   var TITLE = 'Giữa Những Dòng'.normalize('NFC');
   var POOL = 'aăâbcdđeêghiklmnopqrstuvxy';
   var words = [], title = [], fill = [], ent = 0, raf = 0, built = false;
-  var S1 = 0.25, HOLD = 0.60, FALL = 1.10, TSTART = 1.04, TEND = 1.46;
+  var S1 = 2.5, HOLD = 7.6, FALL = 10.2, TSTART = 9.8, TEND = 12.6;
 
   function isLetter(c){ return /^\p{L}$/u.test(c); }
-  function progress(){ return window.pageYOffset / Math.max(1, window.innerHeight); }
+  var T0 = 0;
+  function progress(){ return T0 ? (performance.now() - T0) / 1000 : 0; }
   function c01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function smooth(k){ return k * k * (3 - 2 * k); }
 
@@ -4298,24 +4299,20 @@ var views = {};
     apply(reduce ? S1 : progress());
   }
 
-  function onScroll(){
-    if (!built || reduce || raf) return;
-    raf = requestAnimationFrame(function(){ raf = 0; apply(progress()); });
-  }
-  function entrance(){
-    if (reduce){ ent = 1; apply(S1); return; }
-    var t0 = performance.now();
+  function run(){
+    T0 = performance.now();
     (function step(now){
-      ent = Math.min(1, (now - t0) / 1400);
-      apply(progress());
-      if (ent < 1) requestAnimationFrame(step);
-    })(t0);
+      var sec = (now - T0) / 1000;
+      ent = Math.min(1, sec / 1.2);
+      apply(sec);
+      if (sec < TEND + 0.4) requestAnimationFrame(step);
+      else apply(TEND);
+    })(T0);
   }
 
-  function start(){ build(); entrance(); }
+  function start(){ build(); if (reduce){ ent = 1; apply(S1); } else run(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
   else start();
-  window.addEventListener('scroll', onScroll, {passive: true});
   var rt;
   window.addEventListener('resize', function(){
     clearTimeout(rt);
