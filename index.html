@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 
 /* ---------- home ---------- */
 .home-inner{padding:clamp(56px,15vh,150px) var(--gut) 30vh;position:relative;z-index:1}
-.home-waves{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;color:var(--wavec);opacity:.55;pointer-events:none;overflow:hidden}
+.home-waves{position:absolute;left:0;bottom:0;width:100%;height:clamp(190px,28vh,320px);z-index:0;color:var(--wavec);opacity:.6;pointer-events:none;overflow:hidden}
 .mast{max-width:none}
 .mast h1{font-weight:400;font-size:clamp(38px,4.25vw,53px);line-height:1.12;
   letter-spacing:.005em;margin:0;color:var(--ink)}
@@ -4515,16 +4515,16 @@ var views = {};
     var out = '<defs>' +
       '<linearGradient id="hwFade" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
-        '<stop offset="0.34" stop-color="#fff" stop-opacity=".45"/>' +
+        '<stop offset="0.45" stop-color="#fff" stop-opacity=".6"/>' +
         '<stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
       '<mask id="hwM"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwFade)"/></mask>' +
       '</defs><g mask="url(#hwM)" fill="none" stroke="currentColor" stroke-linecap="round">';
-    var N = mob ? 11 : 17;
+    var N = mob ? 12 : 16;
     for (var i = 0; i < N; i++){
       var t = i / (N - 1);
-      var base = H * (0.30 + 0.68 * t);
-      var amp = (mob ? 5 : 8) + (mob ? 12 : 18) * t * (0.6 + Math.random() * 0.9);
-      var len = (mob ? 240 : 340) + Math.random() * (mob ? 260 : 420);
+      var base = H * (0.97 - 0.80 * t);
+      var amp = (mob ? 4 : 6) + (mob ? 7 : 10) * t * (0.7 + Math.random() * 0.7);
+      var len = (mob ? 230 : 330) + Math.random() * (mob ? 200 : 300);
       var ph = Math.random() * 6.283;
       var d = 'M-30 ' + base.toFixed(1);
       for (var x = -30; x <= W + 30; x += 9){
