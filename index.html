@@ -251,12 +251,13 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 #reader.dark .rband{background-image:url(band-light.webp)}
 .sol{position:fixed;right:var(--gut);top:clamp(14px,3vh,32px);z-index:30;
   display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 16px;
-  color:var(--ink);border:1px solid var(--line);border-radius:999px;background:transparent;
+  color:var(--ink);border:.75px solid var(--line);border-radius:999px;background:transparent;
   font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;
   transition:color .25s ease,border-color .25s ease,background .25s ease}
-.sol svg{display:block;width:30px;height:44px;flex:0 0 auto;
-  stroke:currentColor;stroke-width:1.6;paint-order:stroke}
-.sol.on-dark{color:#F6F3EB;border-color:rgba(246,243,235,.5)}
+.sol svg{display:block;width:30px;height:44px;flex:0 0 auto;fill:none;
+  stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.sol svg *{vector-effect:non-scaling-stroke}
+.sol.on-dark{color:#F6F3EB;border-color:rgba(246,243,235,.55)}
 .sol.on-dark:hover{border-color:#F6F3EB}
 .sol:hover{border-color:var(--ink)}
 .sol:focus-visible{outline:2px solid var(--line);outline-offset:3px}
@@ -427,7 +428,7 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 
 
   <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
-    <svg viewBox="0 0 12 18" aria-hidden="true"><path fill="currentColor" d="M11 0v12.2c0 1.9-1.6 3.4-3.5 3.4S4 14.1 4 12.2c0-1.9 1.6-3.4 3.5-3.4.6 0 1.1.1 1.5.4V3.1L3 4.6v9.3c0 1.9-1.6 3.4-3.5 3.4S-1 15.8-1 13.9s1.6-3.4 3.5-3.4c.6 0 1.1.1 1.5.4V2.2L11 0z" transform="translate(1 -1)"/></svg>
+    <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
     <span id="sol-label">Nghe nhạc</span>
   </button>
   <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
