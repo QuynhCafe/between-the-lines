@@ -94,6 +94,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .mf-works{margin:0 0 clamp(18px,2.6vh,26px);display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 .mf-works .mono{font-size:8px;letter-spacing:.2em;color:var(--sepia-2)}
 .pend{font-style:italic;font-size:14px;color:var(--sepia-2)}
+.inf{width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .1em;fill:none;stroke:currentColor;
+  stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.poem-sign{margin:clamp(28px,4.6vh,44px) 0 0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-weight:300;font-style:normal;font-size:clamp(13px,1.05vw,15px);letter-spacing:.1em;color:var(--sepia-2)}
 .lnk{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:.14em;color:var(--sepia-2);text-decoration:none;
   border-bottom:1px solid var(--line2);padding-bottom:2px}
 .lnk:hover{color:var(--moss);border-color:var(--moss)}
@@ -111,9 +115,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .about-label{font-family:var(--serif);font-weight:600;text-transform:uppercase;
   font-size:clamp(19px,2.05vw,26px);line-height:1.35;letter-spacing:.06em;color:var(--ink);
   margin:0;transition:color .4s ease}
-.about .open{display:block;margin-top:10px;font-family:var(--mono);font-size:9px;line-height:1.6;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--sepia-2);transition:color .4s ease}
-.about .env{display:block;margin-top:14px;width:clamp(112px,10.5vw,152px)}
+.about .open{position:absolute;left:0;right:0;top:34%;text-align:center;
+  font-family:var(--mono);font-size:7.2px;line-height:1;letter-spacing:.16em;font-weight:700;
+  text-transform:uppercase;color:var(--ink);transition:color .4s ease}
+.about .env{display:block;position:relative;margin-top:14px;width:clamp(112px,10.5vw,152px)}
 .about .env svg{display:block;width:100%;height:auto;overflow:visible;color:var(--wavec);
   fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:color .5s ease}
 .about .env .edge{stroke-width:.9;opacity:.95}
@@ -448,8 +453,8 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
             <path d="M12 21s-8-4.9-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 16.1 12 21 12 21z"/>
           </svg>
         </svg>
+        <span class="open">Mở Thư</span>
       </span>
-      <span class="open">Mở Thư</span>
     </a>
 
     <nav class="shelves" aria-label="Bảy ngăn">
@@ -4159,9 +4164,11 @@ var views = {};
   function closeToc(){ toc.classList.remove('on'); tocBtn.setAttribute('aria-expanded','false'); }
   function tocOpen(){ return toc.classList.contains('on'); }
 
+  var SIGN = '<div class="poem-sign">/ nvlmdtvx <svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg> /</div>';
+
   function poemHTML(i){
     var p = POEMS[i];
-    return '<div class="poem"><h3 class="ptitle">'+esc(p.t)+'</h3><p class="lines">'+esc(p.b)+'</p></div>';
+    return '<div class="poem"><h3 class="ptitle">'+esc(p.t)+'</h3><p class="lines">'+esc(p.b)+'</p>'+SIGN+'</div>';
   }
   function paint(i){
     idx = i;
@@ -4299,6 +4306,7 @@ var views = {};
       d.textContent = c.replace(/\n+$/, '');
       box.appendChild(d);
     });
+    box.insertAdjacentHTML('beforeend', SIGN);
     show('bai-tho');
   }
 

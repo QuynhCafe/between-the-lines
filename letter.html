@@ -30,7 +30,8 @@ body{
   opacity:0;transform:translateY(10px) scale(.995);transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,.6,.2,1)}
 .letter.open{opacity:1;transform:none}
 .col-text{min-width:0;max-width:56ch;margin-left:auto;margin-right:auto}
-.letter-mast{text-align:center;margin:0 0 clamp(40px,7vh,76px)}
+.letter-mast{position:relative;text-align:center;margin:0 0 clamp(40px,7vh,76px)}
+.letter-mast h1,.letter-mast p{opacity:0}
 .letter-mast h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.12;
   letter-spacing:.005em;color:var(--ink);margin:0}
 .letter-mast p{font-family:var(--serif);font-size:clamp(15px,1.35vw,18px);line-height:1.3;color:var(--ink);
@@ -51,6 +52,8 @@ body{
   transition:transform 2.1s cubic-bezier(.16,.84,.24,1),opacity .7s ease}
 .body-slot{min-height:clamp(80px,12vh,150px);display:flex;align-items:flex-start}
 .body-slot .mono{font-size:8.5px;letter-spacing:.18em;color:rgba(110,106,99,.55)}
+.inf{width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .1em;fill:none;stroke:currentColor;
+  stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .sign{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;font-weight:300;
   font-size:clamp(17px,1.45vw,20px);color:var(--ink);margin:clamp(34px,6vh,64px) 0 0;letter-spacing:.1em}
 .rule{height:0;border:0;border-top:1px dotted var(--line2);margin:clamp(18px,2.6vh,30px) 0 clamp(20px,3.4vh,34px)}
@@ -78,7 +81,7 @@ body{
   <div class="body-slot"><span class="mono">(phần chữ J viết)</span></div>
   <hr class="rule">
   <p class="loi-ngo">Một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ tiếng lá thở bên nhịp trôi thong thả của thời gian. Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống năm dòng kẻ ngang, gửi gắm vào từng ô chữ dịu dàng. Nơi đây, thật gần gũi trong niềm riêng mang.</p>
-  <div class="sign">/ nvlmdtvx /</div>
+  <div class="sign">/ nvlmdtvx <svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg> /</div>
   </div>
 </main>
 <script>
@@ -86,15 +89,18 @@ body{
   var letter = document.getElementById('letter');
   var wrap = document.getElementById('wrap');
   var h = document.getElementById('dearest');
+  var mast = document.querySelector('.letter-mast');
+  var mh = mast.querySelector('h1'), mp = mast.querySelector('p');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function assemble(){
-    var node = h.firstChild, text = h.textContent;
-    var hr = h.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-    var cs = getComputedStyle(h);
+  function assemble(el, host, base){
+    var node = el.firstChild, text = el.textContent;
+    if (!node) return 0;
+    var wr = host.getBoundingClientRect();
+    var cs = getComputedStyle(el);
     var layer = document.createElement('div');
     layer.className = 'asm';
-    wrap.appendChild(layer);
+    host.appendChild(layer);
     var spans = [], i;
     for (i = 0; i < text.length; i++){
       var rg = document.createRange();
@@ -109,37 +115,42 @@ body{
       layer.appendChild(sp);
       spans.push(sp);
     }
-    var t0 = performance.now();
-    spans.forEach(function(sp, k){
+    spans.forEach(function(sp){
       var ang = (Math.random() * 34 - 17);
       var dx = (Math.random() * 260 - 130);
       var dy = (Math.random() * 150 - 75);
       sp.style.opacity = '0';
       sp.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
-      sp.dataset.k = k;
     });
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
         spans.forEach(function(sp, k){
-          sp.style.transitionDelay = (0.16 * k + 0.1).toFixed(2) + 's, ' + (0.16 * k).toFixed(2) + 's';
+          var d = base + 0.13 * k;
+          sp.style.transitionDelay = d.toFixed(2) + 's, ' + (d - 0.1).toFixed(2) + 's';
           sp.style.opacity = '1';
           sp.style.transform = 'translate(0,0) rotate(0deg)';
         });
       });
     });
-    var done = 2100 + 160 * spans.length + 300;
+    var done = (base + 0.13 * spans.length) * 1000 + 900;
     setTimeout(function(){
-      h.style.opacity = '1';
+      el.style.opacity = '1';
       if (layer.parentNode) layer.parentNode.removeChild(layer);
     }, done);
+    return done;
   }
 
   function open(){
     letter.classList.add('open');
+    if (reduce){
+      mh.style.opacity = '1'; mp.style.opacity = '1'; h.style.opacity = '1';
+      return;
+    }
     setTimeout(function(){
-      if (reduce){ h.style.opacity = '1'; return; }
-      assemble();
-    }, 420);
+      assemble(mh, mast, 0.10);
+      setTimeout(function(){ assemble(mp, mast, 0.10); }, 420);
+      setTimeout(function(){ assemble(h, wrap, 0.10); }, 900);
+    }, 200);
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(open, 120); });
   else setTimeout(open, 220);
