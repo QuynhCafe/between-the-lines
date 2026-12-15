@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../fonts-ebg.css">
   <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="book.css">
+  <script>try{if(localStorage.getItem("btl-prototype-size")==="large")document.documentElement.classList.add("big-type");}catch(e){}</script>
   <script src="poems.js" defer></script>
   <script src="reader.js" defer></script>
 </head>
@@ -15,7 +16,10 @@
   <header class="site-head">
     <a href="../../" class="site-name">Between The Lines</a>
     <span class="eyebrow edition">Bản thử sách lật</span>
-    <button class="quiet" id="sound" type="button" aria-pressed="true">Tiếng giấy: bật</button>
+    <div class="head-tools">
+      <button class="quiet" id="big" type="button" aria-pressed="false"><span class="ico-a" aria-hidden="true">A</span><span class="lbl">Chữ lớn</span></button>
+      <button class="quiet" id="sound" type="button" aria-pressed="true" title="Tiếng lật trang"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4Z"/><path d="M16.4 9.2c1.2 1.1 1.2 4.5 0 5.6"/><path class="slash" d="M4 4l16 16"/></svg><span class="lbl">Âm thanh</span></button>
+    </div>
   </header>
   <main>
     <section class="closed" id="closed" aria-label="Bìa sách">
@@ -31,18 +35,15 @@
     </section>
     <section id="reader" class="reader" aria-label="Quyển thơ đang mở" hidden>
       <div class="reader-head">
-        <button type="button" class="quiet" id="close-book">‹ Về bìa</button>
+        <button type="button" class="quiet" id="close-book"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span class="lbl">Trang bìa</span></button>
         <p class="eyebrow book-name">Lòng Đã Cháy Khản Mùa Hoang</p>
-        <div class="head-tools">
-          <button type="button" class="quiet" id="columns" aria-pressed="false">Hai cột</button>
-          <button type="button" class="quiet" id="spread" aria-pressed="false">Xem hai trang</button>
-        </div>
+        <button type="button" class="quiet" id="spread" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v13H4z"/><path d="M13 5.5h7v13h-7z"/></svg><span class="lbl">Hai trang</span></button>
       </div>
       <div class="book" id="book" aria-label="Trang sách"></div>
       <nav class="controls" aria-label="Lật trang sách">
-        <button type="button" id="prev" class="turn-btn"><span aria-hidden="true">‹</span> Trang trước</button>
+        <button type="button" id="prev" class="turn-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span class="lbl">Lùi</span></button>
         <span id="position" class="position" aria-live="polite"></span>
-        <button type="button" id="next" class="turn-btn"><span id="next-label">Trang sau</span> <span aria-hidden="true">›</span></button>
+        <button type="button" id="next" class="turn-btn"><span class="lbl">Tiếp</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
       </nav>
       <p class="tip">Có thể vuốt ngang hoặc dùng phím ← →.</p>
     </section>
@@ -50,7 +51,7 @@
       <summary>Ghi chú bản thử</summary>
       <p>Chỉ để thử cách đọc, chưa phải bản duyệt. Năm bài lấy nguyên chữ từ trang hiện tại, không sửa một chữ nào. Chỗ ngắt khổ lấy từ bản thảo của J, vì dữ liệu trên trang chỉ có xuống dòng chứ không có khổ thơ.</p>
       <p>Bài ngắn nằm gọn một trang. Bài dài chạy sang trang sau, và chỉ cắt ở chỗ hết khổ, không cắt giữa khổ. Cỡ chữ cố định, không thu nhỏ để nhồi cho vừa trang, nên các trang không đều nhau.</p>
-      <p>Nút “Hai cột” đổi cách dàn chữ trong trang để so hai cách đọc. Cỡ chữ giữ nguyên ở cả hai cách.</p>
+      <p>Một cột chữ. Nút “Chữ lớn” phóng chữ thêm một bước; bản thử nhớ lựa chọn đó cho lần sau, và chia lại trang sau khi đổi cỡ.</p>
       <p>Ba phông chữ, ba việc: Cormorant Garamond cho tựa sách, tựa chương, tựa bài; EB Garamond cho thân bài; Roboto Mono cho nhãn nhỏ và số trang. Cả ba đều đã có sẵn trong site.</p>
       <p>Năm tranh cho cả tập, không đặt ở mỗi đầu chương. Bản thử chỉ có năm bài nên ba vị trí rơi vào mẫu: tranh mở sách, một tranh giữa tập, một tranh về cuối. Hai vị trí còn lại nằm ngoài phần mẫu. Trang thơ không có tranh; ô tranh để trống, chờ J chọn hình.</p>
       <p>Chân trang là bản đề nghị. Địa chỉ nhận thư còn để trống, chờ J xác nhận.</p>

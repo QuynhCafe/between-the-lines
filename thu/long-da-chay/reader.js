@@ -2,14 +2,15 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const closed = $('closed'), reader = $('reader'), book = $('book'), position = $('position');
-  const previous = $('prev'), next = $('next'), spread = $('spread'), sound = $('sound'), columnsBtn = $('columns');
+  const previous = $('prev'), next = $('next'), spread = $('spread'), sound = $('sound'), bigBtn = $('big');
+  const root = document.documentElement;
   const wide = matchMedia('(min-width: 721px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let mode = wide.matches ? 'spread' : 'single';
-  let columns = 1;
   let manuallySet = false, open = false, active = 1;
-  let audioEnabled = true, context, buffer;
+  let audioEnabled = true, bigType = false, context, buffer;
   try { audioEnabled = localStorage.getItem('btl-prototype-paper') !== 'off'; } catch (_) {}
+  try { bigType = localStorage.getItem('btl-prototype-size') === 'large'; } catch (_) {}
 
   // Năm vị trí tranh cho cả tập, không đặt ở mỗi đầu chương.
   // Mẫu chỉ có năm bài nên ba vị trí rơi vào mẫu; hai vị trí còn lại nằm ngoài mẫu.
@@ -24,44 +25,39 @@
   const plateBefore = new Map(plates.filter(p => p.before).map(p => [p.before, p]));
   const chapterNumerals = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 
-  // Cỡ chữ cố định: không bao giờ thu nhỏ chữ để nhồi cho vừa trang.
-  // Trang thơ chỉ được cắt ở ranh giới khổ thơ, không cắt giữa khổ.
-  const geom = { pageH: 600, padTop: 27, padBottom: 35, innerW: 310, colGap: 24, titleFirst: 60, titleCont: 34, lineH: 32 };
+  // Một cột. Cỡ chữ cố định cho từng chế độ (thường / lớn), không bao giờ thu nhỏ để nhồi cho vừa trang.
+  // Trang thơ chỉ cắt ở ranh giới khổ thơ, không cắt giữa khổ.
+  const geom = { pageH: 600, padTop: 27, padBottom: 35, innerW: 310, titleFirst: 60, titleCont: 34, lineH: 32 };
 
-  function probeLeaf() {
-    const el = document.createElement('article');
-    el.className = 'leaf measuring';
-    el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1';
-    el.innerHTML = '<p class="eyebrow">Chương IV</p><h2 class="poemtitle">Đốm Sáng Vô Hình</h2>' +
-      '<div class="words"><p class="stanza">Một dòng chữ để đo nhịp đọc</p></div>';
-    return el;
-  }
   function boxHeight(el) {
     const c = getComputedStyle(el);
     return el.getBoundingClientRect().height + (parseFloat(c.marginTop) || 0) + (parseFloat(c.marginBottom) || 0);
   }
   function measure() {
     if (!open) return;
-    const probe = probeLeaf();
+    const probe = document.createElement('article');
+    probe.className = 'leaf measuring';
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;z-index:-1';
+    probe.innerHTML = '<p class="eyebrow">Chương IV</p><h2 class="poemtitle">Đốm Sáng Vô Hình</h2>' +
+      '<div class="words"><p class="stanza">Một dòng chữ để đo nhịp đọc</p></div>';
+    const ref = book.querySelector('.leaf');
+    if (ref) probe.style.width = Math.round(ref.getBoundingClientRect().width) + 'px';
     book.append(probe);
     const cs = getComputedStyle(probe);
     geom.padTop = parseFloat(cs.paddingTop) || 0;
     geom.padBottom = parseFloat(cs.paddingBottom) || 0;
+    const padLeft = parseFloat(cs.paddingLeft) || 0, padRight = parseFloat(cs.paddingRight) || 0;
     const minH = parseFloat(cs.minHeight);
     const rectH = probe.getBoundingClientRect().height;
     geom.pageH = isNaN(minH) ? rectH : Math.max(minH, rectH);
-    const padLeft = parseFloat(cs.paddingLeft) || 0, padRight = parseFloat(cs.paddingRight) || 0;
     geom.innerW = probe.clientWidth - padLeft - padRight;
     const stanza = probe.querySelector('.stanza');
     geom.lineH = parseFloat(getComputedStyle(stanza).lineHeight) || 32;
     geom.titleFirst = boxHeight(probe.querySelector('.poemtitle')) + boxHeight(probe.querySelector('.eyebrow'));
-    // continuation title is smaller
     probe.classList.add('cont');
     geom.titleCont = boxHeight(probe.querySelector('.poemtitle'));
     probe.remove();
-    const gapVar = getComputedStyle(document.documentElement).getPropertyValue('--col-gap');
-    geom.colGap = parseFloat(gapVar) || 24;
   }
 
   function newColumnBox(width, height) {
@@ -80,15 +76,13 @@
     if (box.scrollHeight > box.clientHeight + .5) { p.remove(); return false; }
     return true;
   }
-  // Chia một bài thành các cột, mỗi cột chỉ cắt ở ranh giới khổ thơ.
-  function columnize(stanzas, cols) {
+  function columnize(stanzas) {
     const availFirst = geom.pageH - geom.padTop - geom.padBottom - geom.titleFirst;
     const availCont = geom.pageH - geom.padTop - geom.padBottom - geom.titleCont;
-    const width = cols === 1 ? geom.innerW : (geom.innerW - geom.colGap) / 2;
     const out = [];
     let box = null, blocks = null;
     const openColumn = pageIndex => {
-      box = newColumnBox(width, (pageIndex === 0 ? availFirst : availCont) - 10);
+      box = newColumnBox(geom.innerW, (pageIndex === 0 ? availFirst : availCont) - 10);
       blocks = [];
     };
     openColumn(0);
@@ -96,25 +90,16 @@
       if (fits(box, stanza)) { blocks.push(stanza); return; }
       box.remove();
       out.push(blocks);
-      openColumn(Math.floor(out.length / cols));
+      openColumn(out.length);
       if (fits(box, stanza)) { blocks.push(stanza); return; }
-      // Khổ dài hơn một cột: để nguyên khổ trên trang riêng, không cắt giữa khổ.
+      // Khổ dài hơn một trang: để nguyên khổ trên trang riêng, không cắt giữa khổ.
       blocks.push(stanza);
       box.remove();
       out.push(blocks);
-      openColumn(Math.floor(out.length / cols));
+      openColumn(out.length);
     });
     if (box) { box.remove(); out.push(blocks); }
     return out.filter(blocks => blocks.length);
-  }
-  function planPoem(stanzas, cols) {
-    const colsList = columnize(stanzas, cols);
-    const pages = [];
-    for (let i = 0; i < colsList.length; i += cols) {
-      const group = colsList.slice(i, i + cols);
-      if (group.length) pages.push(group);
-    }
-    return pages;
   }
 
   function buildPages() {
@@ -128,8 +113,8 @@
       }
       const plate = plateBefore.get(p.title);
       if (plate) list.push({ kind: 'plate', n: plate.n });
-      const parts = planPoem(p.stanzas, columns);
-      parts.forEach((group, part) => list.push({ kind: 'poem', p, order, part, total: parts.length, columns: group }));
+      const parts = columnize(p.stanzas);
+      parts.forEach((blocks, part) => list.push({ kind: 'poem', p, order, part, total: parts.length, blocks }));
     });
     list.push({ kind: 'end' });
     return list;
@@ -170,14 +155,12 @@
     } else {
       el.classList.add(p.p.layout);
       if (p.part > 0) el.classList.add('cont');
+      const shown = p.blocks.reduce((n, s) => n + s.split('\n').length, 0);
+      if (p.total === 1 && shown <= 6) el.classList.add('compact');
       if (!p.part) el.append(element('p', 'eyebrow', p.p.chapter));
       el.append(element('h2', 'poemtitle', p.p.title));
-      const words = element('div', 'words cols' + (p.columns.length > 1 ? ' two' : ''));
-      p.columns.forEach(blocks => {
-        const col = element('div', 'col');
-        blocks.forEach(block => col.append(element('p', 'stanza', block)));
-        words.append(col);
-      });
+      const words = element('div', 'words');
+      p.blocks.forEach(block => words.append(element('p', 'stanza', block)));
       el.append(words);
       el.append(p.total > 1 ? element('p', 'folio', String(index).padStart(2, '0') + ' · ' + (p.part + 1) + '/' + p.total) : folio(index));
     }
@@ -186,11 +169,13 @@
   function base() { return mode === 'spread' ? active - active % 2 : Math.max(active, 1); }
   function updateSound() {
     sound.setAttribute('aria-pressed', String(audioEnabled));
-    sound.textContent = audioEnabled ? 'Tiếng giấy: bật' : 'Tiếng giấy: tắt';
+    sound.classList.toggle('is-off', !audioEnabled);
+    sound.title = audioEnabled ? 'Tiếng lật trang: đang bật' : 'Tiếng lật trang: đang tắt';
   }
-  function updateColumns() {
-    columnsBtn.setAttribute('aria-pressed', String(columns === 2));
-    columnsBtn.textContent = columns === 2 ? 'Một cột' : 'Hai cột';
+  function updateType() {
+    root.classList.toggle('big-type', bigType);
+    bigBtn.setAttribute('aria-pressed', String(bigType));
+    bigBtn.querySelector('.lbl').textContent = bigType ? 'Chữ thường' : 'Chữ lớn';
   }
   function render() {
     const n = base(), double = mode === 'spread';
@@ -200,7 +185,7 @@
     const end = double ? Math.min(n + 1, pages.length - 1) : n;
     position.textContent = n === 0 ? 'Trang tựa' : 'Trang ' + (double && n !== end ? n + '–' + end : n) + ' / ' + (pages.length - 1);
     spread.setAttribute('aria-pressed', String(double));
-    spread.textContent = double ? 'Đọc một trang' : 'Xem hai trang';
+    spread.querySelector('.lbl').textContent = double ? 'Một trang' : 'Hai trang';
     previous.disabled = double ? n === 0 : n === 1;
     next.disabled = end >= pages.length - 1;
     book.dataset.mode = mode;
@@ -261,7 +246,7 @@
       const shell = old.cloneNode(true);
       shell.classList.add('turn-surface', direction > 0 ? 'forward' : 'backward');
       shell.removeAttribute('data-page'); shell.setAttribute('aria-hidden', 'true');
-      book.append(shell); setTimeout(() => shell.remove(), 510);
+      book.append(shell); setTimeout(() => shell.remove(), 780);
     }
     if (reader.getBoundingClientRect().top < 0) reader.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
@@ -276,9 +261,10 @@
     updateSound();
     if (audioEnabled && open) trySound();
   });
-  columnsBtn.addEventListener('click', () => {
-    columns = columns === 2 ? 1 : 2;
-    updateColumns();
+  bigBtn.addEventListener('click', () => {
+    bigType = !bigType;
+    try { localStorage.setItem('btl-prototype-size', bigType ? 'large' : 'normal'); } catch (_) {}
+    updateType();
     if (open) repaginate(); else render();
   });
   spread.addEventListener('click', () => {
@@ -310,5 +296,5 @@
   }, { passive: true });
   book.addEventListener('touchcancel', () => { gesture = null; }, { passive: true });
   updateSound();
-  updateColumns();
+  updateType();
 })();
