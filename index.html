@@ -53,14 +53,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   color:var(--ink);margin:.3em 0 0;letter-spacing:.012em}
 .mast .intro{font-family:var(--mono);font-style:normal;font-weight:400;font-size:max(11px, calc(9.5px * var(--ts)));line-height:1.95;
   letter-spacing:.22em;text-transform:uppercase;color:var(--sepia-2);margin:clamp(54px,11vh,130px) 0 0}
-.shelves{margin-top:clamp(90px,26vh,240px);display:block}
+.shelves{margin-top:clamp(56px,11vh,120px);display:block}
 .shelf{display:block;width:max-content;font-family:var(--serif);font-weight:600;text-transform:uppercase;
   font-size:clamp(calc(19px * var(--ts)), calc(2.05vw * var(--ts)), calc(26px * var(--ts)));line-height:1.35;letter-spacing:.06em;color:var(--ink);
   padding-bottom:5px;position:relative;white-space:nowrap}
 .shelf::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
   background:var(--moss);transition:width .62s cubic-bezier(.22,.6,.2,1)}
 .shelf:hover::after,.shelf:focus-visible::after{width:100%}
-.shelf+.shelf{margin-top:clamp(52px,20vh,170px)}
+.shelf+.shelf{margin-top:clamp(16px,3vh,30px)}
 
 /* ---------- companions ---------- */
 .mast{min-height:62vh}
@@ -373,9 +373,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   .home-inner{padding-top:16vh;padding-bottom:34vh}
   .mast h1{font-size:38px}
   .mast .mono:not(.sol){font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.18em;line-height:2}
-  .shelves{margin-top:24vh}
+  .shelves{margin-top:9vh}
   .shelf{font-size:calc(18px * var(--ts))}
-  .shelf+.shelf{margin-top:18vh}
+  .shelf+.shelf{margin-top:3vh}
   .s1,.s2,.s3,.s4,.s5,.s6{margin-left:0}
   .sec-inner{padding-top:9vh;padding-bottom:34vh}
   .back{margin-bottom:12vh}
@@ -537,7 +537,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     .tpm-crane{width:3.5px;height:3.5px}
   .tpm-horizon,.tpm-crane{display:none}
 }
-#home .home-inner{padding-bottom:76vh}
+#home .home-inner{padding-bottom:clamp(90px,22vh,240px)}
 
 /* --- musician links + song lists (đợt 2) --- */
 .mf-links{margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
