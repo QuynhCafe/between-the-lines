@@ -7474,11 +7474,12 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
 </script>
 <script>
 window.BTL_AUDIO = {
-  "gio mua thieng cung da tat lau roi":{src:"audio/gio-mua-thieng-cung-da-tat-lau-roi.mp3",by:"nam hai"},
-  "hanh trang tinh me":{src:"audio/hanh-trang-tinh-me.mp3",by:"thanh lam"},
-  "tinh tham":{src:"audio/tinh-tham.mp3",by:"thanh lam"},
-  "ban tay tren vung nho":{src:"audio/ban-tay-tren-vung-nho.mp3",by:"thanh lam"},
-  "loi ru nhanh bach duong":{src:"audio/loi-ru-nhanh-bach-duong.mp3",by:"nam hai"}
+  "gio mua thieng cung da tat lau roi":[{src:"audio/gio-mua-thieng-cung-da-tat-lau-roi.mp3",by:"nam hai"}],
+  "hanh trang tinh me":[{src:"audio/hanh-trang-tinh-me.mp3",by:"thanh lam"}],
+  "tinh tham":[{src:"audio/tinh-tham.mp3",by:"thanh lam"}],
+  "ban tay tren vung nho":[{src:"audio/ban-tay-tren-vung-nho.mp3",by:"thanh lam"}],
+  "loi ru nhanh bach duong":[{src:"audio/loi-ru-nhanh-bach-duong.mp3",by:"nam hai"},{src:"audio/loi-ru-nhanh-bach-duong-thanh-lam.mp3",by:"thanh lam"}],
+  "loi kinh mua vien phuong":[{src:"audio/loi-kinh-mua-vien-phuong.mp3",by:"to mai"}]
 };
 (function(){
   var NVL = window.BTL_NVL || [];
@@ -7509,8 +7510,11 @@ window.BTL_AUDIO = {
     var rowBy = who ? who[1].replace(/^ns /,'').trim() : null;
     for (var kk in A){
       if (kt.indexOf(kk) === 0){
-        var rec = A[kk], by = (rec.by||'').replace(/^ns /,'').trim();
-        if (!rowBy || by === rowBy) src = rec.src;
+        var list = A[kk];
+        for (var ii = 0; ii < list.length; ii++){
+          var by = (list[ii].by||'').replace(/^ns /,'').trim();
+          if (!rowBy || by === rowBy){ src = list[ii].src; break; }
+        }
         break;
       }
     }
