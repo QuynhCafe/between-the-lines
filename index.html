@@ -12,6 +12,7 @@
   --paper:#F6F3EB; --ink:#181818; --ink-2:#212121;
   --sepia:#4A4640; --sepia-2:#6E6A63; --moss:#635F3A;
   --line:rgba(24,24,24,.5); --line2:rgba(24,24,24,.24); --wavec:rgba(24,24,24,.45);
+  --pill-moss:#E2E6D5; --pill-cin:#F0DFCE;
   --weave:overlay;
   --serif:"EB Garamond",Georgia,serif;
   --mono:"Roboto Mono","Liberation Mono",ui-monospace,"Courier New",monospace;
@@ -71,7 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 
 /* ---------- companions: full articles ---------- */
 .doc-inner{padding:clamp(30px,8vh,86px) var(--gut) clamp(120px,22vh,220px)}
-.doc-inner h2{font-weight:400;font-size:clamp(calc(34px * var(--ts)), calc(4.6vw * var(--ts)), calc(58px * var(--ts)));line-height:1.08;color:var(--ink);margin:0 0 clamp(18px,3vh,26px)}
+.doc-inner h2{font-weight:400;font-size:clamp(calc(34px * var(--ts)), calc(4.6vw * var(--ts)), calc(58px * var(--ts)));line-height:1.08;color:var(--ink);margin:0 0 clamp(18px,3vh,26px);text-wrap:pretty}
 .doc-inner .lede{font-size:clamp(calc(15px * var(--ts)), calc(1.35vw * var(--ts)), calc(17.5px * var(--ts)));color:var(--sepia);margin:0 0 clamp(16px,2.4vh,22px);max-width:74ch}
 .doc-inner .hint{font-size:max(11px, calc(9px * var(--ts)));line-height:1.95;letter-spacing:.16em;color:rgba(110,106,99,.8);margin:0 0 clamp(50px,9vh,90px);max-width:74ch}
 .mate-full{max-width:min(100%,640px);margin:0 0 clamp(70px,11vh,120px);display:none}
@@ -217,13 +218,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   position:relative;z-index:1}
 .back{display:inline-block;margin-bottom:clamp(38px,10vh,110px)}
 .back:hover{color:var(--ink)}
-.sec-inner h2{font-weight:400;font-size:clamp(calc(34px * var(--ts)), calc(4.6vw * var(--ts)), calc(58px * var(--ts)));line-height:1.08;
+.sec-inner h2{font-weight:400;font-size:clamp(calc(34px * var(--ts)), calc(4.6vw * var(--ts)), calc(58px * var(--ts)));line-height:1.08;text-wrap:pretty;
   margin:0 0 18px;color:var(--ink);letter-spacing:-.005em}
 .lede{font-size:clamp(calc(15px * var(--ts)), calc(1.35vw * var(--ts)), calc(17.5px * var(--ts)));color:var(--sepia);margin:0 0 clamp(46px,11vh,110px);
   max-width:34ch}
 .subs{list-style:none;margin:0;padding:0;max-width:62ch}
 .subs li+li{margin-top:clamp(22px,3.4vh,34px)}
-.sub{display:block;font-family:var(--serif);font-size:clamp(calc(18px * var(--ts)), calc(1.85vw * var(--ts)), calc(23px * var(--ts)));
+.sub{display:block;font-family:var(--serif);font-size:clamp(calc(18px * var(--ts)), calc(1.85vw * var(--ts)), calc(23px * var(--ts)));text-wrap:pretty;
   line-height:1.4;color:var(--ink);position:relative;padding-bottom:3px}
 .sub .count{font-family:var(--mono);font-size:max(11px, calc(9px * var(--ts)));letter-spacing:.16em;text-transform:uppercase;
   color:var(--sepia-2);margin-left:12px;vertical-align:middle}
@@ -401,6 +402,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   max-width:52%}
 .tp-title{font-family:var(--serif);font-weight:400;font-size:clamp(calc(43px * var(--ts)), calc(4.5vw * var(--ts)), calc(58px * var(--ts)));line-height:1.02;letter-spacing:.005em;
   margin:0;color:var(--ink)}
+
+@media (min-width:561px) and (max-width:900px){.tp-title{font-size:calc(36px * var(--ts))}}
+@media (max-width:900px){#bai-tho .tp-title,#tat-ca-bai-tho .tp-title{font-size:calc(33px * var(--ts));white-space:nowrap}}
+#tap-buoc-qua .tp-title,#tap-mua-ngang .tp-title{text-wrap:balance}
 .tp-viet{font-style:italic;font-size:clamp(calc(15px * var(--ts)), calc(1.35vw * var(--ts)), calc(17px * var(--ts)));line-height:1.5;color:var(--ink);
   margin:clamp(18px,2.4vh,26px) 0 0;letter-spacing:.012em}
 .tp-rules{margin:clamp(22px,3vh,32px) 0 0;display:block}
@@ -562,7 +567,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   background:rgba(24,24,24,.02)}
 .pl-photo img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 .pl-box.no-photo{grid-template-columns:minmax(0,1fr)}
-.pl-box h3{font-size:clamp(calc(19px * var(--ts)), calc(2vw * var(--ts)), calc(24px * var(--ts)));font-weight:400;margin:0 0 6px}
+.pl-box h3{font-size:clamp(calc(19px * var(--ts)), calc(2vw * var(--ts)), calc(24px * var(--ts)));font-weight:400;margin:0 0 6px;text-wrap:pretty}
 .pl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:0 0 16px}
 .pl-head .mono{font-size:max(11px, calc(9.5px * var(--ts)));letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
 .pl-photo a{display:block;width:100%;height:100%}
@@ -693,21 +698,31 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 }
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .9s ease}
 #dust.on{opacity:1}
-.pl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(16px,2.2vw,30px);margin:clamp(20px,3vh,34px) 0 0;max-width:1120px}
+#ngan-tho.on{display:flex;flex-direction:column;min-height:100vh}
+#ngan-tho .sec-inner{flex:0 0 auto;padding-bottom:clamp(16px,3vh,40px)}
+.nt-contours{position:relative;flex:1 1 auto;min-height:clamp(180px,30vh,430px);overflow:hidden;pointer-events:none}
+.nt-contours canvas{display:block;width:100%;height:100%}
+#ngan-tho .band{display:none}
+.pl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,4vw,52px) clamp(16px,2.2vw,30px);margin:clamp(20px,3vh,34px) 0 0;max-width:1120px}
 @media (max-width:1099px){.pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pl-card{display:flex;flex-direction:column}
+.pl-card{display:flex;flex-direction:column;padding-bottom:16px;border-bottom:.75px solid var(--line2)}
 .pl-card-open{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:inherit}
 .pl-card-photo{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;border:.75px solid var(--line2);background:rgba(24,24,24,.02)}
 .pl-card-photo.is-empty{background:rgba(24,24,24,.03)}
 .pl-card-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:multiply}
-.pl-card-name{display:block;font-size:calc(17px * var(--ts));margin:12px 0 5px;line-height:1.35;min-height:calc(2.7em)}
+.pl-card-name{display:block;font-size:calc(17px * var(--ts));margin:12px 0 5px;line-height:1.35;min-height:calc(2.7em);text-wrap:pretty}
 .pl-card-lead{display:block;font-style:italic;color:var(--sepia);font-size:calc(15px * var(--ts));line-height:1.55;min-height:calc(3.1em)}
 .pl-card-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+@media (max-width:560px){.pl-card-name{min-height:calc(4.05em)}}
+@media (max-width:560px){.pl-card-links{min-height:calc(2 * 44px + 6px + 12px);align-content:flex-start}}
 .pl-card-links .s4-a{font-size:calc(14px * var(--ts));padding:8px 11px;min-height:40px;display:inline-flex;align-items:center;letter-spacing:.06em}
+.pl-card-links .s4-a,.pl-head .s4-a{background:var(--pill-moss);border-color:transparent;color:var(--ink)}
+.pl-card-links .s4-a[href*="/@"],.pl-head .s4-a[href*="/@"]{background:var(--pill-cin)}
+.pl-card-links .s4-a:hover,.pl-head .s4-a:hover{color:var(--ink);border-color:var(--line2)}
 .tpn-one .tpn-top{display:grid;grid-template-columns:clamp(96px,12vw,150px) minmax(0,1fr);column-gap:clamp(16px,2.4vw,32px);align-items:start;margin:0 0 clamp(22px,3vh,34px)}
 .tpn-one .tpn-photo{width:100%}
-.tpn-one .tpn-name{font-size:clamp(calc(20px * var(--ts)),calc(2.2vw * var(--ts)),calc(27px * var(--ts)));font-weight:400;margin:0 0 8px}
+.tpn-one .tpn-name{font-size:clamp(calc(20px * var(--ts)),calc(2.2vw * var(--ts)),calc(27px * var(--ts)));font-weight:400;margin:0 0 8px;text-wrap:pretty}
 .pl-vids{max-width:900px}
 @media (max-width:720px){.tpn-one .tpn-top{grid-template-columns:minmax(0,1fr);row-gap:14px}.tpn-one .tpn-photo{width:56%;max-width:180px}}
 </style>
@@ -1059,11 +1074,14 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       </li>
       <li>
         <div class="sub-row">
-          <button class="sub" data-go="tat-ca-bai-tho">Tất Cả</button>
+          <button class="sub" aria-expanded="false">Thơ Thi Hữu</button>
+          <span class="note sub-note">/ những bài thơ của thi hữu /</span>
         </div>
+        <div class="panel"><div></div></div>
       </li>
     </ul>
   </div>
+  <div class="nt-contours" id="nt-contours" aria-hidden="true"></div>
   <div class="band" aria-hidden="true"></div>
 </section>
 
@@ -7657,6 +7675,62 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
 </script>
 
 <script>
+/* ---------- dải đường lượn cuối trang Ngăn Thơ ---------- */
+(function(){
+  var sec = document.getElementById('ngan-tho');
+  var wrap = document.getElementById('nt-contours');
+  if (!sec || !wrap) return;
+  var cv = document.createElement('canvas');
+  wrap.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var W = 0, H = 0;
+  function inkCol(){
+    var v = getComputedStyle(sec).getPropertyValue('--ink');
+    return (v || '').trim() || '#181818';
+  }
+  function wave(u, k){
+    return 0.55 * Math.sin(u * 1.0 + k * 0.55)
+         + 0.30 * Math.sin(u * 2.2 + k * 1.60 + 1.1)
+         + 0.15 * Math.sin(u * 4.7 + k * 2.70 + 2.3);
+  }
+  function draw(){
+    W = wrap.clientWidth; H = wrap.clientHeight;
+    if (!W || !H) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var N = Math.max(16, Math.min(34, Math.round(H / 13)));
+    var step = (N > 1) ? H * 1.40 / (N - 1) : H;
+    ctx.strokeStyle = inkCol();
+    ctx.lineWidth = 0.9;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    for (var i = 0; i < N; i++){
+      var t = i / (N - 1);
+      var y0 = H - H * Math.pow(t, 1.40);
+      var sp = step * Math.pow(Math.max(t, 0.03), 0.55);
+      var amp = 0.42 * sp;
+      ctx.globalAlpha = 0.62 * Math.pow(1 - t, 1.35) + 0.045;
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += 5){
+        var y = y0 + amp * wave(x / (W || 1) * 6.2832, i * 0.42);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  window.__ntDraw = draw;
+  draw();
+  window.addEventListener('resize', function(){ draw(); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ draw(); });
+  var ro = window.ResizeObserver ? new ResizeObserver(function(){ draw(); }) : null;
+  if (ro) ro.observe(wrap);
+})();
+</script>
+
+<script>
 /* ---------- bụi sáng trong các tập thơ ---------- */
 (function(){
   try{ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
@@ -7673,17 +7747,34 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  var sprites = {};
+  function sprite(rgb){
+    if (sprites[rgb]) return sprites[rgb];
+    var sc = document.createElement('canvas'); sc.width = sc.height = 64;
+    var g = sc.getContext('2d');
+    var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0,    'rgba(' + rgb + ',0.50)');
+    grd.addColorStop(0.16, 'rgba(' + rgb + ',0.28)');
+    grd.addColorStop(0.38, 'rgba(' + rgb + ',0.11)');
+    grd.addColorStop(0.66, 'rgba(' + rgb + ',0.035)');
+    grd.addColorStop(1,    'rgba(' + rgb + ',0)');
+    g.fillStyle = grd;
+    g.beginPath(); g.arc(32, 32, 32, 0, 6.2832); g.fill();
+    sprites[rgb] = sc; return sc;
+  }
+  var SMALL = '186,155,96', BRIGHT = '212,186,131';
   function seed(){
     parts = [];
     for (var i = 0; i < N; i++){
-      var big = Math.random() < .18;
+      var big = Math.random() < .2;
       parts.push({
         x: Math.random() * W, y: Math.random() * H,
         big: big,
-        s: big ? (2.0 + Math.random() * 1.0) : (0.9 + Math.random() * 1.1),
-        a: big ? (0.45 + Math.random() * 0.28) : (0.14 + Math.random() * 0.16),
-        vy: -(0.04 + Math.random() * 0.14),
-        vx: (Math.random() - 0.5) * 0.05,
+        r: big ? (7.5 + Math.random() * 6.5) : (2.8 + Math.random() * 3.2),
+        a: big ? (0.30 + Math.random() * 0.26) : (0.12 + Math.random() * 0.18),
+        tw: 0.18 + Math.random() * 0.34,
+        vy: -(0.035 + Math.random() * 0.115),
+        vx: (Math.random() - 0.5) * 0.045,
         ph: Math.random() * 6.283
       });
     }
@@ -7701,21 +7792,11 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
     for (var i = 0; i < parts.length; i++){
       var p = parts[i];
       p.y += p.vy; p.x += p.vx + Math.sin((t / 2600) + p.ph) * 0.06;
-      if (p.y < -6){ p.y = H + 6; p.x = Math.random() * W; }
-      if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
-      if (p.big){
-        ctx.fillStyle = '#D9C08A';
-        if (p.a > 0.62){
-          ctx.globalAlpha = p.a * 0.16;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 1.8, 0, 6.2832); ctx.fill();
-        }
-        ctx.globalAlpha = p.a;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.2832); ctx.fill();
-      } else {
-        ctx.fillStyle = '#B99A5E';
-        ctx.globalAlpha = p.a;
-        ctx.fillRect(p.x, p.y, p.s, p.s);
-      }
+      if (p.y < -20){ p.y = H + 20; p.x = Math.random() * W; }
+      if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+      var spr = sprite(p.big ? BRIGHT : SMALL);
+      ctx.globalAlpha = p.a * (1 - p.tw * 0.5 + p.tw * 0.5 * Math.sin(t / 2100 + p.ph));
+      ctx.drawImage(spr, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     }
     ctx.globalAlpha = 1;
   }
