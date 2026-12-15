@@ -577,6 +577,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .tt-cover{display:block;width:100%;aspect-ratio:5/4;border:0;border-radius:2px;overflow:hidden;background:#F6F3EB}
 .tt-cover img{display:block;width:100%;height:100%;object-fit:cover}
 .tt-n{display:block;font-size:clamp(calc(16px * var(--ts)), calc(1.5vw * var(--ts)), calc(19px * var(--ts)));font-weight:400;margin:14px 0 4px;color:var(--ink)}
+.tt-blurb{margin:10px 0 0;max-width:38ch}
+.tt-blurb p{font-size:calc(13.5px * var(--ts));line-height:1.7;font-style:italic;color:var(--sepia-2);margin:0 0 .7em}
+.tt-open{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .tp-blurb{max-width:34em;font-size:clamp(calc(16px * var(--ts)), calc(1.6vw * var(--ts)), calc(19px * var(--ts)));line-height:1.7;font-style:italic;color:var(--ink-2);opacity:.92;margin:.9em 0 0}
 @media (max-width:900px){.tt-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.tt-row{grid-template-columns:repeat(1,minmax(0,1fr))}}
@@ -1111,7 +1114,6 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     <h2>Thơ Phổ Nhạc</h2>
     <p class="lede note">/ Trân quý từng mối hữu duyên giữa nhạc và thơ, giữa những nghệ sĩ đồng hành - những tâm hồn tri kỷ, trong mỗi hành trình thắp nốt cho chữ đều là một kỷ niệm vô cùng dịu dàng. Xin lưu ký nơi đây, những tuyệt vời này. /</p>
     <p class="tpn-note">Đường link nơi ảnh từng vị nhạc sĩ là lối đi vào không gian YouTube Album những tác phẩm đã phổ thơ.. Đường link nơi giới thiệu là ngôi nhà sáng tác của nhạc sĩ.</p>
-    <p class="mono" style="margin:0 0 26px">Đọc trực tiếp từ kênh @motphienthodochanh, 15/12/2026</p>
     <div id="tpn-list"></div>
   </div>
   <div class="band" aria-hidden="true"></div>
@@ -7134,6 +7136,8 @@ window.BTL_SONGS = [
 </script>
 
 <script>
+window.BTL_TAP = [{"id":"tap-long-da","n":"Lòng Đã Cháy Khản Mùa Hoang","p":["Trái tim người, đôi khi chỉ là một ngọn lửa nhen nhóm giữa đời.","Ngọn lửa ấy từng le lói qua giông bão, từng bập bùng cháy qua bao mùa mưa nắng. Để rồi giữa tiếng chuông đổ lặng lẽ trong trái tim hoang, những lời kinh khắc trên vết bỏng thời gian, ta chợt nhận ra:","Tàn tro chưa bao giờ là phế tích của sự tàn rụi, cũng chẳng phải cái chết của ngọn bùng đã qua. Đó là hình thái ngưng đọng của nhiệt lượng, là một nốt lắng trong chu kỳ sinh hóa của lửa. Trút hết bao vội vã, lớp tro mịn ấy phủ dày, âm ỉ, tích tụ, để rồi lại nhóm lên giữa đời. Đến kiệt cùng. Đến khản."]},{"id":"tap-mau-muon","n":"Màu Muôn Trùng Đã Hoá Không","p":["Trần gian vội vã, đời người ngắn tựa giấc chiêm bao. Ta đến cõi tạm bằng đôi tay trắng, nếm trải bao dầm dã thịnh suy. Vết đâỳ tích khổ.","Chỉ khi mọi danh tướng, sắc màu... rực rỡ hay u tối trút bỏ lớp vỏ hoa mỹ, giông bão xô dạt kiếp gieo neo vào bãi bể nương đồi, ta mới bàng hoàng nhận ra vô thường hiển hiện ngay trong từng sát-na thở.","Sắc sắc không không.","Còn đây tiếng bước chân lội qua những dải đau thương, qua niềm trầm luân men theo một hành trình trở về. Để biết lắng nghe hồi chuông vọng buổi tinh mơ, nghe lời nguyện cầu trong cái cúi đầu sám hối, nghe tiếng cười đọng lại giữa khoảnh khắc bình yê n.","Màu muôn trùng của nhân gian, rốt cuộc, cũng dịu dàng hòa vào vô biên."]},{"id":"tap-tram-nam","n":"Trăm Năm Lòng Ta Trên Đất Lạ","p":["Những chuyến đi xa rốt cuộc chỉ để tìm lại chính mình. Ta mang đôi bàn chân lấm bạt qua bao thành phố mưa giầm, qua kiếp dã tràng trơ trọi nơi chợ đời huyên náo. Giữa hư thực trần ai, ta nhận ra mình vốn là kẻ viễn xứ ngay trên chính kiếp sống này.","Khởi viết từ năm 2020 dưới trời tha hương, thơ từng rỉ máu, từng là giọt muối đời cay đắng. Để rồi thơ hóa thành vụn sáng từ bi, thơ thứ tha, xoa dịu và cất giữ một chốn ta gọi là Nhà.","Nơi ấy còn thơm khói bếp, có mái tóc Mẹ lau trắng theo thời gian, có tấm lưng Cha gồng gánh giông bão qua từng năm tháng, và có ta cặm cụi bước trở về giữa dấu tích thăng trầm."]},{"id":"tap-vinh-cuu","n":"Vĩnh Cữu","p":[]},{"id":"tap-buoc-qua","n":"Bước Qua Trăm Năm","p":[]},{"id":"tap-binh-yen","n":"Bình Yên Rất Lạ","p":["","Bình yên có khi... rất lạ.","Bình yên hiện hữu trong giọt sương đọng trên cọng cỏ sớm, trong làn khói cơm chiều vắt qua mái bếp, trong dải nắng ngả ngang núi đồi và cái chạm nhẹ của bàn tay thân thuộc. Những điều bình thường đến vô minh, từng lỡ quên giữa bao vội vã.","Dòng chữ lặng lẽ nhặt gom từng vệt sáng vụn vặn của ngày tháng. Nơi khoảng giữa sinh - tử chỉ bằng một chớp mắt, ta ngồi an...","Để thấy giữa chập chùng xô lệch, một hơi thở nông sâu lúc này đã là trọn vẹn một bình yên."]},{"id":"tap-vun-sang","n":"Vụn Sáng Cuộc Chiều Rơi","p":["Bốn mùa vẫn miệt mài luân chuyển. Mùa trút lá rồi mùa lại đơm chồi. Như trái tim người đi qua giông bão tuổi trẻ, nếm đủ những cơn đau bộc cuồng, để rồi một ngày chợt nhận ra mình đã học được cách nép vào sự tĩnh lặng của thời gian.","Ở chặng chiều rơi, tình yêu không còn là những cuồng nhiệt nông nổi, mà đọng lại những dịu dàng và từ mẫn. Là cái nhìn bao dung, thấy và chấp nhận sự hiện hữu của nhau.","\"Vụn Sáng Cuộc Chiều Rơi\" là phút nhặt gom những vệt sáng còn sót lại, để tự mỉm cười thấy tim mình vẫn biết bồi hồi sau bao cuộc đổi thay. Đừng vội khép tình yêu trong câu chuyện giữa người với người. Kìa, cây ngoài vườn hôm qua vừa thay lá. Rung động này, như hoa."]},{"id":"tap-mua-ngang","n":"Mưa Ngang Dòng Phố","p":["Sài Gòn huyên náo mà thật âm thầm. Giữa dòng người cuống cuồng lội qua lộ trình cơm áo, thành phố vẫn giấu riêng những góc nhỏ có giọt nắng rơi, những gác cũ rêu phong cùng nhiều phiến tình lặng lẽ. Thơ lưu xứ ngay trên mảnh đất quen.","\"Mưa Ngang Dòng Phố\" là mảng ký ức hong khô qua những mùa ngâu. Nơi ấy đọng lại nhịp thở rã rời giữa chợ đời xô bồ, giọt mồ hôi mưu sinh đắng đót, và gót chân tha hương trong nỗi nhớ quê nhà. Thơ không đứng ngoài giông bão; thơ đầm mình vào mưa, thấm đẫm cái rét muộn đô thị rồi thắp lên đóa hiền ân giữa lòng người.","Thơ hồn nhiên trôi qua những mùa đổ ngược, thơ trút bỏ giằng xé, thơ làm giọt cà phê đắng đọng trên ly, thơ ngồi an bên tràng chuỗi Mẹ lần vọng trong đêm liêu tịch.","Sau chao chát, nắng bình an vẫn trẩy nụ trên dòng phố, trên vệt mưa."]},{"id":"tap-nang-mat","n":"Nắng Mật","p":["Phố chiều vừa trút một cơn mưa muộn. Những vệt đèn neon bắt đầu thắp lên trên mặt đường còn ướt sũng, và thành phố ngoài kia vẫn cuộn chảy trong nhịp hối hả quen thuộc vốn dĩ. Nhưng khi mở cánh cửa này, bấm lại thanh âm của một bản Sol thứ dịu dàng, tôi chỉ muốn dành cho em một khoảng trầm nguyên vẹn.","Đã đi qua biết bao mùa phố. Có những ngày tuổi trẻ người ta ném mình vào những thương yêu cuồng si, cuộn siết lấy nhau trong tối - sáng - đau - thương, để rồi ngơ ngác nhận ra tim mình chật nát những vết xước mềm. Nhưng hôm nay, nơi đây… tôi muốn mời em một tách Nắng Mật. Một màu nắng không làm cháy da, không rực rỡ đến mức khiến người ta lóa mắt. Chỉ là những vạt nắng muộn đã đi qua những ô cửa kính, đẫm trên lá mùa thu, sánh lại như một giọt mật rượi vàng. Giọt mật không là vĩnh cữu, nhưng giọt mật hiện hữu là thật. Như tình yêu khi này, liệu chúng ta có còn thiết tha những lời tuyên thệ trọn đời xa xỉ. Hay chỉ đơn giản là khi em tháo bỏ đôi giày cao gót mỏi mệt sau một ngày dài giữa phố đông, ngồi xuống bên tôi, nghe tiếng gió thở qua khe cửa và thấy lòng dịu an. Là khi tôi nhìn thấy trong đôi mắt em không còn bóng dáng của những quắc quay cũ.","Rót cho em một chút Nắng Mật. Rót cho đời thêm xanh. Và hoàng hôn, thôi nhé... đừng buông nhanh…"]},{"id":"tap-xuan-lac","n":"Mùa Xuân Lạc","p":[]},{"id":"tap-khong-ten","n":"Chưa Thuộc Chỗ Nào","p":[]}];</script>
+<script>
 (function(){
   function mk(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function coverEl(id){
@@ -7145,17 +7149,25 @@ window.BTL_SONGS = [
   }
 
   var grid = document.getElementById('tt-grid');
-  if (grid){
-    var subs = document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]');
-    Array.prototype.forEach.call(subs, function(b){
-      var id = b.getAttribute('data-go');
-      var sec = document.getElementById(id);
+  var TAP = window.BTL_TAP || [];
+  if (grid && TAP.length){
+    TAP.forEach(function(t){
+      var sec = document.getElementById(t.id);
       var n = sec ? sec.querySelectorAll('.tp-ptitle').length : 0;
-      var card = document.createElement('button');
-      card.type = 'button'; card.className = 'tt-card'; card.setAttribute('data-go', id);
-      card.appendChild(coverEl(id));
-      card.appendChild(mk('span','tt-name', b.textContent.trim()));
-      card.appendChild(mk('span','tt-meta', n + ' bài'));
+      var card = document.createElement('div');
+      card.className = 'tt-card';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'tt-open'; btn.setAttribute('data-go', t.id);
+      btn.appendChild(coverEl(t.id));
+      btn.appendChild(mk('span','tt-name', t.n));
+      btn.appendChild(mk('span','tt-meta', n + ' bài'));
+      card.appendChild(btn);
+      if (t.p && t.p.length){
+        var bw = document.createElement('div');
+        bw.className = 'tt-blurb';
+        t.p.forEach(function(x){ var p = document.createElement('p'); p.textContent = x; bw.appendChild(p); });
+        card.appendChild(bw);
+      }
       grid.appendChild(card);
     });
   }
@@ -7308,13 +7320,11 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
       im.src = 'img/bia/' + id + '.png'; im.alt = ''; im.loading = 'lazy';
       c.appendChild(im); return c;
     };
-    var subs = Array.prototype.slice.call(document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]')).slice(0,3);
-    subs.forEach(function(b){
-      var id = b.getAttribute('data-go');
-      var sec = document.getElementById(id);
-      var card = el('button','tt-i'); card.type='button'; card.setAttribute('data-go', id);
-      card.setAttribute('aria-label', b.textContent.trim());
-      card.appendChild(mkCover(id));
+    var T3 = (window.BTL_TAP || []).slice(0,3);
+    T3.forEach(function(t){
+      var card = el('button','tt-i'); card.type='button'; card.setAttribute('data-go', t.id);
+      card.setAttribute('aria-label', t.n);
+      card.appendChild(mkCover(t.id));
       ttr.appendChild(card);
     });
   }
