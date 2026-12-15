@@ -708,13 +708,16 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 @media (max-width:560px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pl-card{display:flex;flex-direction:column;padding-bottom:16px;border-bottom:.75px solid var(--line2)}
 .pl-card-open{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:inherit}
-.pl-card-photo{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;border:.75px solid var(--line2);background:rgba(24,24,24,.02)}
-.pl-card-photo.is-empty{background:rgba(24,24,24,.03)}
+.pl-card-photo{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;border:.75px solid var(--line2);background:rgba(24,24,24,.02);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 4.75px var(--line2)}
+.pl-card-photo.is-empty{background:rgba(24,24,24,.045);border:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
+.pl-card-ph{font-family:var(--serif);font-size:calc(21px * var(--ts));color:var(--sepia);letter-spacing:.01em}
 .pl-card-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:multiply}
-.pl-card-name{display:block;font-size:calc(17px * var(--ts));margin:12px 0 5px;line-height:1.35;min-height:calc(2.7em);text-wrap:pretty}
+.pl-card-name{display:block;font-size:calc(17px * var(--ts));margin:12px 0 3px;line-height:1.35;min-height:calc(1.35em);text-wrap:pretty}
+.pl-card-role{display:block;font-family:var(--mono);font-size:max(10px,calc(9px * var(--ts)));letter-spacing:.18em;color:var(--sepia-2);margin:0 0 6px}
+.pl-card-no{display:block;font-family:var(--mono);font-size:max(10px,calc(9px * var(--ts)));letter-spacing:.2em;color:var(--sepia-2);margin:0 0 7px;min-height:1.3em}
 .pl-card-lead{display:block;font-style:italic;color:var(--sepia);font-size:calc(15px * var(--ts));line-height:1.55;min-height:calc(3.1em)}
 .pl-card-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
-@media (max-width:560px){.pl-card-name{min-height:calc(4.05em)}}
+
 @media (max-width:560px){.pl-card-links{min-height:calc(2 * 44px + 6px + 12px);align-content:flex-start}}
 .pl-card-links .s4-a{font-size:calc(14px * var(--ts));padding:8px 11px;min-height:40px;display:inline-flex;align-items:center;letter-spacing:.06em}
 .pl-card-links .s4-a,.pl-head .s4-a{background:var(--pill-moss);border-color:transparent;color:var(--ink)}
@@ -722,6 +725,11 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .pl-card-links .s4-a:hover,.pl-head .s4-a:hover{color:var(--ink);border-color:var(--line2)}
 .tpn-one .tpn-top{display:grid;grid-template-columns:clamp(96px,12vw,150px) minmax(0,1fr);column-gap:clamp(16px,2.4vw,32px);align-items:start;margin:0 0 clamp(22px,3vh,34px)}
 .tpn-one .tpn-photo{width:100%}
+@keyframes tpnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tpn-one.on .tpn-photo{animation:tpnIn .34s cubic-bezier(.22,.6,.2,1) both}
+.tpn-one.on .tpn-name{animation:tpnIn .30s cubic-bezier(.22,.6,.2,1) .17s both}
+.tpn-one.on .pl-bio{animation:tpnIn .34s cubic-bezier(.22,.6,.2,1) .34s both}
+@media (prefers-reduced-motion:reduce){.tpn-one.on .tpn-photo,.tpn-one.on .tpn-name,.tpn-one.on .pl-bio{animation:none}}
 .tpn-one .tpn-name{font-size:clamp(calc(20px * var(--ts)),calc(2.2vw * var(--ts)),calc(27px * var(--ts)));font-weight:400;margin:0 0 8px;text-wrap:pretty}
 .pl-vids{max-width:900px}
 @media (max-width:720px){.tpn-one .tpn-top{grid-template-columns:minmax(0,1fr);row-gap:14px}.tpn-one .tpn-photo{width:56%;max-width:180px}}
@@ -1156,7 +1164,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-khang">
           <span class="pl-card-photo"><img src="img/nguoi/khang.jpg" alt="Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ" loading="lazy"></span>
-          <span class="pl-card-name">Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ</span>
+          <span class="pl-card-name">Đỗ Thanh Khang</span>
+          <span class="pl-card-role">NHẠC SĨ · PHỔ THƠ</span>
+          <span class="pl-card-no">01 / 08</span>
           <span class="pl-card-lead">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLNbMqvutCWYM" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">kênh riêng</a></div>
@@ -1164,7 +1174,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-namvinh">
           <span class="pl-card-photo"><img src="img/nguoi/namvinh.jpg" alt="Nhạc Sĩ Nam Vĩnh Phổ Thơ" loading="lazy"></span>
-          <span class="pl-card-name">Nhạc Sĩ Nam Vĩnh Phổ Thơ</span>
+          <span class="pl-card-name">Nam Vĩnh</span>
+          <span class="pl-card-role">NHẠC SĨ · PHỔ THƠ</span>
+          <span class="pl-card-no">02 / 08</span>
           <span class="pl-card-lead">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLeRfyp0RLD_E" target="_blank" rel="noopener">playlist</a></div>
@@ -1172,7 +1184,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-tomai">
           <span class="pl-card-photo"><img src="img/nguoi/tomai.jpg" alt="Tiếng Hát Tố Mai" loading="lazy"></span>
-          <span class="pl-card-name">Tiếng Hát Tố Mai</span>
+          <span class="pl-card-name">Tố Mai</span>
+          <span class="pl-card-role">TIẾNG HÁT</span>
+          <span class="pl-card-no">03 / 08</span>
           <span class="pl-card-lead">một tiếng hát trắc ẩn - một trái tim tài hoa</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLDvThv9vZOmU" target="_blank" rel="noopener">playlist</a></div>
@@ -1180,7 +1194,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-vinhha">
           <span class="pl-card-photo"><img src="img/nguoi/vinhha.jpg" alt="Nhạc Sĩ Vĩnh Hà Phổ Thơ" loading="lazy"></span>
-          <span class="pl-card-name">Nhạc Sĩ Vĩnh Hà Phổ Thơ</span>
+          <span class="pl-card-name">Vĩnh Hà</span>
+          <span class="pl-card-role">NHẠC SĨ · PHỔ THƠ</span>
+          <span class="pl-card-no">04 / 08</span>
           <span class="pl-card-lead">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLCjubu5QIxL4" target="_blank" rel="noopener">playlist</a></div>
@@ -1188,7 +1204,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-duehi">
           <span class="pl-card-photo"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI" loading="lazy"></span>
-          <span class="pl-card-name">Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI</span>
+          <span class="pl-card-name">Thường Duệ Hi</span>
+          <span class="pl-card-role">TIẾNG HÁT · AI</span>
+          <span class="pl-card-no">05 / 08</span>
           <span class="pl-card-lead">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLOdfxsnOnRsg" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">kênh riêng</a></div>
@@ -1196,7 +1214,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-thanhlam">
           <span class="pl-card-photo"><img src="img/nguoi/thanhlam.jpg" alt="Tiếng Hát Thanh Lãm" loading="lazy"></span>
-          <span class="pl-card-name">Tiếng Hát Thanh Lãm</span>
+          <span class="pl-card-name">Thanh Lãm</span>
+          <span class="pl-card-role">TIẾNG HÁT</span>
+          <span class="pl-card-no">06 / 08</span>
           <span class="pl-card-lead">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuzwfV61VQhCDBllY5NP_MhC" target="_blank" rel="noopener">playlist</a></div>
@@ -1204,15 +1224,19 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-lehoa">
           <span class="pl-card-photo"><img src="img/nguoi/lehoa.jpg" alt="Tiếng Hát Lệ Hoa" loading="lazy"></span>
-          <span class="pl-card-name">Tiếng Hát Lệ Hoa</span>
+          <span class="pl-card-name">Lệ Hoa</span>
+          <span class="pl-card-role">TIẾNG HÁT</span>
+          <span class="pl-card-no">07 / 08</span>
           <span class="pl-card-lead">Tiếng hát mộc mạc sâu lắng như tiếng lòng</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">kênh riêng</a></div>
       </div>
       <div class="pl-card">
         <button class="pl-card-open" type="button" data-go="tpn-namhai">
-          <span class="pl-card-photo is-empty" aria-hidden="true"></span>
-          <span class="pl-card-name">Tiếng Hát Nam Hải</span>
+          <span class="pl-card-photo is-empty"><span class="pl-card-ph">Nam Hải</span></span>
+          <span class="pl-card-name">Nam Hải</span>
+          <span class="pl-card-role">TIẾNG HÁT</span>
+          <span class="pl-card-no">08 / 08</span>
           <span class="pl-card-lead">Những bài thơ đã phổ nhạc, qua tiếng hát Nam Hải.</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuyen71Dqle2lZcwJ9-XnW1e" target="_blank" rel="noopener">playlist</a></div>
@@ -7770,8 +7794,8 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
       parts.push({
         x: Math.random() * W, y: Math.random() * H,
         big: big,
-        r: big ? (7.5 + Math.random() * 6.5) : (2.8 + Math.random() * 3.2),
-        a: big ? (0.30 + Math.random() * 0.26) : (0.12 + Math.random() * 0.18),
+        r: big ? (9 + Math.random() * 7) : (2.8 + Math.random() * 3.2),
+        a: big ? (0.42 + Math.random() * 0.30) : (0.12 + Math.random() * 0.18),
         tw: 0.18 + Math.random() * 0.34,
         vy: -(0.035 + Math.random() * 0.115),
         vx: (Math.random() - 0.5) * 0.045,
@@ -7779,13 +7803,14 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
       });
     }
   }
-  function isTap(){
+  function isMusic(){
     var v = document.querySelector('.view.on');
-    return !!(v && v.id && v.id.indexOf('tap-') === 0);
+    if (!v || !v.id) return false;
+    return v.id === 'tho-pho-nhac' || v.id.indexOf('tpn-') === 0;
   }
   function frame(t){
     raf = requestAnimationFrame(frame);
-    var on = isTap();
+    var on = isMusic();
     if (!on){ if (lastOn){ cv.classList.remove('on'); ctx.clearRect(0,0,W,H); lastOn = false; } return; }
     if (!lastOn){ cv.classList.add('on'); lastOn = true; }
     ctx.clearRect(0, 0, W, H);
