@@ -46,10 +46,8 @@ body{
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(calc(46px * var(--ts)), calc(6vw * var(--ts)), calc(86px * var(--ts)));line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
-.asm-body{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;
-  pointer-events:none;z-index:6}
-.asm-body span{position:absolute;white-space:pre;will-change:transform,opacity;
-  transition:transform .78s cubic-bezier(.16,.84,.24,1),opacity .45s ease}
+.aw{position:relative;top:3px;opacity:.16;
+  transition:opacity .26s ease-out,top .26s ease-out}
 .body-slot{min-height:clamp(80px,12vh,150px);display:flex;align-items:flex-start}
 .body-slot .mono{font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.18em;color:rgba(110,106,99,.55)}
 .inf{width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .1em;fill:none;stroke:currentColor;
@@ -109,7 +107,7 @@ body{
   var letter = document.getElementById('letter');
   var body = document.querySelector('.jbody');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CLEAN_MS = 1150;
+  var CLEAN_MS = 700;
 
   function whenFontsReady(cb){
     if (!document.fonts || !document.fonts.load){ setTimeout(cb, 150); return; }
@@ -145,81 +143,65 @@ body{
   }
 
   function assembleBody(){
-    var layer = document.createElement('div');
-    var words = [], wi = 0, blocks = [], measured = [];
+    var blocks = [], spans = [], restores = [];
+    Array.prototype.forEach.call(body.children, function(b){
+      if (b.closest && b.closest('.letter-mast')) return;
+      if (b.tagName === 'HR' || b.tagName === 'SCRIPT') return;
+      blocks.push(b);
+    });
 
-    /* pass 1: measure every character before touching the DOM, so the page
-       is laid out once instead of once per letter */
-    Array.prototype.forEach.call(body.children, function(block){
-      if (block.closest && block.closest('.letter-mast')) return;
-      if (block.tagName === 'HR' || block.tagName === 'SCRIPT') return;
-      var jobs = [], walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), node;
-      while ((node = walker.nextNode())){
-        var text = node.nodeValue, re = /\S+/g, m;
-        while ((m = re.exec(text))) jobs.push({node: node, start: m.index, end: m.index + m[0].length, text: m[0]});
-      }
-      if (!jobs.length) return;
-      blocks.push(block);
-      jobs.forEach(function(j){
-        var w = {chars: [], i: wi++}, k, rg, rc;
-        for (k = j.start; k < j.end; k++){
-          rg = document.createRange();
-          rg.setStart(j.node, k); rg.setEnd(j.node, k + 1);
-          rc = firstRect(rg);
-          if (!rc) continue;
-          w.chars.push({ch: j.text.charAt(k - j.start), left: rc.left, top: rc.top, el: j.node.parentNode});
+    /* tách theo từ, mỗi từ một span nằm ngay trong dòng của nó:
+       không đổi bề rộng, không đổi chỗ ngắt dòng, không dựng lớp phủ nào */
+    blocks.forEach(function(block){
+      var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), node, nodes = [];
+      while ((node = walker.nextNode())) nodes.push(node);
+      nodes.forEach(function(node){
+        var text = node.nodeValue;
+        if (!/\S/.test(text)) return;
+        var frag = document.createDocumentFragment(), re = /\S+/g, m, last = 0, made = [];
+        while ((m = re.exec(text))){
+          if (m.index > last){ var gap = document.createTextNode(text.slice(last, m.index)); frag.appendChild(gap); made.push(gap); }
+          var sp = document.createElement('span');
+          sp.className = 'aw';
+          sp.textContent = m[0];
+          frag.appendChild(sp);
+          made.push(sp); spans.push(sp);
+          last = m.index + m[0].length;
         }
-        if (w.chars.length) words.push(w);
+        if (last < text.length){ var tail = document.createTextNode(text.slice(last)); frag.appendChild(tail); made.push(tail); }
+        node.parentNode.replaceChild(frag, node);
+        restores.push({node: node, made: made});
       });
     });
+    if (!spans.length) return;
 
-    /* pass 2: build the layer */
-    layer.className = 'asm-body';
-    words.forEach(function(w){
-      w.spans = w.chars.map(function(c){
-        var sp = document.createElement('span');
-        sp.textContent = c.ch;
-        copyFont(sp, c.el);
-        sp.style.left = c.left.toFixed(2) + 'px';
-        sp.style.top = c.top.toFixed(2) + 'px';
-        layer.appendChild(sp);
-        return sp;
-      });
+    /* so le theo thứ tự đọc, tổng chưa tới nửa giây */
+    var MAXD = 0.2, n = Math.max(1, spans.length - 1);
+    spans.forEach(function(sp, i){
+      sp.style.transitionDelay = (MAXD * i / n).toFixed(3) + 's';
     });
-    document.body.appendChild(layer);
-
-    if (!words.length){ if (layer.parentNode) layer.parentNode.removeChild(layer); return; }
-
-    words.forEach(function(w){
-      var ang = (Math.random() * 26 - 13),
-          dx = (Math.random() * 60 - 30),
-          dy = (Math.random() * 70 - 20);
-      w.spans.forEach(function(sp){
-        sp.style.opacity = '0';
-        sp.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
-      });
-    });
-    blocks.forEach(function(b){ b.style.opacity = '0'; });
-
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){
-        words.forEach(function(w){
-          var d = Math.min(0.24, 0.04 + w.i * 0.0030);
-          w.spans.forEach(function(sp){
-            sp.style.transitionDelay = d.toFixed(2) + 's, ' + d.toFixed(2) + 's';
-            sp.style.opacity = '1';
-            sp.style.transform = 'none';
-          });
-        });
+        spans.forEach(function(sp){ sp.style.opacity = '1'; sp.style.top = '0px'; });
       });
     });
 
-    setTimeout(function(){
-      if (layer.parentNode) layer.parentNode.removeChild(layer);
-      blocks.forEach(function(b){ b.style.opacity = ''; });
-      purge();
-    }, CLEAN_MS);
+    /* trả lại đúng các nút chữ gốc, không để lại span nào */
+    function restore(){
+      restores.forEach(function(r){
+        var first = r.made[0];
+        if (!first || !first.parentNode) return;
+        var parent = first.parentNode;
+        parent.insertBefore(r.node, first);
+        r.made.forEach(function(sp){ if (sp.parentNode) sp.parentNode.removeChild(sp); });
+        parent.normalize();
+      });
+      restores.length = 0;
+    }
+    setTimeout(restore, CLEAN_MS);
   }
+
+  window.__assembleBody = assembleBody;
 
   /* dọn dẹp chắc chắn: không để lớp tụ chữ hoặc opacity 0 sót lại */
   function purge(){
