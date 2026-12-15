@@ -7483,7 +7483,8 @@ window.BTL_AUDIO = {
   "tinh tham":[{src:"audio/tinh-tham.mp3",by:"thanh lam"}],
   "ban tay tren vung nho":[{src:"audio/ban-tay-tren-vung-nho.mp3",by:"thanh lam"}],
   "loi ru nhanh bach duong":[{src:"audio/loi-ru-nhanh-bach-duong.mp3",by:"nam hai"},{src:"audio/loi-ru-nhanh-bach-duong-thanh-lam.mp3",by:"thanh lam"}],
-  "loi kinh mua vien phuong":[{src:"audio/loi-kinh-mua-vien-phuong.mp3",by:"to mai"}]
+  "loi kinh mua vien phuong":[{src:"audio/loi-kinh-mua-vien-phuong.mp3",by:"to mai"}],
+  "thanh xuan mau phuong vi":[{src:"audio/thanh-xuan-mau-phuong-vi.mp3",by:"to mai",video:"PHvpAKaENps"}]
 };
 (function(){
   var NVL = window.BTL_NVL || [];
@@ -7517,7 +7518,7 @@ window.BTL_AUDIO = {
         var list = A[kk];
         for (var ii = 0; ii < list.length; ii++){
           var by = (list[ii].by||'').replace(/^ns /,'').trim();
-          if (!rowBy || by === rowBy){ src = list[ii].src; break; }
+          if ((!list[ii].video || list[ii].video === v.v) && (!rowBy || by === rowBy)){ src = list[ii].src; break; }
         }
         break;
       }
