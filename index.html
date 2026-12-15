@@ -552,6 +552,8 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .mf-songlist li{margin:0 0 .55em;font-size:calc(15px * var(--ts));line-height:1.5}
 .mf-songlist a{color:var(--ink-2);text-decoration:none;border-bottom:.5px solid var(--line2)}
 .mf-songlist a:hover{border-bottom-color:var(--ink)}
+.mf-playback{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:5px 0 0}
+.mf-songlist .mf-playback .s4-a{border-bottom:1px solid var(--line2)}
 /* four steps per song */
 .s4{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:10px;align-items:baseline;
   padding:11px 0;border-bottom:.5px solid var(--line2)}
@@ -7522,22 +7524,20 @@ window.BTL_AUDIO = {
   }
   var playingBtn = null;
   one.addEventListener('ended', function(){
-    if (playingBtn){ playingBtn.classList.remove('playing'); playingBtn.lastChild.textContent = 'nghe bản thu'; playingBtn = null; }
+    if (playingBtn){ playingBtn.classList.remove('playing'); playingBtn.lastChild.textContent = 'Nghe bản thu'; playingBtn = null; }
   });
   function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;}
   function playback(id){
     var audio = (window.BTL_AUDIO || {})[id];
-    if (audio) return {audio:audio};
-    if (ownerVideos.has(id)) return {url:'https://www.youtube.com/watch?v='+id};
-    return {};
+    return {audio:audio, url:ownerVideos.has(id) ? 'https://www.youtube.com/watch?v='+id : null};
   }
   function audioButton(src){
     var pb = el('button','s4-play');
     pb.type = 'button';
     pb.dataset.btlPlayback = 'audio';
     pb.appendChild(el('span','ic'));
-    pb.appendChild(document.createTextNode('nghe bản thu'));
-    function reset(btn){btn.classList.remove('playing'); btn.lastChild.textContent='nghe bản thu';}
+    pb.appendChild(document.createTextNode('Nghe bản thu'));
+    function reset(btn){btn.classList.remove('playing'); btn.lastChild.textContent='Nghe bản thu';}
     pb.addEventListener('click', function(){
       if (playingBtn === pb){ one.pause(); reset(pb); playingBtn=null; return; }
       if (playingBtn) reset(playingBtn);
@@ -7560,7 +7560,7 @@ window.BTL_AUDIO = {
     row.appendChild(el('span','s4-n', v.t));
     var action = playback(v.v);
     if(action.audio) row.appendChild(audioButton(action.audio));
-    else if(action.url) row.appendChild(ownVideo(v.format === 'karaoke' ? 'karaoke' : 'nghe nhạc','s4-a',action.url));
+    if(action.url) row.appendChild(ownVideo('Xem video','s4-a',action.url));
     var b1 = el('button','s4-a','lá thư'); b1.type='button';
     var b2 = el('button','s4-a','đóa hoa'); b2.type='button';
     row.appendChild(b1); row.appendChild(b2);
@@ -7580,15 +7580,11 @@ window.BTL_AUDIO = {
 
   Array.prototype.forEach.call(document.querySelectorAll('span[data-btl-song]'),function(item){
     var id=item.dataset.btlSong, action=playback(id);
-    if(action.audio){
-      var button=audioButton(action.audio);
-      button.dataset.btlSong = id;
-      item.after(document.createTextNode(' '),button);
-    } else if(action.url){
-      var a=ownVideo(item.textContent,item.className,action.url);
-      a.dataset.btlSong=id;
-      item.replaceWith(a);
-    }
+    if(!action.audio && !action.url) return;
+    var actions=el('span','mf-playback');
+    if(action.audio) actions.appendChild(audioButton(action.audio));
+    if(action.url) actions.appendChild(ownVideo('Xem video','s4-a',action.url));
+    item.after(actions);
   });
 
   var vidBoxes = document.querySelectorAll('.pl-vids[data-pl]');
