@@ -106,3 +106,5 @@ main{width:min(1200px,100%);padding:0 clamp(14px,4vw,58px);margin:auto}
 }
 @media(max-width:360px){.site-head{padding-inline:12px}.quiet{padding-inline:10px}.leaf{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
+
+@media(max-width:420px){.site-head{padding-inline:12px;gap:8px}.site-name{font-size:16px}.head-tools{gap:6px}.head-tools .quiet{padding-inline:8px;font-size:14px;gap:5px}.ico{width:15px;height:15px;flex:0 0 15px}}
