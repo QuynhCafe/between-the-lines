@@ -129,20 +129,17 @@ xin cho ta vịn giấc sầu, thương em!</p>
         var vw = window.innerWidth;
         where.textContent = 'Màn hình ' + vw + 'px · đo lúc ' + new Date().toLocaleTimeString('vi-VN');
         document.querySelectorAll('.opt').forEach(function (opt) {
-          var box = opt.querySelector('.sample');
-          var chars = 0, lines = 0;
-          box.querySelectorAll('.stanza').forEach(function (p) {
-            var text = p.textContent.replace(/\s+/g, ' ').trim();
-            chars += text.length;
-            var range = document.createRange();
-            range.selectNodeContents(p);
-            var rects = Array.prototype.filter.call(range.getClientRects(), function (r) { return r.width > 1; });
-            var tops = {};
-            rects.forEach(function (r) { tops[Math.round(r.top)] = 1; });
-            lines += Object.keys(tops).length;
-          });
+          var sample = opt.querySelector('.sample .stanza');
+          var cs = getComputedStyle(sample);
+          var probe = document.createElement('span');
+          probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:' + cs.fontWeight + ' ' + cs.fontSize + '/' + cs.lineHeight + ' ' + cs.fontFamily;
+          probe.textContent = new Array(101).join('n') + new Array(20).join(' ') + new Array(101).join('n');
+          document.body.appendChild(probe);
+          var perChar = probe.getBoundingClientRect().width / 219;
+          probe.remove();
+          var width = opt.querySelector('.sample').getBoundingClientRect().width;
           var stat = opt.querySelector('[data-stat]');
-          if (lines) stat.textContent = Math.round(chars / lines) + ' ký tự/dòng';
+          stat.textContent = Math.round(width / perChar) + ' ký tự vừa một dòng';
         });
       }
       measure();
