@@ -693,6 +693,23 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 }
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .9s ease}
 #dust.on{opacity:1}
+.pl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(16px,2.2vw,30px);margin:clamp(20px,3vh,34px) 0 0;max-width:1120px}
+@media (max-width:1099px){.pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl-card{display:flex;flex-direction:column}
+.pl-card-open{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:inherit}
+.pl-card-photo{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;border:.75px solid var(--line2);background:rgba(24,24,24,.02)}
+.pl-card-photo.is-empty{background:rgba(24,24,24,.03)}
+.pl-card-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:multiply}
+.pl-card-name{display:block;font-size:calc(17px * var(--ts));margin:12px 0 5px;line-height:1.35}
+.pl-card-lead{display:block;font-style:italic;color:var(--sepia);font-size:calc(15px * var(--ts));line-height:1.55}
+.pl-card-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pl-card-links .s4-a{font-size:calc(14px * var(--ts));padding:8px 11px;min-height:40px;display:inline-flex;align-items:center;letter-spacing:.06em}
+.tpn-one .tpn-top{display:grid;grid-template-columns:clamp(96px,12vw,150px) minmax(0,1fr);column-gap:clamp(16px,2.4vw,32px);align-items:start;margin:0 0 clamp(22px,3vh,34px)}
+.tpn-one .tpn-photo{width:100%}
+.tpn-one .tpn-name{font-size:clamp(calc(20px * var(--ts)),calc(2.2vw * var(--ts)),calc(27px * var(--ts)));font-weight:400;margin:0 0 8px}
+.pl-vids{max-width:900px}
+@media (max-width:720px){.tpn-one .tpn-top{grid-template-columns:minmax(0,1fr);row-gap:14px}.tpn-one .tpn-photo{width:56%;max-width:180px}}
 </style>
 </head>
 <body>
@@ -1117,11 +1134,211 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     <h2>Thơ Phổ Nhạc</h2>
     <p class="lede note">/ Trân quý từng mối hữu duyên giữa nhạc và thơ, giữa những nghệ sĩ đồng hành - những tâm hồn tri kỷ, trong mỗi hành trình thắp nốt cho chữ đều là một kỷ niệm vô cùng dịu dàng. Xin lưu ký nơi đây, những tuyệt vời này. /</p>
     <p class="tpn-note">Đường link nơi ảnh từng vị nhạc sĩ là lối đi vào không gian YouTube Album những tác phẩm đã phổ thơ.. Đường link nơi giới thiệu là ngôi nhà sáng tác của nhạc sĩ.</p>
-    <div id="tpn-list"></div>
+    <div class="pl-grid" id="tpn-grid">
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-khang">
+          <span class="pl-card-photo"><img src="img/nguoi/khang.jpg" alt="Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ" loading="lazy"></span>
+          <span class="pl-card-name">Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ</span>
+          <span class="pl-card-lead">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLNbMqvutCWYM" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">kênh riêng</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-namvinh">
+          <span class="pl-card-photo"><img src="img/nguoi/namvinh.jpg" alt="Nhạc Sĩ Nam Vĩnh Phổ Thơ" loading="lazy"></span>
+          <span class="pl-card-name">Nhạc Sĩ Nam Vĩnh Phổ Thơ</span>
+          <span class="pl-card-lead">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLeRfyp0RLD_E" target="_blank" rel="noopener">playlist</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-tomai">
+          <span class="pl-card-photo"><img src="img/nguoi/tomai.jpg" alt="Tiếng Hát Tố Mai" loading="lazy"></span>
+          <span class="pl-card-name">Tiếng Hát Tố Mai</span>
+          <span class="pl-card-lead">một tiếng hát trắc ẩn - một trái tim tài hoa</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLDvThv9vZOmU" target="_blank" rel="noopener">playlist</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-vinhha">
+          <span class="pl-card-photo"><img src="img/nguoi/vinhha.jpg" alt="Nhạc Sĩ Vĩnh Hà Phổ Thơ" loading="lazy"></span>
+          <span class="pl-card-name">Nhạc Sĩ Vĩnh Hà Phổ Thơ</span>
+          <span class="pl-card-lead">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLCjubu5QIxL4" target="_blank" rel="noopener">playlist</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-duehi">
+          <span class="pl-card-photo"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI" loading="lazy"></span>
+          <span class="pl-card-name">Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI</span>
+          <span class="pl-card-lead">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLOdfxsnOnRsg" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">kênh riêng</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-thanhlam">
+          <span class="pl-card-photo"><img src="img/nguoi/thanhlam.jpg" alt="Tiếng Hát Thanh Lãm" loading="lazy"></span>
+          <span class="pl-card-name">Tiếng Hát Thanh Lãm</span>
+          <span class="pl-card-lead">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuzwfV61VQhCDBllY5NP_MhC" target="_blank" rel="noopener">playlist</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-lehoa">
+          <span class="pl-card-photo"><img src="img/nguoi/lehoa.jpg" alt="Tiếng Hát Lệ Hoa" loading="lazy"></span>
+          <span class="pl-card-name">Tiếng Hát Lệ Hoa</span>
+          <span class="pl-card-lead">Tiếng hát mộc mạc sâu lắng như tiếng lòng</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">kênh riêng</a></div>
+      </div>
+      <div class="pl-card">
+        <button class="pl-card-open" type="button" data-go="tpn-namhai">
+          <span class="pl-card-photo is-empty" aria-hidden="true"></span>
+          <span class="pl-card-name">Tiếng Hát Nam Hải</span>
+          <span class="pl-card-lead">Những bài thơ đã phổ nhạc, qua tiếng hát Nam Hải.</span>
+        </button>
+        <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuyen71Dqle2lZcwJ9-XnW1e" target="_blank" rel="noopener">playlist</a></div>
+      </div>
+    </div>
   </div>
   <div class="band" aria-hidden="true"></div>
 </section>
 
+<section id="tpn-khang" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLNbMqvutCWYM" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/khang.jpg" alt="Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ</h2>
+        <p class="pl-sub">Ngọn hải đăng thắp nốt thơ Tuệ Hương</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLNbMqvutCWYM" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener">kênh riêng</a></div>
+        <div class="pl-bio"><p>Một tấm lòng nhân hậu, một người cha, người chú dịu dàng đã mở lối đưa ngòi bút thơ Tuệ Hương trở lại với chốn văn chương. Là nhạc sĩ đầu tiên dệt nhạc trên những vần thơ ấy, nhạc sĩ Đỗ Thanh Khang đã khởi đầu cho một hành trình nghệ thuật mênh mang, khai sinh biết bao album nhạc Tình – Đời đong đầy trải nghiệm nhân sinh. Với tâm hồn giàu lòng trắc ẩn, chú thấu hiểu từng biến thiên, từng sự kiện lẫn những ẩn ức nghẹn ngào chôn giấu đằng sau mỗi lời thơ. Không chỉ &#x27;thắp nốt&#x27; cho vô vàn tác phẩm mang ý nghĩa thiêng liêng, chú còn là hiện thân của một tâm hồn nghệ sĩ rực rỡ, chan hòa và không ngừng sáng tạo. Một người nhạc sĩ luôn thầm lặng dõi theo, nâng niu từng câu chữ, đọc thật chậm từng dòng trạng thái để rồi nhắn gửi riêng những lời sửa sang tỉ mỉ như một điểm tựa tinh thần ấm áp.</p><p>Những kiệt tác như &#x27;Giọt Nước Mắt Ba Vì&#x27;, &#x27;Đoá Hoa Đời&#x27; – những nỗi niềm Tuệ Hương thành kính tặng Đấng sinh thành – đã được chú trân trọng dệt nên bằng tất cả sự thấu cảm thiêng liêng nhất. Trong mỗi đêm sự kiện thiện tâm, nơi lòng người gieo hạt lành vào con chữ và đời, chú đều hiện diện như một vầng sáng dung dị, kiên định. Trân quý chú – người chú, người thầy đời đã thắp lại tình yêu cho chiếc ngòi bút đơn sơ trên chặng đường viết giữa thực hư và mộng mị.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLNbMqvutCWYM"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-namvinh" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLeRfyp0RLD_E" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/namvinh.jpg" alt="Nhạc Sĩ Nam Vĩnh Phổ Thơ" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Nhạc Sĩ Nam Vĩnh Phổ Thơ</h2>
+        <p class="pl-sub">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLeRfyp0RLD_E" target="_blank" rel="noopener">playlist</a></div>
+        <div class="pl-bio"><p>Gắn bó và đong đầy tâm huyết với từng dòng thơ Tuệ Hương từ năm 2021 đến nay, nhạc sĩ Nam Vĩnh là hiện thân của một người anh lớn, một nghệ sĩ bền bỉ, mẫn cán và giàu cảm xúc. Anh luôn nâng niu, trân trọng từng tác phẩm phổ thơ của Tuệ Hương cũng như của các thi sĩ đồng điệu trong khu vườn thi ca. Trong suốt ngần ấy năm chặng đường, anh không chỉ dệt nên những giai điệu đong đầy tình nghĩa, mà còn sẵn sàng trải lòng, chia sẻ những câu chuyện sâu lắng đằng sau mỗi lần khai sinh một tác phẩm. Những bản hòa ca có sự hiện diện của anh luôn được chăm chút tỉ mỉ, trân quý và ngân vang trong nhiều đêm sự kiện thiện tâm.</p><p>Không chỉ sở hữu &#x27;ngón đàn guitar trứ danh&#x27; với tiếng tơ ma mị, anh còn là một nhạc sĩ đa tài hiếm có. Ở nhạc sĩ Nam Vĩnh, người ta thấy sự giao thoa tinh tế giữa phong thái hiện đại phóng khoáng và nét cổ điển chỉn chu, pha lẫn chút u hoài của Blues cùng tiếng Saxophone da diết, nồng nàn. Bằng tư duy hòa âm phối khí tài hoa và một trái tim yêu nghề, anh biến mỗi vần thơ thành một không gian âm nhạc sống động, nơi giai điệu và ca từ cùng hòa quyện. &#x27;Đêm Đông Ba Mươi&#x27; - một tác phẩm kinh điển đã lấy đi bao giọt nước mắt và nhận về những tràng pháo tay đong đầy xúc cảm của người nghe trong các đêm sự kiện. Rất da diết, rất đời.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLeRfyp0RLD_E"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-tomai" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLDvThv9vZOmU" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/tomai.jpg" alt="Tiếng Hát Tố Mai" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Tiếng Hát Tố Mai</h2>
+        <p class="pl-sub">một tiếng hát trắc ẩn - một trái tim tài hoa</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLDvThv9vZOmU" target="_blank" rel="noopener">playlist</a></div>
+        <div class="pl-bio"><p>Sở hữu chất giọng mộc mạc, da diết và đong đầy tính tự sự, tiếng hát của Tố Mai không chọn lối phô diễn kỹ nghệ, mà lẳng lặng đi thẳng vào tâm khảm người nghe bằng sự chân thành nguyên sơ nhất. Mỗi nốt nhạc chị cất lên tựa như lời thì thầm của một tâm hồn đã đi qua đủ xôn xao lẫn trầm mặc của kiếp người, để rồi khi tiếng hát ấy vang lên, không gian như đọng lại chút hoài niệm xa xăm cùng nét du dương dịu ngọt của những ngày xưa cũ.</p><p>Là một nhà giáo mang trái tim nhạy cảm, một nhà thơ luôn đắm đuối với từng vệt sáng của con chữ, chị đón nhận thi ca bằng sự trân quý sâu sắc của một tâm hồn gieo mầm tri thức. Sự kết hợp tự nhiên giữa tư duy sâu lắng của người cầm phấn và tâm hồn mềm mại của người làm thơ đã giúp chị dệt nên những giai điệu phổ thơ Tuệ Hương (giai đoạn 2023 – 2025) vừa tràn ngập tính triết lý, vừa dạt dào tình người. Những khúc ca viết về Sài Gòn và chặng đường nhân sinh ấy đơm hoa từ sự đồng điệu, bản nào cũng chan chứa tình cảm cùng niềm khắc nhớ thiết tha. Nổi bật trong số đó là &#x27;Hạc Nhớ&#x27; - tác phẩm khắc họa bóng hình Mẹ và nỗi lòng đằng đẵng hai mươi năm của người con xa xứ. Đó không chỉ là một bài hát, mà là chốn trở về thầm lặng, một khoảng dừng để Tuệ Hương lại được lặng lẽ nghe trong mỗi mùa xa xứ nhớ thương.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLDvThv9vZOmU"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-vinhha" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLCjubu5QIxL4" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/vinhha.jpg" alt="Nhạc Sĩ Vĩnh Hà Phổ Thơ" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Nhạc Sĩ Vĩnh Hà Phổ Thơ</h2>
+        <p class="pl-sub">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLCjubu5QIxL4" target="_blank" rel="noopener">playlist</a></div>
+        <div class="pl-bio"><p>Một tâm hồn nghệ sĩ thực thụ, nơi tiếng piano dạt dào hòa cùng làn vĩ cầm da diết để dệt nên những vệt sáng không gian mênh mang. Không chọn lối đi phô trương hay hào nhoáng dưới ánh đèn sân khấu, anh lặng lẽ cống hiến trọn vẹn cho nghệ thuật bằng vai trò của một người hòa âm, phối khí tài hoa và một người thầy tận tụy gieo mầm âm nhạc, nâng niu từng tiếng đàn vĩ cầm cho thế hệ thanh thiếu nhi. Từ năm 2020, anh đã trở thành người nhạc sĩ, người anh lớn đồng hành và nâng đỡ thơ ca Tuệ Hương qua biết bao chặng đường sáng tạo, thắp những vầng thơ thành thanh âm da diết. Mùa thu 2025, qua tác phẩm &#x27;Cõi Lá Bay&#x27; - một nốt trầm xao xuyến thuộc tập thơ Màu Muôn Trùng Đã Hoá Không - anh không chỉ gửi gắm nốt nhạc qua từng phím tơ mà còn trực tiếp cất lời ca đong đầy tự sự.</p><p>Đồng hành cùng anh trên hành trình đẹp đẽ ấy là bà xã - nữ sĩ Tô Mỹ Phượng, cũng là người chị dịu dàng của Tuệ Hương. Nhiều đêm, chị lặng lẽ ngồi lại cùng nhạc và thơ, tỉ mỉ dệt nên những thước phim đầy nghệ thuật, chỉn chu và lắng đọng bằng tất cả tình yêu cùng sự trân quý dành cho người gieo chữ. Anh và chị - những người thầy, người cô cao quý vẫn đang ngày ngày dìu dắt từng chiếc vĩ cầm bé xinh ngân vang giữa những giấc mơ rực rỡ của đời. Trân quý biết bao một sự hữu duyên hiền hòa, một điểm giao thoa đẹp của những tâm hồn đồng điệu.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLCjubu5QIxL4"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-duehi" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLOdfxsnOnRsg" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI</h2>
+        <p class="pl-sub">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLOdfxsnOnRsg" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">kênh riêng</a></div>
+        <div class="pl-bio"><p>Một tâm hồn đồng điệu với nét hoài niệm và triết lý phương Đông, người luôn lấy ngũ hành làm thước đo cho từng nhịp thở của cuộc sống, thơ ca và âm nhạc. Trở về từ một vùng biển tuyệt đẹp của Canada, nghệ sĩ Duệ Hi chọn cho mình lối đi ẩn danh, gửi gắm trọn vẹn nỗi lòng qua những giai điệu acoustic mộc mạc và tiếng guitar nylon trầm sâu, nắn nón thổi hồn vào từng vần thơ của Tuệ Hương.</p><p>Âm nhạc qua bàn tay và tâm tưởng của chị mang dải phổ màu ngập tràn sắc thái, có lúc rộn rã reo vui như tia nắng hờn dỗi của bình minh, lại có khi chìm lắng u hoài như vệt sáng muộn mằn nơi hoàng hôn tắt bóng. Dù mối hữu duyên giữa hai tâm hồn chỉ mới chớm nở trong những ngày đầu năm 2026, nhưng chuỗi tác phẩm thơ được chị thắp nốt cứ nối dài, tự nhiên như dòng chảy vốn phải thế. &quot;Những Bước Trần Mộng Mị &quot; - bản hòa ca được Tuệ Hương nâng niu viết ra giữa một chiều rối ren của kiếp vô thường đã được Duệ Hi dệt nhạc không bằng sự gò gẫm của kỹ nghệ, mà bằng sự thấu cảm nhẹ nhàng của một người bạn đồng hành, cùng nắm tay bước qua những chao ôi của cuộc đời.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLOdfxsnOnRsg"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-thanhlam" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLBXY_8VElbuzwfV61VQhCDBllY5NP_MhC" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/thanhlam.jpg" alt="Tiếng Hát Thanh Lãm" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Tiếng Hát Thanh Lãm</h2>
+        <p class="pl-sub">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuzwfV61VQhCDBllY5NP_MhC" target="_blank" rel="noopener">playlist</a></div>
+        <div class="pl-bio"><p>Sở hữu chất giọng nữ trầm sâu, thấu cảm và đong đầy hoài niệm, ca sĩ Thanh Lãm đã đồng hành cùng Tuệ Hương qua hầu hết mọi chặng đường nghệ thuật, thổi hồn vào biết bao tác phẩm phổ thơ của nhiều nhạc sĩ khác nhau. Chị không chỉ hát bằng kỹ thuật truyền tải cảm xúc vào ca từ, mà cất lời bằng chính những trải nghiệm nhân sinh bằng nỗi đau, niềm hạnh phúc, tình yêu và cả sự dãi dầm, nếm trải của chính đời mình. Mỗi giai điệu qua tiếng hát Thanh Lãm đều trở nên lắng đọng và mênh mang lạ thường. Chị đón nhận từng câu thơ, từng nốt nhạc như đón nhận một niềm tâm sự thầm kín, để rồi rút hết ruột gan mà diễn đạt trọn vẹn những ẩn ức nghẹn ngào lẫn khoảng lặng mênh mông chốn câu chữ. Tiếng hát ấy có sự dịu dàng của một người phụ nữ thấu đời, lại có nét nồng nàn, da diết của một tâm hồn trân trọng từng giọt mắt người.</p><p>Trở thành &#x27;linh hồn thanh âm&#x27; gắn bó bền bỉ qua hàng loạt tác phẩm, Thanh Lãm chính là chiếc cầu nối đưa những vần thơ của Tuệ Hương chạm sâu vào trái tim người nghe. Trân quý biết bao một tiếng hát tri kỷ - người chị đã dùng từng hơi thở và trái tim mình để nâng niu, thắp sáng cho những mùa thơ thêm trọn vẹn.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLBXY_8VElbuzwfV61VQhCDBllY5NP_MhC"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-lehoa" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      <figure class="pl-photo tpn-photo"><a href="https://www.youtube.com/playlist?list=PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE" target="_blank" rel="noopener" aria-label="Nghe playlist trên YouTube"><img src="img/nguoi/lehoa.jpg" alt="Tiếng Hát Lệ Hoa" loading="lazy"></a></figure>
+      <div class="tpn-head">
+        <h2 class="tpn-name">Tiếng Hát Lệ Hoa</h2>
+        <p class="pl-sub">Tiếng hát mộc mạc sâu lắng như tiếng lòng</p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener">kênh riêng</a></div>
+        <div class="pl-bio"><p>Ở tiếng hát chị Lệ Hoa, người ta tìm thấy sự bao dung và lắng đọng của một tâm hồn đã đi qua bao giông bão nhân gian. Chị lặng lẽ đón nhận từng tác phẩm, tự tay bấm từng phím đàn guitar, tự thu âm trong không gian riêng tư của chính mình. Những bản thu ấy chẳng cầu kỳ kỹ xảo, nhưng đong đầy năng lượng là chiều sâu thấu cảm của thời gian. Để rồi sau mỗi lần nắn nót xong xuôi, chị lại thầm lặng gửi tặng Tuệ Hương trao đi một món quà tinh thần vô giá. Trân quý biết bao một người chị lớn, một tâm hồn hoài niệm đã dùng tiếng đàn mộc cùng giọng hát trầm sâu ấy để vỗ về, nâng niu từng vần thơ giữa đời.</p><p>Sở hữu chất giọng rầm mộc mạc mang dấu vết của thời gian, nghệ sĩ Lệ Hoa là người chị lớn lặng lẽ ôm đàn guitar dệt nên những nốt nhạc tự sự giữa chốn đời xao động. Chị hát không phải để phô diễn kỹ nghệ hay tìm kiếm ánh đèn sân khấu, mà hát như một cách trải lòng hát trong cơn vui, cơn buồn, hát khi tâm hồn hoàn toàn thấu cảm từng con chữ, từng thanh nốt.</p></div>
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+
+<section id="tpn-namhai" class="view tpn-one">
+  <div class="sec-inner">
+    <button class="back mono" data-go="tho-pho-nhac">‹ Thơ Phổ Nhạc</button>
+    <div class="tpn-top">
+      
+      <div class="tpn-head">
+        <h2 class="tpn-name">Tiếng Hát Nam Hải</h2>
+        <p class="pl-sub"></p>
+        <div class="pl-head"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLBXY_8VElbuyen71Dqle2lZcwJ9-XnW1e" target="_blank" rel="noopener">playlist</a></div>
+        
+      </div>
+    </div>
+    <div class="pl-vids" data-pl="PLBXY_8VElbuyen71Dqle2lZcwJ9-XnW1e"></div>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
 <section id="nhac" class="view">
   <div class="sec-inner">
     <button class="back mono" data-go="home">‹ Trang chủ</button>
@@ -7239,70 +7456,13 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
     return row;
   }
 
-  var list = document.getElementById('tpn-list');
-  if (list && NVL.length){
-    /* thứ tự theo trang Tuệ Hương cũ: Đỗ Thanh Khang, Nam Vĩnh, Tố Mai, Vĩnh Hà,
-       Thường Duệ Hi, Thanh Lãm, Lệ Hoa; Nam Hải không có trong trang đó nên xuống cuối */
-    var PL_ORDER = ['Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ','Nhạc Sĩ Nam Vĩnh Phổ Thơ','Tiếng Hát Tố Mai',
-      'Nhạc Sĩ Vĩnh Hà Phổ Thơ','Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI','Tiếng Hát Thanh Lãm',
-      'Tiếng Hát Lệ Hoa','Tiếng Hát Nam Hải'];
-    var PL_PHOTO = {
-      'Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ':'khang.jpg',
-      'Nhạc Sĩ Nam Vĩnh Phổ Thơ':'namvinh.jpg',
-      'Tiếng Hát Tố Mai':'tomai.jpg',
-      'Nhạc Sĩ Vĩnh Hà Phổ Thơ':'vinhha.jpg',
-      'Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI':'duehi.jpg',
-      'Tiếng Hát Thanh Lãm':'thanhlam.jpg',
-      'Tiếng Hát Lệ Hoa':'lehoa.jpg'
-    };
-    var ordered = NVL.slice().sort(function(a, b){
-      var ia = PL_ORDER.indexOf(a.n), ib = PL_ORDER.indexOf(b.n);
-      if (ia < 0) ia = 99;
-      if (ib < 0) ib = 99;
-      return ia - ib;
-    });
-    var BIO = window.BTL_PLBIO || {};
-    ordered.forEach(function(p){
-      var bio = BIO[p.n] || null;
-      var plUrl = 'https://www.youtube.com/playlist?list=' + p.id;
-      var box = el('div','pl-box' + (PL_PHOTO[p.n] ? '' : ' no-photo'));
-      if (PL_PHOTO[p.n]){
-        var fig = el('figure','pl-photo');
-        var im = document.createElement('img');
-        im.src = 'img/nguoi/' + PL_PHOTO[p.n];
-        im.alt = 'Chân dung ' + p.n;
-        im.loading = 'lazy';
-        var fa = document.createElement('a');
-        fa.href = plUrl; fa.target = '_blank'; fa.rel = 'noopener';
-        fa.setAttribute('aria-label', 'Nghe playlist ' + p.n + ' trên YouTube');
-        fa.appendChild(im);
-        fig.appendChild(fa);
-        box.appendChild(fig);
-      }
-      var body = el('div','pl-body');
-      body.appendChild(el('h3', null, p.n));
-      if (bio && bio.head) body.appendChild(el('p','pl-sub', bio.head));
-      if (bio && bio.p && bio.p.length){
-        var bw = el('div','pl-bio');
-        bio.p.forEach(function(t){ bw.appendChild(el('p', null, t)); });
-        body.appendChild(bw);
-      }
-      var head = el('div','pl-head');
-      head.appendChild(el('span','mono', p.vids.length + ' bài'));
-      var lk = el('a','s4-a','playlist');
-      lk.href = plUrl; lk.target = '_blank'; lk.rel = 'noopener';
-      head.appendChild(lk);
-      if (bio && bio.ch){
-        var ch = el('a','s4-a','kênh riêng');
-        ch.href = bio.ch; ch.target = '_blank'; ch.rel = 'noopener';
-        head.appendChild(ch);
-      }
-      body.appendChild(head);
-      p.vids.forEach(function(v){ body.appendChild(stepRow(v)); });
-      box.appendChild(body);
-      list.appendChild(box);
-    });
-  }
+  var vidBoxes = document.querySelectorAll('.pl-vids[data-pl]');
+  Array.prototype.forEach.call(vidBoxes, function(box){
+    var id = box.getAttribute('data-pl'), pl = null;
+    NVL.forEach(function(p){ if (p.id === id) pl = p; });
+    if (!pl) return;
+    pl.vids.forEach(function(v){ box.appendChild(stepRow(v)); });
+  });
 
   var hs = document.getElementById('hs-list');
   if (hs && NVL.length){
@@ -7506,7 +7666,7 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
   var ctx = cv.getContext('2d');
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, parts = [], raf = 0, lastOn = false;
-  var N = (window.innerWidth < 700) ? 30 : 54;
+  var N = (window.innerWidth < 700) ? 30 : Math.round(54 * Math.min(1.9, Math.max(1, window.innerWidth / 1000)));
   function size(){
     W = cv.clientWidth || window.innerWidth;
     H = cv.clientHeight || window.innerHeight;
@@ -7516,12 +7676,14 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
   function seed(){
     parts = [];
     for (var i = 0; i < N; i++){
+      var big = Math.random() < .18;
       parts.push({
         x: Math.random() * W, y: Math.random() * H,
-        s: Math.random() < .6 ? 2 : 3,
-        a: .12 + Math.random() * .30,
-        vy: -(0.05 + Math.random() * 0.16),
-        vx: (Math.random() - 0.5) * 0.06,
+        big: big,
+        s: big ? (2.6 + Math.random() * 1.6) : (0.9 + Math.random() * 1.1),
+        a: big ? (0.45 + Math.random() * 0.28) : (0.14 + Math.random() * 0.16),
+        vy: -(0.04 + Math.random() * 0.14),
+        vx: (Math.random() - 0.5) * 0.05,
         ph: Math.random() * 6.283
       });
     }
@@ -7536,14 +7698,22 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
     if (!on){ if (lastOn){ cv.classList.remove('on'); ctx.clearRect(0,0,W,H); lastOn = false; } return; }
     if (!lastOn){ cv.classList.add('on'); lastOn = true; }
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#6E6A63';
     for (var i = 0; i < parts.length; i++){
       var p = parts[i];
       p.y += p.vy; p.x += p.vx + Math.sin((t / 2600) + p.ph) * 0.06;
-      if (p.y < -4){ p.y = H + 4; p.x = Math.random() * W; }
-      if (p.x < -4) p.x = W + 4; else if (p.x > W + 4) p.x = -4;
-      ctx.globalAlpha = p.a;
-      ctx.fillRect(p.x, p.y, p.s, p.s);
+      if (p.y < -6){ p.y = H + 6; p.x = Math.random() * W; }
+      if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
+      if (p.big){
+        ctx.fillStyle = '#D9C08A';
+        ctx.globalAlpha = p.a * 0.22;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 2.4, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.2832); ctx.fill();
+      } else {
+        ctx.fillStyle = '#B99A5E';
+        ctx.globalAlpha = p.a;
+        ctx.fillRect(p.x, p.y, p.s, p.s);
+      }
     }
     ctx.globalAlpha = 1;
   }
