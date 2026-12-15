@@ -546,7 +546,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .pl-photo{margin:0;width:100%;aspect-ratio:3/4;overflow:hidden;border:.75px solid var(--line2);
   background:rgba(24,24,24,.02)}
 .pl-photo img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
-.pl-photo.empty{background:none}
+.pl-box.no-photo{grid-template-columns:minmax(0,1fr)}
 .pl-box h3{font-size:clamp(19px,2vw,24px);font-weight:400;margin:0 0 6px}
 .pl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:0 0 16px}
 .pl-head .mono{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
@@ -7202,18 +7202,16 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
       return ia - ib;
     });
     ordered.forEach(function(p){
-      var box = el('div','pl-box');
-      var fig = el('figure', 'pl-photo' + (PL_PHOTO[p.n] ? '' : ' empty'));
+      var box = el('div','pl-box' + (PL_PHOTO[p.n] ? '' : ' no-photo'));
       if (PL_PHOTO[p.n]){
+        var fig = el('figure','pl-photo');
         var im = document.createElement('img');
         im.src = 'img/nguoi/' + PL_PHOTO[p.n];
         im.alt = 'Chân dung ' + p.n;
         im.loading = 'lazy';
         fig.appendChild(im);
-      } else {
-        fig.setAttribute('aria-hidden','true');
+        box.appendChild(fig);
       }
-      box.appendChild(fig);
       var body = el('div','pl-body');
       body.appendChild(el('h3', null, p.n));
       var head = el('div','pl-head');
