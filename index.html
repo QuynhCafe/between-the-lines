@@ -615,8 +615,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 #ldk{position:relative;z-index:2}
 .ldk-screen[hidden]{display:none}
 .ldk-cover{display:flex;flex-direction:column;align-items:flex-start;
+  position:relative;
   min-height:calc(100vh - 1px);min-height:calc(100svh - 1px);
   padding:clamp(58px,9vh,92px) var(--gut) clamp(40px,7vh,70px)}
+.ldk-exit{width:100%;margin:0 0 clamp(14px,3vh,26px)}
 .ldk-cover img{display:block;width:min(62vw,320px);height:auto}
 .ldk-open{margin-top:clamp(26px,4.6vh,44px);border:0;background:none;padding:0 0 4px;
   font-family:var(--serif);font-size:clamp(calc(16px * var(--ts)), calc(1.4vw * var(--ts)), calc(18px * var(--ts)));letter-spacing:.01em;color:var(--ink);
@@ -1213,11 +1215,12 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   </div>
   <div id="ldk">
     <section class="ldk-screen ldk-cover" id="ldk-cover">
+      <div class="tp-head ldk-exit"><button class="tp-crumb" data-go="ngan-tho" type="button">‹ Ngăn Thơ</button></div>
       <img src="img/bia/tap-long-da.png" alt="Bìa tập Lòng Đã Cháy Khản Mùa Hoang">
       <button class="ldk-open" id="ldk-open" type="button">Mở tập</button>
     </section>
     <section class="ldk-screen ldk-toc" id="ldk-toc" hidden>
-      <div class="tp-head"><span class="tp-crumb">BETWEEN LINES · NGĂN THƠ · TẬP THƠ</span></div>
+      <div class="tp-head"><button class="tp-crumb" data-go="ngan-tho" type="button">‹ Ngăn Thơ · Tập Thơ</button></div>
       <div class="tp-body">
         <h2 class="tp-title">Lòng Đã Cháy Khản Mùa Hoang</h2>
         <p class="tp-viet">Chín dòng cảm xúc</p>
