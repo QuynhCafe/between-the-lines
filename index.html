@@ -578,6 +578,11 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .s4-play .ic{display:inline-block;width:0;height:0;border-style:solid;border-width:.34em 0 .34em .58em;border-color:transparent transparent transparent currentColor}
 .s4-play.playing .ic{width:.5em;height:.66em;border:0;border-left:.18em solid currentColor;border-right:.18em solid currentColor;box-sizing:border-box}
 .s4-play.playing{background:var(--pill-cin)}
+
+/* the recorded reading of a collection */
+.tp-listen{display:flex;align-items:center;gap:clamp(10px,1.6vw,16px);flex-wrap:wrap;margin:clamp(18px,3vh,26px) 0 0}
+.tp-listen .s4-play{padding:0 18px;min-height:44px;gap:.6em;font-size:max(11px, calc(10px * var(--ts)))}
+.tp-listen-time{font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.14em;color:var(--sepia-2)}
 .s4-p{grid-column:1 / -1;margin:4px 0 0;padding:14px 16px;border:.75px dashed var(--line2);
   font-size:calc(14px * var(--ts));line-height:1.65;color:var(--sepia)}
 .pl-box{display:grid;grid-template-columns:clamp(88px,11vw,132px) minmax(0,1fr);
@@ -6085,6 +6090,11 @@ Và em… người đã viết những bài thơ...</p>
     <p class="tp-blurb">Nắng như mật ong, chậm và ngọt, đủ để một buổi chiều ở lại lâu hơn.</p>
     <p class="tp-viet">Amber Sunshine</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">11 bài</span></div>
+    <div class="tp-listen">
+      <button class="s4-play tp-listen-btn" id="nm-play" type="button" aria-pressed="false" aria-label="Nghe bản đọc tập Nắng Mật"><span class="ic"></span><span id="nm-label">Nghe bài đọc</span></button>
+      <span class="tp-listen-time" id="nm-time">0:00 / 4:40</span>
+      <audio id="nm-audio" src="audio/nang-mat-doc.mp3" preload="metadata"></audio>
+    </div>
     <div class="tp-poem">
       <p class="tp-ptitle">Chạm Nắng</p>
       <p class="tp-st">Thời gian trong nếp mỏng giòn
@@ -7928,6 +7938,39 @@ window.BTL_AUDIO = {
     else { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
   });
   raf = requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ---------- Nắng Mật: the recorded reading ---------- */
+(function(){
+  var btn = document.getElementById('nm-play');
+  if (!btn) return;
+  var au = document.getElementById('nm-audio'),
+      lab = document.getElementById('nm-label'),
+      time = document.getElementById('nm-time'),
+      total = 280.76;
+  function fmt(x){ x = Math.max(0, Math.floor(x || 0)); return Math.floor(x/60) + ':' + ('0' + (x%60)).slice(-2); }
+  function paint(){ time.textContent = fmt(au.currentTime) + ' / ' + fmt(total); }
+  function idle(){ btn.classList.remove('playing'); btn.setAttribute('aria-pressed','false'); lab.textContent = 'Nghe bài đọc'; }
+  function busy(){ btn.classList.add('playing'); btn.setAttribute('aria-pressed','true'); lab.textContent = 'dừng'; }
+  au.addEventListener('loadedmetadata', function(){ if (isFinite(au.duration) && au.duration > 0){ total = au.duration; paint(); } });
+  au.addEventListener('timeupdate', paint);
+  au.addEventListener('play', busy);
+  au.addEventListener('pause', idle);
+  au.addEventListener('ended', function(){ idle(); au.currentTime = 0; paint(); });
+  btn.addEventListener('click', function(){
+    if (!au.paused){ au.pause(); return; }
+    var solA = document.getElementById('sol-audio'), solB = document.getElementById('sol');
+    if (solA && !solA.paused && solB) solB.click();
+    var p = au.play();
+    if (p && p.catch) p.catch(function(){ idle(); });
+  });
+  if (window.MutationObserver){
+    new MutationObserver(function(){
+      if (!au.paused && document.body.getAttribute('data-view') !== 'tap-nang-mat') au.pause();
+    }).observe(document.body, {attributes:true, attributeFilter:['data-view']});
+  }
+  paint();
 })();
 </script>
 </body>
