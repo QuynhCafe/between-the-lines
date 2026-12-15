@@ -564,7 +564,8 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .mast{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
   grid-template-rows:auto auto;column-gap:clamp(20px,4vw,72px);
   min-height:62vh;min-height:calc(100vh - clamp(56px,15vh,150px));align-content:start}
-.mast h1{grid-column:2;grid-row:1;font-size:clamp(58px,9vw,148px);line-height:.96;letter-spacing:-.01em}
+.mast h1{grid-column:2;grid-row:1;font-size:6.33vw;line-height:.96;white-space:nowrap;letter-spacing:-.01em}
+.mast .mast-title{grid-column:2;grid-row:1;align-self:start}
 .mast .viet{grid-column:2;grid-row:2;margin:.22em 0 0}
 .mast .intro{grid-column:1;grid-row:1;font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(17px,1.55vw,21px);line-height:1.5;letter-spacing:0;text-transform:none;
@@ -585,7 +586,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   .mast{display:block;min-height:0;min-height:calc(100vh - 16vh)}
   .sol #sol-label{display:inline}
   .sol-stack{margin-top:2.7em}
-  .mast h1{font-size:clamp(44px,13vw,64px);line-height:1.02}
+  .mast h1{font-size:clamp(30px,11.7vw,64px);line-height:1.02;white-space:nowrap}
   .mast .intro{margin:1.4em 0 0;max-width:100%}
   .mast .hero-cue{margin-top:1.6em}
 }
@@ -595,20 +596,22 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 <body>
 
 
-  <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
+  <audio id="sol-audio" src="coi-la-bay.mp3" preload="none"></audio>
 
 <section id="home" class="view on">
     <div class="letters" id="letters" aria-hidden="true"></div>
   <div class="home-inner">
     <header class="mast">
+      <div class="mast-title">
       <h1>Giữa Những Dòng</h1>
       <p class="viet en">Between The Lines</p>
-      <p class="intro">Một người viết lại lòng mình dưới trời viễn xứ</p>
+      </div>
+      <p class="intro">/ người viết lòng mình dưới trời viễn xứ /</p>
       <a class="hero-cue" href="letter.html">Mở thư</a>
       <div class="sol-stack" id="sol-stack">
   <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
     <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse class="head" cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse class="head" cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
-    <span id="sol-label">Nghe nhạc</span>
+    <span id="sol-label">Một Giai Điệu</span>
   </button>
   </div>
     </header>
@@ -4809,169 +4812,357 @@ var views = {};
 </script>
 
 <script>
-/* ---------- letters: roi vao dung tua that, roi xoa lop ---------- */
+/* ---------- letters: vong lap 64.5s ---------- */
 (function(){
   var layer = document.getElementById('letters');
-  var h1 = document.querySelector('.mast h1');
-  if (!layer || !h1) return;
+  var h1El = document.querySelector('.mast h1');
+  if (!layer) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var T_FALL = 1.05, T_HOLD = 0.20, END = T_FALL + T_HOLD;   /* 1,25 giây */
-  var items = [], t0 = 0, raf = 0, done = false, running = false;
+  var LINES = ['Em có về qua phố', 'Dẫu tuổi sầu hư hao', 'Về nghe mưa nức nở', 'Những hồn nhiên thuở nào'];
+  var TITLE = 'Giữa Những Dòng'.normalize('NFC');
+  var TITLE_B = 'Between The Lines';
+  var POOL = 'aăâbcdđeêghiklmnopqrstuvxy';
+  var words = [], title = [], fill = [], ent = 0, built = false;
+  var P = 49.5, T_SETTLE = 4, T_HOLD1 = 10.0, T_FALL1 = 12.5;
+  var TA1 = 11.5, TA2 = 13.8, T_A_END = 38;
+  var T_FALL2 = 38, T_FALL2E = 40.5, TB1 = 39.5, TB2 = 42;
+  var T_B_END = 47, T_DISP = 49.5;
+  var T0 = 0;
 
   function isLetter(c){ return /^\p{L}$/u.test(c); }
   function c01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function smooth(k){ return k * k * (3 - 2 * k); }
+  function lerp(a, b, k){ return a + (b - a) * k; }
+  function elapsed(){ return T0 ? (performance.now() - T0) / 1000 : 0; }
+
+  function apply(sec){
+    var t = sec % P;
+    if (h1El) h1El.style.opacity = (t >= TA1 && t < T_FALL2E) ? '0' : '1';
+    var mob = window.innerWidth <= 720;
+    var base = mob ? 0.40 : 0.13, amp = mob ? 0.45 : 0.72, km = mob ? 0.82 : 1;
+    var opStan = (base + amp) * km;
+    var i, w, st;
+
+    for (i = 0; i < words.length; i++){
+      w = words[i];
+      st = state(w, t, base, amp, km, opStan);
+      w.el.style.transform = 'translate3d(' + st.x.toFixed(1) + 'px,' + st.y.toFixed(1) + 'px,0) rotate(' + st.rot.toFixed(2) + 'deg) scale(' + st.sc.toFixed(4) + ')';
+      w.el.style.opacity = (st.op).toFixed(3);
+    }
+
+    for (i = 0; i < title.length; i++){
+      var tt = title[i];
+      var g = c01((t - (TA2 - 0.45 + tt.d * 0.45)) / 0.45);
+      var ge = 1 - Math.pow(1 - g, 3);
+      var out = c01((t - (T_A_END - 0.5)) / 0.5);
+      var op = ge * (1 - out) * ent;
+      tt.el.style.transform = 'translate3d(' + tt.x.toFixed(1) + 'px,' + tt.y.toFixed(1) + 'px,0)';
+      tt.el.style.opacity = op.toFixed(3);
+    }
+
+    var fp = c01(t / 1.7);
+    for (i = 0; i < fill.length; i++){
+      var f = fill[i];
+      f.el.style.transform = 'translate3d(' + (f.x + f.dx * fp).toFixed(1) + 'px,' + (f.y + f.dy * fp - (1 - ent) * 14).toFixed(1) + 'px,0) rotate(' + f.rot.toFixed(2) + 'deg)';
+      f.el.style.opacity = (f.o * (1 - fp) * ent).toFixed(3);
+    }
+  }
+
+  function state(w, t, base, amp, km, opStan){
+    var p = c01(t / T_SETTLE), e = smooth(p);
+    var bx = w.x0 + (w.x1 - w.x0) * e;
+    var by = w.y0 + (w.y1 - w.y0) * e - (1 - ent) * 14;
+    var brot = w.rot * (1 - e);
+    var bop = (base + amp * e) * km * ent;
+    var sc = 1;
+
+    if (t < T_HOLD1) return {x: bx, y: by, rot: brot, op: bop, sc: sc};
+
+    var f1 = c01((t - T_HOLD1) / (T_FALL1 - T_HOLD1));
+    var fk = c01((f1 - w.fd) / (1 - w.fd));
+    var fe = Math.pow(fk, 1.5);
+    var drift = Math.min(1, fk * 2.6);
+    var fx = w.x1 + w.dx * drift;
+    var fy = w.y1 + w.dy * fe;
+    var frot = w.frot * fk;
+    var fop = bop * (1 - smooth(c01((fk - 0.25) / 0.75)));
+
+    if (w.a >= 0){
+      var A = w.A, tgA = TA1 + A.d * (TA2 - TA1);
+      if (t < tgA) return {x: fx, y: fy, rot: frot, op: fop, sc: sc};
+      var gA = c01((t - tgA) / Math.max(0.2, TA2 - tgA));
+      var geA = 1 - Math.pow(1 - gA, 3);
+      var travA = smooth(c01(geA / 0.85));
+      var scA = 1 + (w.scA - 1) * travA;
+      if (t < TA2) return {x: lerp(w.fx, A.x, travA), y: lerp(w.fy, A.y, travA), rot: lerp(w.frot2, 0, travA), op: opStan * (1 - geA) * ent, sc: scA};
+      if (t < T_A_END - 0.6) return {x: A.x, y: A.y, rot: 0, op: 0, sc: w.scA};
+      var back = c01((t - (T_A_END - 0.6)) / 0.5);
+      if (t < T_A_END) return {x: A.x, y: A.y, rot: 0, op: opStan * back * ent, sc: w.scA};
+      var f2 = c01((t - T_FALL2) / (T_FALL2E - T_FALL2));
+      var fe2 = Math.pow(c01((f2 - w.fd2) / (1 - w.fd2)), 1.5);
+      var y2 = A.y + w.dy2 * fe2;
+      var op2 = opStan * (1 - smooth(c01((f2 - 0.2) / 0.8))) * ent;
+      if (w.b >= 0 && t >= TB1){
+        var B = w.B, gB = c01((t - TB1) / (TB2 - TB1));
+        var geB = 1 - Math.pow(1 - gB, 3);
+        var travB = smooth(c01(geB / 0.85));
+        if (t < TB2) return {x: lerp(A.x, B.x, travB), y: lerp(y2, B.y, travB), rot: lerp(0, 0, travB), op: opStan * (1 - geB) * ent, sc: lerp(w.scA, w.scB, travB)};
+        if (t < T_B_END) return {x: B.x, y: B.y, rot: 0, op: 0, sc: w.scB};
+        var kd = smooth(c01((t - T_B_END) / (T_DISP - T_B_END)));
+        return {x: lerp(B.x, w.x0, kd), y: lerp(B.y, w.y0, kd), rot: lerp(0, w.rot, kd), op: opStan * kd * ent, sc: lerp(w.scB, 1, kd)};
+      }
+      if (t < T_B_END) return {x: A.x, y: y2, rot: 0, op: op2, sc: w.scA};
+      var kd2 = smooth(c01((t - T_B_END) / (T_DISP - T_B_END)));
+      return {x: lerp(A.x, w.x0, kd2), y: lerp(y2, w.y0, kd2), rot: lerp(0, w.rot, kd2), op: opStan * kd2 * ent, sc: lerp(w.scA, 1, kd2)};
+    }
+
+    if (w.b >= 0){
+      if (t < TB1) return {x: fx, y: fy, rot: frot, op: (t < T_FALL1 ? fop : 0), sc: sc};
+      var B2 = w.B, gB2 = c01((t - TB1) / (TB2 - TB1));
+      var geB2 = 1 - Math.pow(1 - gB2, 3);
+      var travB2 = smooth(c01(geB2 / 0.85));
+      if (t < TB2) return {x: lerp(fx, B2.x, travB2), y: lerp(fy, B2.y, travB2), rot: lerp(frot, 0, travB2), op: opStan * (1 - geB2) * ent, sc: lerp(1, w.scB, travB2)};
+      if (t < T_B_END) return {x: B2.x, y: B2.y, rot: 0, op: 0, sc: w.scB};
+      var kd3 = smooth(c01((t - T_B_END) / (T_DISP - T_B_END)));
+      return {x: lerp(B2.x, w.x0, kd3), y: lerp(B2.y, w.y0, kd3), rot: lerp(0, w.rot, kd3), op: opStan * kd3 * ent, sc: lerp(w.scB, 1, kd3)};
+    }
+
+    if (t < T_FALL1) return {x: fx, y: fy, rot: frot, op: fop, sc: sc};
+    if (t < T_B_END) return {x: fx, y: fy, rot: frot, op: 0, sc: sc};
+    var kd4 = smooth(c01((t - T_B_END) / (T_DISP - T_B_END)));
+    return {x: lerp(fx, w.x0, kd4), y: lerp(fy, w.y0, kd4), rot: lerp(frot, w.rot, kd4), op: opStan * kd4 * ent, sc: 1};
+  }
 
   function build(){
-    if (done || !layer.isConnected) return;
-    layer.innerHTML = ''; items = [];
-    var cs = getComputedStyle(h1);
-    var hb = h1.getBoundingClientRect();
-    var pb = layer.parentNode.getBoundingClientRect();
-    if (!hb.width || !hb.height) return;
+    layer.innerHTML = ''; words = []; title = []; fill = [];
+    var W = window.innerWidth, H = window.innerHeight, mob = W <= 720;
+    var hb = layer.getBoundingClientRect(), ox = hb.left, oy = hb.top;
+    var fs = mob ? 18 : 21, lh = mob ? 29 : 35;
+    var shelvesAll = document.querySelectorAll('.shelves .shelf');
+    var shelfC = [], shelfR = 0, i0;
+    for (i0 = 0; i0 < shelvesAll.length; i0++){
+      var rb0 = shelvesAll[i0].getBoundingClientRect();
+      shelfC.push((rb0.top + rb0.bottom) / 2 - (layer.getBoundingClientRect().top));
+      if (rb0.right > shelfR) shelfR = rb0.right;
+    }
+    var shelfR0 = shelvesAll.length ? (shelvesAll[0].getBoundingClientRect().right - ox) : shelfR;
+    var bx = mob ? (shelfR0 + 42) : W * 0.60;
+    var by = (shelfC[0] || H * 0.5) - 2 * lh;
 
-    layer.style.position = 'absolute';
-    layer.style.inset = 'auto';
-    layer.style.left = (hb.left - pb.left) + 'px';
-    layer.style.top = (hb.top - pb.top) + 'px';
-    layer.style.width = hb.width + 'px';
-    layer.style.height = hb.height + 'px';
-    layer.style.overflow = 'hidden';
-
-    /* một chữ mẫu để biết hộp chữ lệch bao nhiêu so với nét mực thật */
-    var probe = document.createElement('span');
-    probe.textContent = 'H';
-    probe.style.fontFamily = cs.fontFamily;
-    probe.style.fontStyle = cs.fontStyle;
-    probe.style.fontWeight = cs.fontWeight;
-    probe.style.fontSize = cs.fontSize;
-    probe.style.lineHeight = cs.lineHeight;
-    probe.style.letterSpacing = cs.letterSpacing;
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:' + (bx - ox) + 'px;top:' + (by - oy) + 'px;font-family:var(--serif);' +
+      'font-size:' + fs + 'px;line-height:' + lh + 'px;white-space:pre;visibility:hidden;pointer-events:none';
+    for (var li = 0; li < LINES.length; li++){
+      var d = document.createElement('div');
+      d.textContent = LINES[li];
+      probe.appendChild(d);
+    }
     layer.appendChild(probe);
-    var pbox = probe.getBoundingClientRect();
-    var prg = document.createRange(); prg.selectNodeContents(probe);
-    var pink = prg.getBoundingClientRect();
-    var dx = pink.left - pbox.left, dy = pink.top - pbox.top;
-    var BW = pbox.width, BH = pbox.height;
+    if (mob){
+      var pw = 0;
+      for (var pi = 0; pi < probe.children.length; pi++) pw = Math.max(pw, probe.children[pi].getBoundingClientRect().width);
+      if (pw && bx + pw > W - 14) bx = Math.max(shelfR0 + 12, W - 14 - pw);
+    }
+
+    var total = 0;
+    for (var a0 = 0; a0 < LINES.length; a0++)
+      for (var b0 = 0; b0 < LINES[a0].length; b0++) if (isLetter(LINES[a0][b0])) total++;
+
+    var seq = 0;
+    for (var l2 = 0; l2 < LINES.length; l2++){
+      var text = LINES[l2], node = probe.children[l2].firstChild;
+      for (var i2 = 0; i2 < text.length; i2++){
+        if (!isLetter(text[i2])) continue;
+        var r = document.createRange();
+        r.setStart(node, i2); r.setEnd(node, i2 + 1);
+        var rect = r.getBoundingClientRect();
+        if (!rect.width) continue;
+        var sp = document.createElement('span');
+        sp.textContent = text[i2];
+        sp.style.fontSize = fs + 'px';
+        layer.appendChild(sp);
+        var wbox = sp.getBoundingClientRect();
+        var wrg = document.createRange(); wrg.selectNodeContents(sp);
+        var wink = wrg.getBoundingClientRect();
+        words.push({el: sp, ch: text[i2], x1: Math.round(rect.left - ox), y1: Math.round(rect.top - oy),
+                    ix: wink.left - wbox.left, iy: wink.top - wbox.top,
+                    x0: 0, y0: 0, rot: 0, d: (seq / total) * 0.15, fd: 0, dx: 0, dy: 0, frot: 0, a: -1, b: -1});
+        seq++;
+      }
+    }
     layer.removeChild(probe);
 
-    var tn = h1.firstChild, TITLE = h1.textContent;
-    for (var i = 0; i < TITLE.length; i++){
-      if (!isLetter(TITLE[i])) continue;
-      var rg = document.createRange();
-      rg.setStart(tn, i); rg.setEnd(tn, i + 1);
-      var cr = rg.getBoundingClientRect();
-      if (!cr.width) continue;
-      var sp = document.createElement('span');
-      sp.textContent = TITLE[i];
-      sp.style.fontFamily = cs.fontFamily;
-      sp.style.fontStyle = cs.fontStyle;
-      sp.style.fontWeight = cs.fontWeight;
-      sp.style.fontSize = cs.fontSize;
-      sp.style.lineHeight = cs.lineHeight;
-      sp.style.letterSpacing = cs.letterSpacing;
-      var tx = cr.left - hb.left - dx, ty = cr.top - hb.top - dy;
-      sp.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
-      layer.appendChild(sp);
-      items.push({el: sp, tx: tx, ty: ty,
-                  d: (i / Math.max(1, TITLE.length - 1)) * 0.24, rot: Math.random() * 16 - 8});
+    /* tựa: 13 chữ cái đáp đúng vào vị trí từng ký tự của h1 thật, đúng cỡ chữ thật */
+    var tfs = mob ? 24 : 44, hcs = null, trecs = [];
+    if (h1El && h1El.firstChild){
+      hcs = getComputedStyle(h1El);
+      tfs = parseFloat(hcs.fontSize) || tfs;
+      var tnode = h1El.firstChild, ttxt = h1El.textContent;
+      for (var q = 0; q < ttxt.length; q++){
+        if (!isLetter(ttxt[q])) continue;
+        var tr = document.createRange();
+        tr.setStart(tnode, q); tr.setEnd(tnode, q + 1);
+        var trc = tr.getBoundingClientRect();
+        if (!trc.width) continue;
+        trecs.push({ch: ttxt[q], left: trc.left - ox, top: trc.top - oy});
+      }
     }
-    if (!items.length) return;
+    for (var q2 = 0; q2 < trecs.length; q2++){
+      var tspan = document.createElement('span');
+      tspan.textContent = trecs[q2].ch;
+      tspan.style.fontSize = tfs + 'px';
+      tspan.style.fontStyle = 'normal';
+      if (hcs){
+        tspan.style.fontFamily = hcs.fontFamily;
+        tspan.style.fontWeight = hcs.fontWeight;
+        tspan.style.color = hcs.color;
+      }
+      layer.appendChild(tspan);
+      var tbox = tspan.getBoundingClientRect();
+      var trg = document.createRange(); trg.selectNodeContents(tspan);
+      var tink = trg.getBoundingClientRect();
+      title.push({el: tspan,
+                  gx: trecs[q2].left, gy: trecs[q2].top,
+                  x: trecs[q2].left - (tink.left - tbox.left),
+                  y: trecs[q2].top - (tink.top - tbox.top),
+                  d: (q2 / trecs.length) * 0.30});
+    }
 
-    /* khung tựa: hộp bao đúng phần mực của tựa thật, chữ không được ra ngoài */
-    var minX = 0, minY = 0, maxX = hb.width, maxY = hb.height, i2, it2;
-    for (i2 = 0; i2 < items.length; i2++){
-      it2 = items[i2];
-      if (it2.tx < minX) minX = it2.tx;
-      if (it2.ty < minY) minY = it2.ty;
-      if (it2.tx + BW > maxX) maxX = it2.tx + BW;
-      if (it2.ty + BH > maxY) maxY = it2.ty + BH;
+    var h1 = document.querySelector('.mast .en');
+    var brecs = [], bfs = 15;
+    if (h1){
+      var cs = getComputedStyle(h1);
+      bfs = parseFloat(cs.fontSize);
+      var hn = h1.firstChild, hb = h1.getBoundingClientRect();
+      for (var q3 = 0; q3 < TITLE_B.length; q3++){
+        if (TITLE_B[q3] === ' ') continue;
+        var hr = document.createRange();
+        hr.setStart(hn, q3); hr.setEnd(hn, q3 + 1);
+        var hrc = hr.getBoundingClientRect();
+        if (!hrc.width) continue;
+        brecs.push({ch: TITLE_B[q3], x: hrc.left - ox, y: hrc.top - oy});
+      }
     }
-    if (minX < 0 || minY < 0){
-      layer.style.left = (hb.left - pb.left + minX) + 'px';
-      layer.style.top = (hb.top - pb.top + minY) + 'px';
-    }
-    var LW = maxX - minX, LH = maxY - minY;
-    layer.style.width = LW + 'px';
-    layer.style.height = LH + 'px';
 
-    for (i2 = 0; i2 < items.length; i2++){
-      it2 = items[i2];
-      it2.tx += -minX; it2.ty += -minY;
-      it2.w = BW; it2.h = BH;
-      it2.sx = Math.random() * Math.max(0, LW - BW);
-      it2.sy = Math.random() * Math.max(0, LH - BH);
+    var nf = mob ? 140 : 195;
+    for (var kk = 0; kk < nf; kk++){
+      var size = (mob ? 12 : 14) + (Math.random() < 0.16 ? 4 : 0);
+      var s2 = document.createElement('span');
+      s2.textContent = POOL[Math.floor(Math.random() * POOL.length)];
+      s2.style.fontSize = size + 'px';
+      layer.appendChild(s2);
+      fill.push({el: s2,
+        x: -0.07 * W + Math.random() * 1.14 * W,
+        y: -0.12 * H + Math.random() * 1.24 * H,
+        dx: Math.random() * 40 - 20, dy: -28 - Math.random() * 46,
+        rot: Math.random() * 18 - 9, o: 0.10 + Math.random() * 0.17});
     }
-    if (!items.length) return;
 
-    /* khung tựa = hộp bao đúng phần mực của tựa thật; chữ không được ra ngoài hộp này */
-    var minX = 0, minY = 0, maxX = hb.width, maxY = hb.height, i2, bb;
-    for (i2 = 0; i2 < items.length; i2++){
-      bb = items[i2].el.getBoundingClientRect();
-      var bx = bb.left - hb.left, by = bb.top - hb.top;
-      items[i2].w = bb.width; items[i2].h = bb.height;
-      if (bx < minX) minX = bx;
-      if (by < minY) minY = by;
-      if (bx + bb.width > maxX) maxX = bx + bb.width;
-      if (by + bb.height > maxY) maxY = by + bb.height;
+    var navR = 0;
+    var shel = document.querySelectorAll('.shelves .shelf');
+    for (var si = 0; si < shel.length; si++){
+      var sr = shel[si].getBoundingClientRect();
+      if (sr.right > navR) navR = sr.right;
     }
-    if (minX < 0 || minY < 0){
-      layer.style.left = (hb.left - pb.left + minX) + 'px';
-      layer.style.top = (hb.top - pb.top + minY) + 'px';
-    }
-    var LW = maxX - minX, LH = maxY - minY;
-    layer.style.width = LW + 'px';
-    layer.style.height = LH + 'px';
 
-    for (i2 = 0; i2 < items.length; i2++){
-      var it = items[i2];
-      it.tx += -minX; it.ty += -minY;
-      it.sx = Math.random() * Math.max(0, LW - it.w);
-      it.sy = Math.random() * Math.max(0, LH - it.h);
+    for (var m = 0; m < words.length; m++){
+      var w = words[m];
+      w.x0 = Math.round(-0.06 * W + Math.random() * 1.12 * W);
+      w.y0 = Math.round(-0.10 * H + Math.random() * 1.20 * H);
+      w.rot = Math.random() * 24 - 12;
+      w.dx = (Math.random() * 2 - 1) * 0.20 * W;
+      if (mob){
+        var lim = navR + 8 - w.x1;
+        if (w.dx < lim) w.dx = lim;
+      }
+      w.dy = H * (1.10 + Math.random() * 0.30) - w.y1;
+      w.frot = Math.random() * 34 - 17;
+      w.fd = Math.pow(Math.random(), 1.6) * 0.65;
+      w.fd2 = Math.pow(Math.random(), 1.6) * 0.5;
+      w.scA = tfs / fs;
+      w.scB = bfs / fs;
+      w.el.style.transformOrigin = '0 0';
     }
-    if (!items.length) return;
-    if (reduce){ h1.style.opacity = '1'; layer.remove(); done = true; return; }
-    h1.style.opacity = '0';
+
+    var used = [];
+    var ti, wi, best, bestScore, want, wantFd;
+    for (ti = 0; ti < title.length; ti++){
+      want = title[ti].el.textContent; best = -1; bestScore = 1e9;
+      wantFd = 0.05 + (ti / Math.max(1, title.length - 1)) * 0.55;
+      for (wi = 0; wi < words.length; wi++){
+        if (used[wi]) continue;
+        var s1 = (words[wi].ch === want ? 0 : 10) + Math.abs(words[wi].fd - wantFd);
+        if (s1 < bestScore){ bestScore = s1; best = wi; }
+      }
+      if (best < 0) continue;
+      used[best] = 1;
+      var cw = words[best], A = title[ti];
+      var tgA = TA1 + A.d * (TA2 - TA1);
+      var fkA = c01((((tgA - T_HOLD1) / (T_FALL1 - T_HOLD1)) - cw.fd) / (1 - cw.fd));
+      var kA = tfs / fs;
+      cw.a = ti; cw.A = {x: A.gx - kA * cw.ix, y: A.gy - kA * cw.iy};
+      cw.fx = cw.x1 + cw.dx * Math.min(1, fkA * 2.6);
+      cw.fy = cw.y1 + cw.dy * Math.pow(fkA, 1.5);
+      cw.frot2 = cw.frot * fkA;
+      cw.dy2 = H * 1.1 - cw.A.y;
+    }
+    for (ti = 0; ti < brecs.length; ti++){
+      want = brecs[ti].ch; best = -1; bestScore = 1e9;
+      for (wi = 0; wi < words.length; wi++){
+        if (used[wi]) continue;
+        var s2b = (words[wi].ch === want ? 0 : 10) + Math.random() * 0.3;
+        if (s2b < bestScore){ bestScore = s2b; best = wi; }
+      }
+      if (best < 0) continue;
+      used[best] = 1;
+      words[best].b = ti;
+      words[best].B = {x: brecs[ti].x, y: brecs[ti].y};
+    }
+
+    built = true;
+    ent = reduce ? 1 : 0;
+    apply(reduce ? T_SETTLE - 0.01 : elapsed());
   }
 
+  var rafId = 0, running = false;
   function frame(now){
-    var t = (now - t0) / 1000;
-    if (t >= END){
-      h1.style.opacity = '1';
-      layer.remove();
-      done = true; running = false;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-      return;
-    }
-    for (var i = 0; i < items.length; i++){
-      var it = items[i];
-      var p = c01((t - it.d) / (T_FALL - 0.24));
-      var e = 1 - Math.pow(1 - p, 3);
-      var x = it.sx + (it.tx - it.sx) * e;
-      var y = it.sy + (it.ty - it.sy) * e;
-      it.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (it.rot * (1 - e)).toFixed(2) + 'deg)';
-      it.el.style.opacity = (0.20 + 0.80 * c01(p * 2.2)).toFixed(3);
-    }
-    raf = requestAnimationFrame(frame);
+    var sec = (now - T0) / 1000;
+    ent = Math.min(1, sec / 1.2);
+    apply(sec);
+    rafId = requestAnimationFrame(frame);
+  }
+  function startLoop(){ if (running) return; running = true; rafId = requestAnimationFrame(frame); }
+  function stopLoop(){
+    running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0;
+    if (h1El && h1El.style.opacity === '0') h1El.style.opacity = '1';
+  }
+  /* lưới an toàn: tựa không được kẹt ở trạng thái ẩn */
+  function netCheck(){
+    if (!h1El || h1El.style.opacity !== '0') return;
+    var t = T0 ? ((performance.now() - T0) / 1000) % P : 0;
+    if (t >= TA1 && t < T_FALL2E && running) return;
+    h1El.style.opacity = '1';
+    if (layer && layer.isConnected) layer.remove();
+    stopLoop();
+  }
+  setTimeout(netCheck, 41000);
+  setInterval(netCheck, 5000);
+  function run(){ T0 = performance.now(); startLoop(); }
+  if (window.IntersectionObserver){
+    new IntersectionObserver(function(es){
+      for (var i = 0; i < es.length; i++){
+        if (es[i].isIntersecting) startLoop(); else stopLoop();
+      }
+    }, {threshold: 0}).observe(layer);
   }
 
-  function start(){
-    if (done) return;
-    build();
-    if (done || !items.length) return;
-    t0 = performance.now();
-    if (!running){ running = true; raf = requestAnimationFrame(frame); }
-  }
-
+  function start(){ build(); if (reduce){ ent = 1; apply(T_SETTLE - 0.01); } else run(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
   else start();
-  /* lưới an toàn: nếu vì lý do gì đó vòng chạy không tới, tựa vẫn phải hiện */
-  setTimeout(function(){ if (!done && layer.isConnected && !running){ h1.style.opacity = '1'; layer.remove(); done = true; } }, 2200);
   var rt;
   window.addEventListener('resize', function(){
-    if (done) return;
     clearTimeout(rt);
-    rt = setTimeout(function(){ if (!running) start(); }, 220);
+    rt = setTimeout(function(){ build(); }, 220);
   });
 })();
 
