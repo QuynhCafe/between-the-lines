@@ -540,7 +540,12 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .s4-a:hover{color:var(--ink);border-color:var(--line)}
 .s4-p{grid-column:1 / -1;margin:4px 0 0;padding:14px 16px;border:.75px dashed var(--line2);
   font-size:14px;line-height:1.65;color:var(--sepia)}
-.pl-box{margin:0 0 clamp(34px,5vh,54px)}
+.pl-box{display:grid;grid-template-columns:clamp(88px,11vw,132px) minmax(0,1fr);
+  column-gap:clamp(14px,2vw,26px);align-items:start;margin:0 0 clamp(34px,5vh,54px)}
+.pl-photo{margin:0;width:100%;aspect-ratio:3/4;overflow:hidden;border:.75px solid var(--line2);
+  background:rgba(24,24,24,.02)}
+.pl-photo img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.pl-photo.empty{background:none}
 .pl-box h3{font-size:clamp(19px,2vw,24px);font-weight:400;margin:0 0 6px}
 .pl-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:0 0 16px}
 .pl-head .mono{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
@@ -562,6 +567,8 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   .s4{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px}
   .s4-n{grid-column:1 / -1}
   .s4-a{justify-self:start}
+  .pl-box{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .pl-photo{width:56%;max-width:180px}
   .s4-p{font-size:13.5px}
 }
 
@@ -7175,16 +7182,49 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
 
   var list = document.getElementById('tpn-list');
   if (list && NVL.length){
-    NVL.forEach(function(p){
+    /* thứ tự theo trang Tuệ Hương cũ: Đỗ Thanh Khang, Nam Vĩnh, Tố Mai, Vĩnh Hà,
+       Thường Duệ Hi, Thanh Lãm, Lệ Hoa; Nam Hải không có trong trang đó nên xuống cuối */
+    var PL_ORDER = ['Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ','Nhạc Sĩ Nam Vĩnh Phổ Thơ','Tiếng Hát Tố Mai',
+      'Nhạc Sĩ Vĩnh Hà Phổ Thơ','Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI','Tiếng Hát Thanh Lãm',
+      'Tiếng Hát Lệ Hoa','Tiếng Hát Nam Hải'];
+    var PL_PHOTO = {
+      'Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ':'khang.jpg',
+      'Nhạc Sĩ Nam Vĩnh Phổ Thơ':'namvinh.jpg',
+      'Tiếng Hát Tố Mai':'tomai.jpg',
+      'Nhạc Sĩ Vĩnh Hà Phổ Thơ':'vinhha.jpg',
+      'Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI':'duehi.jpg',
+      'Tiếng Hát Thanh Lãm':'thanhlam.jpg',
+      'Tiếng Hát Lệ Hoa':'lehoa.jpg'
+    };
+    var ordered = NVL.slice().sort(function(a, b){
+      var ia = PL_ORDER.indexOf(a.n), ib = PL_ORDER.indexOf(b.n);
+      if (ia < 0) ia = 99;
+      if (ib < 0) ib = 99;
+      return ia - ib;
+    });
+    ordered.forEach(function(p){
       var box = el('div','pl-box');
-      box.appendChild(el('h3', null, p.n));
+      var fig = el('figure', 'pl-photo' + (PL_PHOTO[p.n] ? '' : ' empty'));
+      if (PL_PHOTO[p.n]){
+        var im = document.createElement('img');
+        im.src = 'img/nguoi/' + PL_PHOTO[p.n];
+        im.alt = 'Chân dung ' + p.n;
+        im.loading = 'lazy';
+        fig.appendChild(im);
+      } else {
+        fig.setAttribute('aria-hidden','true');
+      }
+      box.appendChild(fig);
+      var body = el('div','pl-body');
+      body.appendChild(el('h3', null, p.n));
       var head = el('div','pl-head');
       head.appendChild(el('span','mono', p.vids.length + ' bài'));
       var lk = el('a','s4-a','mở playlist');
       lk.href='https://www.youtube.com/playlist?list='+p.id; lk.target='_blank'; lk.rel='noopener';
       head.appendChild(lk);
-      box.appendChild(head);
-      p.vids.forEach(function(v){ box.appendChild(stepRow(v)); });
+      body.appendChild(head);
+      p.vids.forEach(function(v){ body.appendChild(stepRow(v)); });
+      box.appendChild(body);
       list.appendChild(box);
     });
   }
