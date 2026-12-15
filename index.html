@@ -242,6 +242,8 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 #reader{position:fixed;inset:0;z-index:20;display:none;
   background:var(--paper) url(linen-mid.png) repeat;background-blend-mode:var(--weave)}
 #reader.on{display:block}
+#reader::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(58px,8vh,84px);z-index:4;
+  pointer-events:none;background:linear-gradient(to bottom,var(--paper) 0,var(--paper) 54%,rgba(246,243,235,0) 100%)}
 #reader{--footpad:clamp(80px,9.6vh,108px)}
 .stage{position:absolute;inset:0;perspective:2100px;overflow:hidden}
 .leaf{position:absolute;inset:0;display:flex;align-items:flex-start;
@@ -273,7 +275,8 @@ li.open>.panel{grid-template-rows:1fr;opacity:1}
 .lines{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.75;color:var(--ink-2);
   white-space:pre-line}
 .rback{position:absolute;left:var(--gut);top:clamp(22px,4vh,44px);z-index:5;
-  padding:0 0 9px;white-space:nowrap;max-width:calc(100% - 2*var(--gut));overflow:hidden;text-overflow:ellipsis;
+  padding:0 16px 9px 0;white-space:nowrap;max-width:calc(100% - 2*var(--gut));overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(to bottom,var(--paper) 0,var(--paper) 76%,rgba(246,243,235,0) 100%);
   transition:opacity .32s ease,transform .32s ease}
 body.reading .sol-stack{opacity:0;pointer-events:none}
 .rback::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--line2)}
