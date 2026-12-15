@@ -63,6 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .mast{min-height:62vh}
 .hero-cue{display:inline-block;margin-top:2.6em;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia);text-decoration:none;border-bottom:.5px solid var(--line2);padding-bottom:4px}
 .hero-cue:hover{color:var(--ink);border-bottom-color:var(--line)}
+.hero-cue svg{display:inline-block;width:.95em;height:.76em;margin:0 .52em 0 0;vertical-align:-.02em;overflow:visible}
 .mate .pl-empty{color:rgba(110,106,99,.55);font-style:italic;letter-spacing:.08em;cursor:default}
 
 /* ---------- companions: full articles ---------- */
@@ -587,14 +588,14 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   font-family:var(--serif);font-size:clamp(15px,1.3vw,17px);letter-spacing:.01em;text-transform:none}
 .sol-stack{position:static;right:auto;top:auto;display:block;align-items:flex-start;
   grid-column:1;grid-row:1;align-self:start;justify-self:start;margin-top:9.4em}
-.sol-cred{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;
-  gap:0 .55em;text-align:left;margin:13px 0 0;max-width:22em;
+.sol-cred{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;
+  gap:.42em;text-align:left;margin:13px 0 0;max-width:34em;
   font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--sepia-2);opacity:.82;pointer-events:none}
 .sol{border:0;background:none;height:auto;padding:0;font-weight:400;border-radius:0;font-family:var(--serif);
   font-size:clamp(15px,1.3vw,17px);letter-spacing:.01em;text-transform:none;color:var(--ink);
   border-bottom:.5px solid var(--line2);padding-bottom:3px;cursor:pointer;white-space:nowrap;width:max-content}
-.sol svg{display:none}
+.sol svg{display:inline-block;width:.8em;height:1.04em;margin:0 .46em 0 0;vertical-align:-.1em;overflow:visible}
 .sol.mono,.sol{font-family:var(--serif)!important}
 @media (max-width:760px){
   .mast{display:block;min-height:0;min-height:calc(100vh - 16vh);min-height:calc(100svh - 16vh)}
@@ -679,17 +680,15 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <p class="viet en">Between The Lines</p>
       </div>
       <p class="intro">/ người viết lòng mình dưới trời viễn xứ /</p>
-      <a class="hero-cue" href="letter.html">Mở thư</a>
+      <a class="hero-cue" href="letter.html"><svg viewBox="0 0 16 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><rect x=".6" y=".6" width="14.8" height="10.8" rx=".9"/><path d="M.9 1.2 8 6.6 15.1 1.2"/></svg>Mở Một Lá Thư</a>
       <div class="sol-stack" id="sol-stack">
   <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
     <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse class="head" cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse class="head" cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
-    <span id="sol-label">Mở một giai điệu</span>
+    <span id="sol-label">Mở Một Giai Điệu</span>
   </button>
   <div class="sol-cred" id="sol-cred" aria-hidden="true">
-    <span>Cõi Lá Bay</span>
-    <span>Nhạc Vĩnh Hà</span>
-    <span>Lời Thuỵ Dương</span>
-    <span>mùa thu 2024</span>
+    <span>Cõi Lá Bay - Sáng Tác Vĩnh Hà</span>
+    <span>Lời Thụy Dương - mùa thu 2024</span>
   </div>
   </div>
     </header>
