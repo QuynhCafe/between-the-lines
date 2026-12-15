@@ -63,6 +63,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 /* ---------- companions ---------- */
 .mates{margin:clamp(70px,14vh,150px) 0 0}
 .mates .mono{color:var(--sepia-2)}
+.hero-screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero-cue{position:absolute;left:0;bottom:5vh;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia);text-decoration:none;border-bottom:.5px solid var(--line2);padding-bottom:4px}
+.hero-cue:hover{color:var(--ink);border-bottom-color:var(--line)}
+.mate .c{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--sepia);margin-top:4px}
 .mates-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3.4vw,44px) clamp(18px,2.4vw,34px);margin-top:clamp(16px,2.4vh,28px)}
 .ph-empty{display:flex;align-items:center;justify-content:center;text-align:center;height:104px;border:.75px dashed var(--line2);border-radius:2px;color:var(--sepia);font-size:9px;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
 .mf-img-empty{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;aspect-ratio:4/5;border:.75px dashed var(--line2);color:var(--sepia);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
@@ -617,11 +621,14 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     <div class="letters" id="letters" aria-hidden="true"></div>
   <svg class="home-waves" id="home-waves" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="home-inner">
+    <div class="hero-screen">
     <header class="mast">
       <h1>Giữa Những Dòng</h1>
       <p class="viet en">Between The Lines</p>
       <p class="intro">Người Viết Lòng Mình Dưới Trời Viễn Xứ</p>
     </header>
+    <a class="hero-cue" href="letter.html">mở thư</a>
+    </div>
     <a class="about" href="letter.html" aria-label="Đôi Dòng Về Người Viết — mở lá thư">
       <p class="about-label">Đôi Dòng</p>
       <span class="env" aria-hidden="true">
@@ -660,31 +667,40 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     <section class="mates" id="mates">
       <p class="mono">Những Người Đồng Hành</p>
       <div class="mates-row">
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-khang" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/khang.jpg?v=2" alt="Đỗ Thanh Khang" loading="lazy"></span>
-          <span class="tx">
-            <span class="r mono">NHẠC SĨ</span>
-            <span class="n">Đỗ Thanh Khang</span>
-            <span class="g">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
-            <a class="yl mono" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@nhacsiothanhkhang7669</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-namvinh" role="link" tabindex="0">
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph"><img src="img/nguoi/namvinh.jpg?v=2" alt="Nam Vĩnh" loading="lazy"></span>
           <span class="tx">
-            <span class="r mono">NHẠC SĨ</span>
             <span class="n">Nam Vĩnh</span>
+            <span class="c mono">27 bài</span>
             <span class="g">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</span>
+          </span>
+        </div>
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-khang" role="link" tabindex="0">
+          <span class="pl pl-empty">— chưa có playlist —</span>
+          <span class="ph"><img src="img/nguoi/khang.jpg?v=2" alt="Đỗ Thanh Khang" loading="lazy"></span>
+          <span class="tx">
+            <span class="n">Đỗ Thanh Khang</span>
+            <span class="c mono">20 bài</span>
+            <span class="g">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
+            <a class="yl mono" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@nhacsiothanhkhang7669</span><span class="lbl-short">Nghe trên YouTube</span></a>
+          </span>
+        </div>
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-namhai" role="link" tabindex="0">
+          <span class="pl pl-empty">— chưa có playlist —</span>
+          <span class="ph ph-empty">nháp<br>chờ ảnh</span>
+          <span class="tx">
+            <span class="n">Nam Hải</span>
+            <span class="c mono">19 bài</span>
+            <span class="g">Tiếng hát của những miền đã đi qua</span>
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-tomai" role="link" tabindex="0">
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph"><img src="img/nguoi/tomai.jpg?v=2" alt="Tố Mai" loading="lazy"></span>
           <span class="tx">
-            <span class="r mono">NHẠC SĨ</span>
             <span class="n">Tố Mai</span>
+            <span class="c mono">14 bài</span>
             <span class="g">một tiếng hát trắc ẩn - một trái tim tài hoa</span>
           </span>
         </div>
@@ -692,37 +708,18 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph"><img src="img/nguoi/vinhha.jpg?v=2" alt="Vĩnh Hà" loading="lazy"></span>
           <span class="tx">
-            <span class="r mono">NHẠC SĨ</span>
             <span class="n">Vĩnh Hà</span>
+            <span class="c mono">7 bài</span>
             <span class="g">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</span>
             <a class="yl mono" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/watch?v=Zh8woPxWEIU</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-philjjet" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/philjjet.jpg?v=2" alt="Philjjet" loading="lazy"></span>
-          <span class="tx">
-            <span class="r mono">NHẠC SĨ</span>
-            <span class="n">Philjjet</span>
-            <span class="g">Nốt nhạc chữa lành & Ánh nắng California</span>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-duehi" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/duehi.jpg?v=2" alt="Thường Duệ Hi" loading="lazy"></span>
-          <span class="tx">
-            <span class="r mono">NHẠC SĨ</span>
-            <span class="n">Thường Duệ Hi</span>
-            <span class="g">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
-            <a class="yl mono" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@QuynhCafe</span><span class="lbl-short">Nghe trên YouTube</span></a>
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-thanhlam" role="link" tabindex="0">
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph"><img src="img/nguoi/thanhlam.jpg?v=2" alt="Thanh Lãm" loading="lazy"></span>
           <span class="tx">
-            <span class="r mono">CA SĨ</span>
             <span class="n">Thanh Lãm</span>
+            <span class="c mono">6 bài</span>
             <span class="g">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</span>
             <a class="yl mono" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/watch?v=GcgEqPx8I24</span><span class="lbl-short">Nghe trên YouTube</span></a>
           </span>
@@ -731,27 +728,37 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph"><img src="img/nguoi/lehoa.jpg?v=2" alt="Lệ Hoa" loading="lazy"></span>
           <span class="tx">
-            <span class="r mono">CA SĨ</span>
             <span class="n">Lệ Hoa</span>
+            <span class="c mono">5 bài</span>
             <span class="g">Tiếng hát mộc mạc sâu lắng như tiếng lòng</span>
             <a class="yl mono" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@huongtrahuynhthi691</span><span class="lbl-short">Nghe trên YouTube</span></a>
           </span>
         </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-namhai" role="link" tabindex="0">
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-duehi" role="link" tabindex="0">
           <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph ph-empty">nháp<br>chờ ảnh</span>
+          <span class="ph"><img src="img/nguoi/duehi.jpg?v=2" alt="Thường Duệ Hi" loading="lazy"></span>
           <span class="tx">
-            <span class="r mono">CA SĨ</span>
-            <span class="n">Nam Hải</span>
-            <span class="g">Tiếng hát của những miền đã đi qua</span>
+            <span class="n">Thường Duệ Hi</span>
+            <span class="c mono">1 bài</span>
+            <span class="g">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
+            <a class="yl mono" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@QuynhCafe</span><span class="lbl-short">Nghe trên YouTube</span></a>
+          </span>
+        </div>
+        <div class="mate" data-go="dong-hanh-bai" data-to="m-philjjet" role="link" tabindex="0">
+          <span class="pl pl-empty">— chưa có playlist —</span>
+          <span class="ph"><img src="img/nguoi/philjjet.jpg?v=2" alt="Philjjet" loading="lazy"></span>
+          <span class="tx">
+            <span class="n">Philjjet</span>
+            <span class="c mono">chưa có bài</span>
+            <span class="g">Nốt nhạc chữa lành & Ánh nắng California</span>
           </span>
         </div>
         <div class="mate" data-go="dong-hanh-bai" data-to="m-phuongmito" role="link" tabindex="0">
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph ph-empty">nháp<br>chờ ảnh</span>
           <span class="tx">
-            <span class="r mono">ĐỒNG HÀNH</span>
             <span class="n">Phượng Mito</span>
+            <span class="c mono">chưa có bài</span>
             <span class="g">Người Bên Dòng Sự Kiện</span>
           </span>
         </div>
@@ -759,20 +766,15 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
           <span class="pl pl-empty">— chưa có playlist —</span>
           <span class="ph ph-empty">nháp<br>chờ ảnh</span>
           <span class="tx">
-            <span class="r mono">ĐỒNG HÀNH</span>
             <span class="n">Minh Hòa</span>
+            <span class="c mono">chưa có bài</span>
             <span class="g">Giọng Đọc Minh Hòa</span>
           </span>
         </div>
+
       </div>
     </section>
 
-    <section class="hsongs" id="hsongs">
-      <p class="hs-h">Thơ Đã Thành Bài Hát</p>
-      <p class="hs-sub">Mỗi bài bốn bước: tên bài, nghe nhạc, lá thư mở ra bản nhạc, đóa hoa mở ra lời nhạc sĩ.</p>
-      <div class="hs-list" id="hs-list"></div>
-      <button class="btn-line hs-all" type="button" data-go="tho-pho-nhac">Xem tất cả bài đã phổ thơ</button>
-    </section>
   </div>
 </section>
 
@@ -5616,12 +5618,12 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
 
   var ttr = document.getElementById('tt-row');
   if (ttr){
-    var subs = document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]');
-    Array.prototype.forEach.call(subs, function(b){
+    var subs = Array.prototype.slice.call(document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]')).slice(0,3);
+    subs.forEach(function(b){
       var id = b.getAttribute('data-go');
       var sec = document.getElementById(id);
       var card = el('button','tt-i'); card.type='button'; card.setAttribute('data-go', id);
-      card.appendChild(el('span','tt-cover','nháp · chờ ảnh bìa'));
+      card.appendChild(el('span','tt-cover'));
       card.appendChild(el('span','tt-n', b.textContent.trim()));
 
       ttr.appendChild(card);
