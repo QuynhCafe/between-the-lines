@@ -43,7 +43,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 
 /* ---------- home ---------- */
 .home-inner{padding:clamp(56px,15vh,150px) var(--gut) 30vh;position:relative;z-index:1}
-.home-waves{position:absolute;left:0;bottom:0;width:100%;height:clamp(190px,28vh,320px);z-index:0;color:var(--wavec);opacity:.6;pointer-events:none;overflow:hidden}
 .mast{max-width:none}
 .mast h1{font-weight:400;font-size:clamp(38px,4.25vw,53px);line-height:1.12;
   letter-spacing:.005em;margin:0;color:var(--ink)}
@@ -61,38 +60,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .shelf+.shelf{margin-top:clamp(52px,20vh,170px)}
 
 /* ---------- companions ---------- */
-.mates{margin:clamp(70px,14vh,150px) 0 0}
-.mates .mono{color:var(--sepia-2)}
 .mast{min-height:62vh}
 .hero-cue{display:inline-block;margin-top:2.6em;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia);text-decoration:none;border-bottom:.5px solid var(--line2);padding-bottom:4px}
 .hero-cue:hover{color:var(--ink);border-bottom-color:var(--line)}
-.mate .c{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--sepia);margin-top:4px}
-.mates-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3.4vw,44px) clamp(18px,2.4vw,34px);margin-top:clamp(16px,2.4vh,28px)}
-.ph-empty{display:flex;align-items:center;justify-content:center;text-align:center;height:104px;border:.75px dashed var(--line2);border-radius:2px;color:var(--sepia);font-size:9px;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
-.mf-img-empty{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;aspect-ratio:4/5;border:.75px dashed var(--line2);color:var(--sepia);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.mate{min-width:0}
-.mate{cursor:pointer}
-.mate .ph{display:block;width:100%}
-.mate img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;
-  filter:saturate(.92) contrast(1.02);transition:filter .5s ease,transform 1.2s cubic-bezier(.22,.6,.2,1)}
-.mate .ph:hover img,.mate .ph:focus-visible img{filter:none;transform:scale(1.012)}
-.mate .tx{display:block;width:100%;text-align:left;margin-top:10px;padding:0}
-.mate .r{display:block;font-size:7.6px;letter-spacing:.2em;color:var(--sepia-2)}
-.mate .n{display:block;margin-top:5px;font-family:var(--serif);font-weight:600;font-size:13.5px;line-height:1.22;
-  letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
-.mate .g{display:block;margin-top:5px;font-style:italic;font-size:12.5px;line-height:1.45;color:var(--sepia-2)}
-.mate .tx:hover .n,.mate:hover .n{color:var(--moss)}
-.mate .yl{display:inline-block;margin-top:7px;font-size:7.6px;letter-spacing:.08em;color:var(--sepia-2);
-  text-transform:none;border-bottom:1px solid var(--line2);padding-bottom:1px;word-break:break-all}
-.mate .yl:hover{color:var(--moss);border-color:var(--moss)}
-.mate .pl{display:none}
-.mate .yl .lbl-short{display:none}
-@media (max-width:720px){.mate .yl .lbl-full{display:none}.mate .yl .lbl-short{display:inline}}
-.mate .pl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  margin:0 0 9px;min-height:2.9em;font-family:var(--mono);font-size:8px;line-height:1.45;
-  letter-spacing:.05em;color:var(--sepia-2);text-decoration:none}
-.mate a.pl:hover{color:var(--moss)}
-.mates-row .mate .pl-empty{display:none}
 .mate .pl-empty{color:rgba(110,106,99,.55);font-style:italic;letter-spacing:.08em;cursor:default}
 
 /* ---------- companions: full articles ---------- */
@@ -133,8 +103,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   border-bottom:1px solid var(--line2);padding-bottom:2px}
 .lnk:hover{color:var(--moss);border-color:var(--moss)}
 @media (max-width:720px){
-  .mates{margin-top:clamp(54px,10vh,90px)}
-  .mates-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
   .mate .n{font-size:13px}
   .mate .g{font-size:12px}
   .doc-inner{padding-top:9vh;padding-bottom:30vh}
@@ -186,8 +154,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
   margin:clamp(24px,4vh,40px) 0 0}
 .tt-card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;
   font:inherit;color:inherit}
-.tt-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;
-  border:1px dotted rgba(110,106,99,.42);background:rgba(99,95,58,.045)}
+
 .tt-name{display:block;margin-top:10px;font-family:var(--serif);font-size:15px;line-height:1.3;color:var(--ink)}
 .tt-meta{display:block;margin-top:4px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--sepia-2)}
 .tt-card:hover .tt-name,.tt-card:focus-visible .tt-name{color:var(--moss)}
@@ -386,9 +353,6 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .sol[aria-pressed="true"] svg .head{fill:currentColor}
 @keyframes solpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 
-@media (min-width:721px) and (max-width:900px){
-  .mates-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 @media (max-width:720px){
   body[data-view^="tap-"] .sol-stack{opacity:0;pointer-events:none}
   .sol-stack{right:18px;top:16px}
@@ -581,7 +545,8 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .tuyentap{margin:clamp(64px,10vh,120px) 0 0}
 .tt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,54px) clamp(20px,3vw,40px);margin-top:clamp(18px,2.6vh,30px)}
 .tt-i{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
-.tt-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2.4;border:.75px dashed var(--line2);border-radius:2px;color:var(--sepia);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.tt-cover{display:block;width:100%;aspect-ratio:5/4;border:0;border-radius:2px;overflow:hidden;background:#F6F3EB}
+.tt-cover img{display:block;width:100%;height:100%;object-fit:cover}
 .tt-n{display:block;font-size:clamp(16px,1.5vw,19px);font-weight:400;margin:14px 0 4px;color:var(--ink)}
 .tp-blurb{max-width:34em;font-size:clamp(16px,1.6vw,19px);line-height:1.7;font-style:italic;color:var(--ink-2);opacity:.92;margin:.9em 0 0}
 @media (max-width:900px){.tt-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -597,51 +562,60 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   .s4-a{justify-self:start}
   .s4-p{font-size:13.5px}
 }
+
+/* ---------- hero two columns (đợt 3) ---------- */
+.mast{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  grid-template-rows:auto auto;column-gap:clamp(20px,4vw,72px);
+  min-height:calc(100svh - clamp(56px,15vh,150px));align-content:start}
+.mast h1{grid-column:2;grid-row:1;font-size:clamp(58px,9vw,148px);line-height:.96;letter-spacing:-.01em}
+.mast .viet{grid-column:2;grid-row:2;margin:.22em 0 0}
+.mast .intro{grid-column:1;grid-row:1;font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(17px,1.55vw,21px);line-height:1.5;letter-spacing:0;text-transform:none;
+  color:var(--sepia);margin:0;max-width:20em}
+.mast .hero-cue{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:4.6em;
+  font-family:var(--serif);font-size:clamp(15px,1.3vw,17px);letter-spacing:.01em;text-transform:none}
+.sol-stack{position:static;right:auto;top:auto;display:block;align-items:flex-start;
+  grid-column:1;grid-row:1;align-self:start;justify-self:start;margin-top:9.4em}
+.sol-cred{display:flex;position:absolute;right:var(--gut);top:calc(100vh - 116px);z-index:2;
+  flex-direction:column;align-items:flex-end;gap:.46em;text-align:right;margin:0}
+.sol{border:0;background:none;height:auto;padding:0;font-weight:400;border-radius:0;font-family:var(--serif);
+  font-size:clamp(15px,1.3vw,17px);letter-spacing:.01em;text-transform:none;color:var(--ink);
+  border-bottom:.5px solid var(--line2);padding-bottom:3px;cursor:pointer;white-space:nowrap;width:max-content}
+.sol svg{display:none}
+.sol.mono,.sol{font-family:var(--serif)!important}
+@media (max-width:760px){
+  .sol-cred{display:none}
+  .mast{display:block;min-height:calc(100svh - 16vh)}
+  .sol #sol-label{display:inline}
+  .sol-stack{margin-top:2.7em}
+  .mast h1{font-size:clamp(44px,13vw,64px);line-height:1.02}
+  .mast .intro{margin:1.4em 0 0;max-width:100%}
+  .mast .hero-cue{margin-top:1.6em}
+}
+
 </style>
 </head>
 <body>
 
 
-  <div class="sol-stack" id="sol-stack">
-  <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
-    <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse class="head" cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse class="head" cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
-    <span id="sol-label">Nghe nhạc</span>
-  </button>
-  <div class="sol-cred" id="sol-cred" aria-hidden="true">
-    <i></i>
-    <span>Cõi Lá Bay</span>
-    <span>Nhạc Vĩnh Hà</span>
-    <span>Lời Thuỵ Dương</span>
-    <span>mùa thu 2024</span>
-  </div>
-  </div>
   <audio id="sol-audio" src="sol.mp3" preload="none"></audio>
 
 <section id="home" class="view on">
     <div class="letters" id="letters" aria-hidden="true"></div>
-  <svg class="home-waves" id="home-waves" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="home-inner">
     <header class="mast">
       <h1>Giữa Những Dòng</h1>
       <p class="viet en">Between The Lines</p>
-      <p class="intro">Người Viết Lòng Mình Dưới Trời Viễn Xứ</p>
-      <a class="hero-cue" href="letter.html">mở thư</a>
+      <p class="intro">Một người viết lại lòng mình dưới trời viễn xứ</p>
+      <a class="hero-cue" href="letter.html">Mở thư</a>
+      <div class="sol-stack" id="sol-stack">
+  <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
+    <svg viewBox="0 0 14 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse class="head" cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse class="head" cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
+    <span id="sol-label">Nghe nhạc</span>
+  </button>
+  </div>
     </header>
-    <a class="about" href="letter.html" aria-label="Đôi Dòng Về Người Viết — mở lá thư">
-      <p class="about-label">Đôi Dòng</p>
-      <span class="env" aria-hidden="true">
-        <svg viewBox="0 0 150 100">
-          <rect class="edge" x=".8" y=".8" width="148.4" height="98.4"/>
-          <path class="edge" d="M1 1 L75 58 L149 1"/>
-          <path class="fold" d="M1 99 L58 53"/>
-          <path class="fold" d="M149 99 L92 53"/>
-          <svg class="stamp" x="103" y="6" width="26" height="26" viewBox="0 0 24 24" style="transform:rotate(-11deg)">
-            <path d="M12 21s-8-4.9-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 16.1 12 21 12 21z"/>
-          </svg>
-        </svg>
-        <span class="open">Mở Thư</span>
-      </span>
-    </a>
+    
     <div class="intro-j">
       <p>Thơ đã như một chiếc cầu mỏng âm thầm bắc ngang ranh giới giữa biến động và bình yên. Bên thơ cũng là khoảnh khắc duy nhất tôi cho phép mình ngồi xuống, lặng lẽ đối thoại cùng những đọng trũng của cuộc người.</p>
       <p>Vốn dĩ, hành trình đời luôn đó những đoạn đường rực rỡ, hân hoan, cũng không thiếu những chương ngắn - dài, dở dang và đầy gai góc. Viết, vì thế là một cuộc bước ra. Viết, để cúi xuống chấp nhận, giang tay bao dung với chính mình. Viết, để âm thầm dìu trái tim qua hai miền tối – sáng. Viết, để tiếp tục ôm đời, cưu mang.</p>
@@ -653,7 +627,6 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <button class="shelf s3" data-go="tho-pho-nhac">Thơ Phổ Nhạc</button>
       <button class="shelf s5" data-go="su-kien">Ký Ức Theo Dòng Sự Kiện</button>
       <button class="shelf s6" data-go="tuong-tac">Góc Thương</button>
-      <button class="shelf s7" data-go="home" data-scroll="mates">Vòng Tay Thơ Nhạc</button>
     </nav>
 
     <section class="tuyentap" id="home-tuyen-tap">
@@ -662,117 +635,13 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="tt-row" id="tt-row"></div>
     </section>
 
-    <section class="mates" id="mates">
-      <p class="mono">Những Người Đồng Hành</p>
-      <div class="mates-row">
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-namvinh" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/namvinh.jpg?v=2" alt="Nam Vĩnh" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Nam Vĩnh</span>
-            <span class="c mono">27 bài</span>
-            <span class="g">Mảnh ghép tri ân - nốt nhạc bền bì cùng thơ</span>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-khang" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/khang.jpg?v=2" alt="Đỗ Thanh Khang" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Đỗ Thanh Khang</span>
-            <span class="c mono">20 bài</span>
-            <span class="g">Ngọn hải đăng thắp nốt thơ Tuệ Hương</span>
-            <a class="yl mono" href="https://youtube.com/@nhacsiothanhkhang7669" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@nhacsiothanhkhang7669</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-namhai" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph ph-empty">nháp<br>chờ ảnh</span>
-          <span class="tx">
-            <span class="n">Nam Hải</span>
-            <span class="c mono">19 bài</span>
-            <span class="g">Tiếng hát của những miền đã đi qua</span>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-tomai" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/tomai.jpg?v=2" alt="Tố Mai" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Tố Mai</span>
-            <span class="c mono">14 bài</span>
-            <span class="g">một tiếng hát trắc ẩn - một trái tim tài hoa</span>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-vinhha" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/vinhha.jpg?v=2" alt="Vĩnh Hà" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Vĩnh Hà</span>
-            <span class="c mono">7 bài</span>
-            <span class="g">Trái tim gieo mầm nghệ thuật - người anh lớn mẫn cán</span>
-            <a class="yl mono" href="https://www.youtube.com/watch?v=Zh8woPxWEIU" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/watch?v=Zh8woPxWEIU</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-thanhlam" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/thanhlam.jpg?v=2" alt="Thanh Lãm" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Thanh Lãm</span>
-            <span class="c mono">6 bài</span>
-            <span class="g">Một tiếng hát sâu lắng - một trái tim xinh đẹp rạng ngời</span>
-            <a class="yl mono" href="https://www.youtube.com/watch?v=GcgEqPx8I24" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/watch?v=GcgEqPx8I24</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-lehoa" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/lehoa.jpg?v=2" alt="Lệ Hoa" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Lệ Hoa</span>
-            <span class="c mono">5 bài</span>
-            <span class="g">Tiếng hát mộc mạc sâu lắng như tiếng lòng</span>
-            <a class="yl mono" href="https://www.youtube.com/@huongtrahuynhthi691" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@huongtrahuynhthi691</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-duehi" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/duehi.jpg?v=2" alt="Thường Duệ Hi" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Thường Duệ Hi</span>
-            <span class="c mono">1 bài</span>
-            <span class="g">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
-            <a class="yl mono" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener"><span class="lbl-full">youtube.com/@QuynhCafe</span><span class="lbl-short">Nghe trên YouTube</span></a>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-philjjet" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph"><img src="img/nguoi/philjjet.jpg?v=2" alt="Philjjet" loading="lazy"></span>
-          <span class="tx">
-            <span class="n">Philjjet</span>
-            <span class="c mono">chưa có bài</span>
-            <span class="g">Nốt nhạc chữa lành & Ánh nắng California</span>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-phuongmito" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph ph-empty">nháp<br>chờ ảnh</span>
-          <span class="tx">
-            <span class="n">Phượng Mito</span>
-            <span class="c mono">chưa có bài</span>
-            <span class="g">Người Bên Dòng Sự Kiện</span>
-          </span>
-        </div>
-        <div class="mate" data-go="dong-hanh-bai" data-to="m-minhhoa" role="link" tabindex="0">
-          <span class="pl pl-empty">— chưa có playlist —</span>
-          <span class="ph ph-empty">nháp<br>chờ ảnh</span>
-          <span class="tx">
-            <span class="n">Minh Hòa</span>
-            <span class="c mono">chưa có bài</span>
-            <span class="g">Giọng Đọc Minh Hòa</span>
-          </span>
-        </div>
-
-      </div>
-    </section>
-
+  </div>
+  <div class="sol-cred" id="sol-cred" aria-hidden="true">
+    <i></i>
+    <span>Cõi Lá Bay</span>
+    <span>Nhạc Vĩnh Hà</span>
+    <span>Lời Thuỵ Dương</span>
+    <span>mùa thu 2024</span>
   </div>
 </section>
 
@@ -5376,45 +5245,7 @@ var views = {};
     svg.innerHTML = defs + cross + g1 + g2;
   }
 
-  function homeWaves(svg){
-    var W = svg.clientWidth, H = svg.clientHeight;
-    if (!W || !H) return;
-    var mob = window.innerWidth <= 720;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var out = '<defs>' +
-      '<linearGradient id="hwV" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
-        '<stop offset="0.42" stop-color="#fff" stop-opacity=".55"/>' +
-        '<stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>' +
-      '<linearGradient id="hwH" x1="0" y1="0" x2="1" y2="0">' +
-        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
-        '<stop offset="0.10" stop-color="#fff" stop-opacity="1"/>' +
-        '<stop offset="0.90" stop-color="#fff" stop-opacity="1"/>' +
-        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-      '<mask id="hwMv"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwV)"/></mask>' +
-      '<mask id="hwMh"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#hwH)"/></mask>' +
-      '</defs><g mask="url(#hwMh)"><g mask="url(#hwMv)" fill="none" stroke="currentColor" stroke-linecap="round">';
-    var N = mob ? 7 : 8;
-    var len = mob ? 260 : 430;
-    for (var i = 0; i < N; i++){
-      var t = i / (N - 1);
-      var base = H * (0.90 - 0.74 * t);
-      var amp = (mob ? 5 : 7) + (mob ? 3 : 5) * t;
-      var ph = 0.45 * t;
-      var d = 'M-30 ' + base.toFixed(1);
-      for (var x = -30; x <= W + 30; x += 8){
-        d += ' L' + x.toFixed(1) + ' ' + (base + amp * Math.sin(x / len * 6.283 + ph)).toFixed(1);
-      }
-      out += '<path d="' + d + '" stroke-width="' + (0.55 + 0.25 * (1 - t)).toFixed(2) +
-             '" opacity="' + (0.55 + 0.25 * t).toFixed(2) + '"/>';
-    }
-    out += '</g></g>';
-    svg.innerHTML = out;
-  }
-
   function draw(){
-    var hw = document.getElementById('home-waves');
-    if (hw) homeWaves(hw);
     secs.forEach(function(sec){
       var r = sec.querySelector('.tp-rain'), w = sec.querySelector('.tp-waves');
       if (r) rain(r);
@@ -5505,6 +5336,13 @@ window.BTL_SONGS = [
 <script>
 (function(){
   function mk(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function coverEl(id){
+    var c = mk('div','tt-cover');
+    var im = document.createElement('img');
+    im.src = 'img/bia/' + id + '.png'; im.alt = ''; im.loading = 'lazy';
+    c.appendChild(im);
+    return c;
+  }
 
   var grid = document.getElementById('tt-grid');
   if (grid){
@@ -5515,8 +5353,7 @@ window.BTL_SONGS = [
       var n = sec ? sec.querySelectorAll('.tp-ptitle').length : 0;
       var card = document.createElement('button');
       card.type = 'button'; card.className = 'tt-card'; card.setAttribute('data-go', id);
-      var cover = mk('span','tt-cover'); cover.appendChild(mk('span','draft','nháp · chờ ảnh bìa'));
-      card.appendChild(cover);
+      card.appendChild(coverEl(id));
       card.appendChild(mk('span','tt-name', b.textContent.trim()));
       card.appendChild(mk('span','tt-meta', n + ' bài'));
       grid.appendChild(card);
@@ -5616,14 +5453,18 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
 
   var ttr = document.getElementById('tt-row');
   if (ttr){
+    var mkCover = function(id){
+      var c = el('div','tt-cover'), im = document.createElement('img');
+      im.src = 'img/bia/' + id + '.png'; im.alt = ''; im.loading = 'lazy';
+      c.appendChild(im); return c;
+    };
     var subs = Array.prototype.slice.call(document.querySelectorAll('#ngan-tho .sub[data-go^="tap-"]')).slice(0,3);
     subs.forEach(function(b){
       var id = b.getAttribute('data-go');
       var sec = document.getElementById(id);
       var card = el('button','tt-i'); card.type='button'; card.setAttribute('data-go', id);
-      card.appendChild(el('span','tt-cover'));
-      card.appendChild(el('span','tt-n', b.textContent.trim()));
-
+      card.setAttribute('aria-label', b.textContent.trim());
+      card.appendChild(mkCover(id));
       ttr.appendChild(card);
     });
   }
