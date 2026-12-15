@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Lòng Đã Cháy Khản Mùa Hoang · Bản thử sách lật</title>
   <link rel="stylesheet" href="../../fonts-ebg.css">
+  <link rel="stylesheet" href="../../fonts.css">
   <link rel="stylesheet" href="book.css">
   <script src="poems.js" defer></script>
   <script src="reader.js" defer></script>
@@ -24,7 +25,7 @@
       <div class="cover-copy">
         <p class="eyebrow">Tuệ Hương · Thơ tuyển tập</p>
         <h1><span>Lòng Đã Cháy</span> <span>Khản Mùa Hoang</span></h1>
-        <p>Năm bài và bốn trang mở chương để thử nhịp đọc.</p>
+        <p>Năm bài, ba trong năm vị trí tranh, để thử nhịp đọc.</p>
         <button class="primary" id="open-label" type="button">Mở quyển thơ <span aria-hidden="true">→</span></button>
       </div>
     </section>
@@ -32,7 +33,10 @@
       <div class="reader-head">
         <button type="button" class="quiet" id="close-book">‹ Về bìa</button>
         <p class="eyebrow book-name">Lòng Đã Cháy Khản Mùa Hoang</p>
-        <button type="button" class="quiet" id="spread" aria-pressed="false">Xem hai trang</button>
+        <div class="head-tools">
+          <button type="button" class="quiet" id="columns" aria-pressed="false">Hai cột</button>
+          <button type="button" class="quiet" id="spread" aria-pressed="false">Xem hai trang</button>
+        </div>
       </div>
       <div class="book" id="book" aria-label="Trang sách"></div>
       <nav class="controls" aria-label="Lật trang sách">
@@ -44,11 +48,33 @@
     </section>
     <details class="notes">
       <summary>Ghi chú bản thử</summary>
-      <p>Chỉ để thử cách đọc, chưa phải bản duyệt. Năm bài lấy nguyên chữ từ trang hiện tại. Không ghép hay sửa bài; bài dài được chia qua các trang ở cuối dòng, có đánh dấu phần tiếp theo. Bản chữ vẫn chờ đối chiếu với Word.</p>
-      <p>Bìa dùng lại. Trang thơ không có tranh. Bản thử để ô giữ chỗ ở bốn trang mở chương có mặt trong mẫu, chưa gắn tranh. Với cả tập, có thể đặt tranh ở cả chín đầu chương hoặc xen kẽ ở năm đầu chương. Số lượng và hình cụ thể vẫn chờ J chọn.</p>
+      <p>Chỉ để thử cách đọc, chưa phải bản duyệt. Năm bài lấy nguyên chữ từ trang hiện tại, không sửa một chữ nào. Chỗ ngắt khổ lấy từ bản thảo của J, vì dữ liệu trên trang chỉ có xuống dòng chứ không có khổ thơ.</p>
+      <p>Bài ngắn nằm gọn một trang. Bài dài chạy sang trang sau, và chỉ cắt ở chỗ hết khổ, không cắt giữa khổ. Cỡ chữ cố định, không thu nhỏ để nhồi cho vừa trang, nên các trang không đều nhau.</p>
+      <p>Nút “Hai cột” đổi cách dàn chữ trong trang để so hai cách đọc. Cỡ chữ giữ nguyên ở cả hai cách.</p>
+      <p>Ba phông chữ, ba việc: Cormorant Garamond cho tựa sách, tựa chương, tựa bài; EB Garamond cho thân bài; Roboto Mono cho nhãn nhỏ và số trang. Cả ba đều đã có sẵn trong site.</p>
+      <p>Năm tranh cho cả tập, không đặt ở mỗi đầu chương. Bản thử chỉ có năm bài nên ba vị trí rơi vào mẫu: tranh mở sách, một tranh giữa tập, một tranh về cuối. Hai vị trí còn lại nằm ngoài phần mẫu. Trang thơ không có tranh; ô tranh để trống, chờ J chọn hình.</p>
+      <p>Chân trang là bản đề nghị. Địa chỉ nhận thư còn để trống, chờ J xác nhận.</p>
       <p>Tiếng giấy chỉ bắt đầu sau khi bấm hoặc nhấn phím. Có thể tắt bằng nút trên đầu trang.</p>
     </details>
   </main>
+  <footer class="site-foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <p class="foot-name">Between The Lines</p>
+        <p class="foot-line">Thơ Tuệ Hương · tuyển tập</p>
+        <p class="foot-note">/ người viết lòng mình dưới trời viễn xứ /</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-label">Thư liên hệ</p>
+        <p class="foot-line"><span class="slot">chờ J xác nhận</span></p>
+      </div>
+      <nav class="foot-col" aria-label="Đọc tiếp">
+        <p class="foot-label">Đọc tiếp</p>
+        <p class="foot-line"><a href="../../">Trang chủ</a> · <a href="../../#ngan-tho">Ngăn Thơ</a></p>
+      </nav>
+    </div>
+    <p class="foot-meta">Bản thử · chưa phát hành · 2026</p>
+  </footer>
   <noscript><p class="notes">Cần bật JavaScript để lật trang bản thử.</p></noscript>
 </body>
 </html>
