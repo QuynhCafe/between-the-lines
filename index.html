@@ -634,13 +634,15 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .ldk-backbtn span,.ldk-fbtn span{border-bottom:.5px solid var(--line);padding-bottom:3px;white-space:nowrap}
 .ldk-backbtn span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
 .ldk-fbtn span{font-family:var(--serif);font-size:15px;letter-spacing:.01em}
-.ldk-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:8px;z-index:4;
-  display:flex;flex-direction:column;align-items:center;gap:3px}
+.ldk-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--paper);
+  border-top:.5px solid var(--line2);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px var(--gut) 12px}
 .ldk-footrow{display:flex;width:100%;max-width:720px;margin:0 auto;align-items:center;
   justify-content:space-between;gap:10px}
 .ldk-fbtn:disabled{opacity:.26;cursor:default}
 .ldk-fbtn:disabled span{border-bottom-color:var(--line2)}
-.ldk-hint{position:absolute;left:0;right:0;bottom:78px;z-index:4;margin:0;text-align:center;
+.ldk-hint{position:absolute;left:0;right:0;bottom:112px;z-index:4;margin:0;text-align:center;
   font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.02em;
   color:var(--sepia-2);opacity:0;transition:opacity .5s ease;pointer-events:none}
 .ldk-hint.on{opacity:1}
@@ -7256,6 +7258,7 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
       elChaps = document.getElementById('ldk-chaps'),
       elPageno = document.getElementById('ldk-pageno'),
       elHint = document.getElementById('ldk-hint'),
+      elFoot = document.querySelector('.ldk-foot'),
       elPrev = document.getElementById('ldk-prev'),
       elNext = document.getElementById('ldk-next'),
       elTitle = document.getElementById('ldk-title'),
@@ -7324,9 +7327,9 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
       /* dải chữ rơi nằm dưới khổ thơ, không đè lên chữ */
       var pr = elPoem.getBoundingClientRect();
       var lr = elRead.getBoundingClientRect();
-      var wH = elWaves.getBoundingClientRect().height || 160;
+      var fH = elFoot ? elFoot.getBoundingClientRect().height : 0;
       var top = Math.max(0, pr.bottom - lr.top + 16);
-      var room = Math.max(90, lr.height - top - wH - 48);
+      var room = Math.max(60, lr.height - top - fH - 20);
       elRain.style.top = top + 'px';
       elRain.style.height = room + 'px';
       if (window.__btlRain) window.__btlRain(elRain);
