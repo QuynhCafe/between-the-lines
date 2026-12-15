@@ -57,9 +57,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .shelf{display:block;width:max-content;font-family:var(--serif);font-weight:600;text-transform:uppercase;
   font-size:clamp(calc(19px * var(--ts)), calc(2.05vw * var(--ts)), calc(26px * var(--ts)));line-height:1.35;letter-spacing:.06em;color:var(--ink);
   padding-bottom:5px;position:relative;white-space:nowrap}
-.shelf::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
-  background:var(--moss);transition:width .62s cubic-bezier(.22,.6,.2,1)}
-.shelf:hover::after,.shelf:focus-visible::after{width:100%}
+.shelf::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--line2);transition:background-color .4s ease}
+.shelf:hover::after,.shelf:focus-visible::after{background:var(--moss)}
 .shelf+.shelf{margin-top:clamp(16px,3vh,30px)}
 
 /* ---------- companions ---------- */
@@ -537,7 +537,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     .tpm-crane{width:3.5px;height:3.5px}
   .tpm-horizon,.tpm-crane{display:none}
 }
-#home .home-inner{padding-bottom:clamp(90px,22vh,240px)}
+#home .home-inner{padding-bottom:clamp(64px,14vh,150px)}
 
 /* --- musician links + song lists (đợt 2) --- */
 .mf-links{margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
