@@ -788,11 +788,6 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <button class="shelf s6" data-go="tuong-tac">Góc Thương</button>
     </nav>
 
-    <section class="tuyentap" id="home-tuyen-tap">
-      <p class="hs-h">Thơ Tuyển Tập</p>
-      
-      <div class="tt-row" id="tt-row"></div>
-    </section>
 
   </div>
 </section>
@@ -7610,21 +7605,6 @@ window.BTL_AUDIO = {
     if (all) all.textContent = 'Xem tất cả ' + total + ' bài đã phổ thơ';
   }
 
-  var ttr = document.getElementById('tt-row');
-  if (ttr){
-    var mkCover = function(id){
-      var c = el('div','tt-cover'), im = document.createElement('img');
-      im.src = 'img/bia/' + id + '.png'; im.alt = ''; im.loading = 'lazy';
-      c.appendChild(im); return c;
-    };
-    (window.BTL_TAP || []).forEach(function(t){
-      var card = el('button','tt-i'); card.type='button'; card.setAttribute('data-go', t.id);
-      card.setAttribute('aria-label', t.n);
-      card.appendChild(mkCover(t.id));
-      card.appendChild(el('span','tt-row-n', t.n));
-      ttr.appendChild(card);
-    });
-  }
 })();
 </script>
 <script>
