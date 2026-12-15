@@ -691,6 +691,8 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   .ldk-fbtn span{font-size:calc(14px * var(--ts))}
   .ldk-footrow{gap:6px}
 }
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .9s ease}
+#dust.on{opacity:1}
 </style>
 </head>
 <body>
@@ -7491,6 +7493,67 @@ window.BTL_PLBIO = {"Nhạc Sĩ Đỗ Thanh Khang Phổ Thơ":{"head":"Ngọn h�
     if (e.key === 'ArrowLeft'){ hideHint(); showPage(idx - 1); }
     if (e.key === 'Escape') show('toc');
   });
+})();
+</script>
+
+<script>
+/* ---------- bụi sáng trong các tập thơ ---------- */
+(function(){
+  try{ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  var cv = document.createElement('canvas');
+  cv.id = 'dust'; cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var W = 0, H = 0, parts = [], raf = 0, lastOn = false;
+  var N = (window.innerWidth < 700) ? 30 : 54;
+  function size(){
+    W = cv.clientWidth || window.innerWidth;
+    H = cv.clientHeight || window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seed(){
+    parts = [];
+    for (var i = 0; i < N; i++){
+      parts.push({
+        x: Math.random() * W, y: Math.random() * H,
+        s: Math.random() < .6 ? 2 : 3,
+        a: .12 + Math.random() * .30,
+        vy: -(0.05 + Math.random() * 0.16),
+        vx: (Math.random() - 0.5) * 0.06,
+        ph: Math.random() * 6.283
+      });
+    }
+  }
+  function isTap(){
+    var v = document.querySelector('.view.on');
+    return !!(v && v.id && v.id.indexOf('tap-') === 0);
+  }
+  function frame(t){
+    raf = requestAnimationFrame(frame);
+    var on = isTap();
+    if (!on){ if (lastOn){ cv.classList.remove('on'); ctx.clearRect(0,0,W,H); lastOn = false; } return; }
+    if (!lastOn){ cv.classList.add('on'); lastOn = true; }
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#6E6A63';
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      p.y += p.vy; p.x += p.vx + Math.sin((t / 2600) + p.ph) * 0.06;
+      if (p.y < -4){ p.y = H + 4; p.x = Math.random() * W; }
+      if (p.x < -4) p.x = W + 4; else if (p.x > W + 4) p.x = -4;
+      ctx.globalAlpha = p.a;
+      ctx.fillRect(p.x, p.y, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  size(); seed();
+  window.addEventListener('resize', function(){ size(); seed(); }, { passive: true });
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ cancelAnimationFrame(raf); }
+    else { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  });
+  raf = requestAnimationFrame(frame);
 })();
 </script>
 </body>
