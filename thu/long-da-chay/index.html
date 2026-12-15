@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lòng Đã Cháy Khản Mùa Hoang · Bản thử sách lật</title>
+  <link rel="stylesheet" href="../../fonts-ebg.css">
+  <link rel="stylesheet" href="book.css">
+  <script src="poems.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <a href="../../" class="site-name">Between The Lines</a>
+    <span class="eyebrow edition">Bản thử sách lật</span>
+    <button class="quiet" id="sound" type="button" aria-pressed="true">Tiếng giấy: bật</button>
+  </header>
+  <main>
+    <section class="closed" id="closed" aria-label="Bìa sách">
+      <button id="open-book" class="cover" type="button" aria-label="Mở tập Lòng Đã Cháy Khản Mùa Hoang">
+        <img src="../../img/bia/tap-long-da.png" width="1200" height="960" alt="Bìa Lòng Đã Cháy Khản Mùa Hoang">
+      </button>
+      <div class="cover-copy">
+        <p class="eyebrow">Tuệ Hương · Thơ tuyển tập</p>
+        <h1><span>Lòng Đã Cháy</span> <span>Khản Mùa Hoang</span></h1>
+        <p>Năm bài và bốn trang mở chương để thử nhịp đọc.</p>
+        <button class="primary" id="open-label" type="button">Mở quyển thơ <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="reader" class="reader" aria-label="Quyển thơ đang mở" hidden>
+      <div class="reader-head">
+        <button type="button" class="quiet" id="close-book">‹ Về bìa</button>
+        <p class="eyebrow book-name">Lòng Đã Cháy Khản Mùa Hoang</p>
+        <button type="button" class="quiet" id="spread" aria-pressed="false">Xem hai trang</button>
+      </div>
+      <div class="book" id="book" aria-label="Trang sách"></div>
+      <nav class="controls" aria-label="Lật trang sách">
+        <button type="button" id="prev" class="turn-btn"><span aria-hidden="true">‹</span> Trang trước</button>
+        <span id="position" class="position" aria-live="polite"></span>
+        <button type="button" id="next" class="turn-btn"><span id="next-label">Trang sau</span> <span aria-hidden="true">›</span></button>
+      </nav>
+      <p class="tip">Có thể vuốt ngang hoặc dùng phím ← →.</p>
+    </section>
+    <details class="notes">
+      <summary>Ghi chú bản thử</summary>
+      <p>Chỉ để thử cách đọc, chưa phải bản duyệt. Năm bài lấy nguyên chữ từ trang hiện tại. Không ghép hay sửa bài; bài dài được chia qua các trang ở cuối dòng, có đánh dấu phần tiếp theo. Bản chữ vẫn chờ đối chiếu với Word.</p>
+      <p>Bìa dùng lại. Trang thơ không có tranh. Bản thử để ô giữ chỗ ở bốn trang mở chương có mặt trong mẫu, chưa gắn tranh. Với cả tập, có thể đặt tranh ở cả chín đầu chương hoặc xen kẽ ở năm đầu chương. Số lượng và hình cụ thể vẫn chờ J chọn.</p>
+      <p>Tiếng giấy chỉ bắt đầu sau khi bấm hoặc nhấn phím. Có thể tắt bằng nút trên đầu trang.</p>
+    </details>
+  </main>
+  <noscript><p class="notes">Cần bật JavaScript để lật trang bản thử.</p></noscript>
+</body>
+</html>
