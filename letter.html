@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="fonts.css?v=cg1">
 <style>
 :root{
+  --ts:1.1;
   --paper:#F2EEE3; --ink:#181818; --ink-2:#212121;
   --sepia:#4A4640; --sepia-2:#6E6A63; --moss:#635F3A;
   --line:rgba(24,24,24,.5); --line2:rgba(24,24,24,.24);
@@ -19,10 +20,10 @@
 html,body{margin:0;padding:0}
 body{
   background:var(--paper);
-  color:var(--ink-2);font-family:var(--serif);font-size:16px;line-height:1.7;
+  color:var(--ink-2);font-family:var(--serif);font-size:calc(16px * var(--ts));line-height:1.7;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-.mono{font-family:var(--mono);font-size:9.5px;line-height:1.9;letter-spacing:.22em;
+.mono{font-family:var(--mono);font-size:max(11px, calc(9.5px * var(--ts)));line-height:1.9;letter-spacing:.22em;
   text-transform:uppercase;color:var(--sepia-2);margin:0}
 .letter{max-width:1320px;margin:0;padding:clamp(34px,7vh,84px) var(--gut) clamp(30px,5vh,58px);
   display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:clamp(22px,3vw,46px);
@@ -31,9 +32,9 @@ body{
 .letter.open{opacity:1;transform:none}
 .col-text{min-width:0;max-width:86ch;margin-left:0;margin-right:0}
 .letter-mast{position:relative;text-align:right;margin:0 0 clamp(26px,4.5vh,44px)}
-.letter-mast h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.12;
+.letter-mast h1{font-family:var(--serif);font-weight:400;font-size:clamp(calc(30px * var(--ts)), calc(3.2vw * var(--ts)), calc(42px * var(--ts)));line-height:1.12;
   letter-spacing:.005em;color:var(--ink);margin:0}
-.letter-mast p{font-family:var(--serif);font-size:clamp(15px,1.35vw,18px);line-height:1.3;color:var(--ink);
+.letter-mast p{font-family:var(--serif);font-size:clamp(calc(15px * var(--ts)), calc(1.35vw * var(--ts)), calc(18px * var(--ts)));line-height:1.3;color:var(--ink);
   margin:.32em 0 0;letter-spacing:.012em}
 .col-img{min-width:0;margin:0;align-self:center}
 .col-img img{display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:.99;
@@ -44,39 +45,42 @@ body{
   -webkit-mask-composite:source-in;mask-composite:intersect}
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(46px,6vw,86px);line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
+  font-size:clamp(calc(46px * var(--ts)), calc(6vw * var(--ts)), calc(86px * var(--ts)));line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
 .asm-body{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;
   pointer-events:none;z-index:6}
 .asm-body span{position:absolute;white-space:pre;will-change:transform,opacity;
   transition:transform .78s cubic-bezier(.16,.84,.24,1),opacity .45s ease}
 .body-slot{min-height:clamp(80px,12vh,150px);display:flex;align-items:flex-start}
-.body-slot .mono{font-size:8.5px;letter-spacing:.18em;color:rgba(110,106,99,.55)}
+.body-slot .mono{font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.18em;color:rgba(110,106,99,.55)}
 .inf{width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .1em;fill:none;stroke:currentColor;
   stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .sign{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;font-weight:300;
-  font-size:clamp(17px,1.45vw,20px);color:var(--ink);margin:clamp(34px,6vh,64px) 0 0;letter-spacing:.1em}
-.jhead{font-family:var(--mono);font-size:8.5px;line-height:1.9;letter-spacing:.18em;text-transform:uppercase;
+  font-size:clamp(calc(17px * var(--ts)), calc(1.45vw * var(--ts)), calc(20px * var(--ts)));color:var(--ink);margin:clamp(34px,6vh,64px) 0 0;letter-spacing:.1em}
+.jhead{font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));line-height:1.9;letter-spacing:.18em;text-transform:uppercase;
   color:var(--sepia-2);margin:0 0 clamp(24px,3.6vh,36px)}
-.jtext{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.74;color:var(--sepia);
+.jtext{font-family:var(--serif);font-size:clamp(calc(18px * var(--ts)), calc(1.6vw * var(--ts)), calc(21px * var(--ts)));line-height:1.74;color:var(--sepia);
   margin:0 0 clamp(18px,2.8vh,28px);max-width:74ch}
 .jtext em{font-style:italic}
 .jtext strong{font-weight:600;font-style:normal;white-space:nowrap}
-.jquote{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.7;color:var(--sepia);
+.jquote{font-family:var(--serif);font-style:italic;font-size:clamp(calc(18px * var(--ts)), calc(1.6vw * var(--ts)), calc(21px * var(--ts)));line-height:1.7;color:var(--sepia);
   text-align:center;max-width:68ch;margin:clamp(26px,4vh,40px) auto;padding:clamp(18px,2.6vh,26px) clamp(18px,2.4vw,30px);
   background:rgba(99,95,58,.07)}
-.jsign{font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.15vw,16px);line-height:1.62;
+.jsign{font-family:var(--serif);font-style:italic;font-size:clamp(calc(14px * var(--ts)), calc(1.15vw * var(--ts)), calc(16px * var(--ts)));line-height:1.62;
   color:rgba(110,106,99,.8);margin:clamp(30px,5vh,54px) 0 0;letter-spacing:.01em}
-@media (max-width:720px){.jtext,.jquote{font-size:18px}}
+.sig-line{font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(calc(15px * var(--ts)), calc(1.35vw * var(--ts)), calc(18px * var(--ts)));line-height:1.6;letter-spacing:.01em;
+  color:rgba(74,70,64,.66);text-align:center;margin:clamp(38px,8vh,72px) 0 0}
+@media (max-width:720px){.jtext,.jquote{font-size:calc(18px * var(--ts))}}
 .rule{height:0;border:0;border-top:1px dotted var(--line2);margin:clamp(18px,2.6vh,30px) 0 clamp(20px,3.4vh,34px)}
-.loi-ngo{font-style:italic;font-size:clamp(18px,1.55vw,21px);line-height:1.72;color:var(--sepia);
+.loi-ngo{font-style:italic;font-size:clamp(calc(18px * var(--ts)), calc(1.55vw * var(--ts)), calc(21px * var(--ts)));line-height:1.72;color:var(--sepia);
   margin:0;max-width:74ch}
 @media (max-width:720px){
   .letter{display:block;padding-top:26px}
   .col-img{width:88%;margin:0 auto clamp(26px,4vh,36px)}
   .letter-mast{margin-bottom:clamp(28px,5vh,44px)}
   .col-text{max-width:none}
-  .dearest{font-size:46px}
-  .loi-ngo{font-size:18px}
+  .dearest{font-size:calc(46px * var(--ts))}
+  .loi-ngo{font-size:calc(18px * var(--ts))}
 }
 </style>
 </head>
@@ -94,7 +98,8 @@ body{
     <h1>Giữa Những Dòng</h1>
     <p>Between The Lines</p>
   </header>
-  <p class="jtext">Dẫu trên hành trình nào, vẫn thương chúc tách trà trên tay người luôn giữ được hơi ấm, thân - tâm người bình an, luôn gặp được những khoảng lặng để trái tim nở hoa và đôi môi nở nụ cười rực rỡ chan hoà.</p>
+  <p class="jtext">Dẫu đang đi trên hành trình nào, vẫn thương chúc tách trà trên tay người luôn ấm, thân tâm bình an, có đủ những khoảng lặng để trái tim nở hoa, và đôi môi luôn nở nụ cười thương, rực rỡ chan hòa.</p>
+  <p class="sig-line">/ người viết lòng mình dưới trời viễn xứ /</p>
   <p class="jsign">Biển Đảo, Bali<br>Mùa mưa. Tháng 12. 2026</p>
   </div>
   </div>
@@ -212,8 +217,20 @@ body{
     setTimeout(function(){
       if (layer.parentNode) layer.parentNode.removeChild(layer);
       blocks.forEach(function(b){ b.style.opacity = ''; });
+      purge();
     }, CLEAN_MS);
   }
+
+  /* dọn dẹp chắc chắn: không để lớp tụ chữ hoặc opacity 0 sót lại */
+  function purge(){
+    var stale = document.querySelectorAll('.asm-body');
+    for (var i = 0; i < stale.length; i++) if (stale[i].parentNode) stale[i].parentNode.removeChild(stale[i]);
+    Array.prototype.forEach.call(body.children, function(b){ if (b.style.opacity) b.style.opacity = ''; });
+  }
+  purge();
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) purge(); });
+  window.addEventListener('pagehide', purge);
+  setTimeout(purge, 3000);
 
   letter.classList.add('open');
   if (reduce) return;
