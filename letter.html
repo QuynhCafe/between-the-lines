@@ -13,7 +13,7 @@
   --weave:overlay;
   --serif:"Cormorant Garamond",Georgia,serif;
   --mono:"Roboto Mono","Liberation Mono",ui-monospace,"Courier New",monospace;
-  --gut:clamp(26px,9vw,150px);
+  --gut:clamp(20px,7vw,110px);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -25,13 +25,12 @@ body{
 .mono{font-family:var(--mono);font-size:9.5px;line-height:1.9;letter-spacing:.22em;
   text-transform:uppercase;color:var(--sepia-2);margin:0}
 .letter{max-width:1320px;margin:0;padding:clamp(34px,7vh,84px) var(--gut) clamp(30px,5vh,58px);
-  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:clamp(24px,3.2vw,52px);
+  display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:clamp(22px,3vw,46px);
   align-items:start;
   opacity:0;transform:translateY(10px) scale(.995);transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,.6,.2,1)}
 .letter.open{opacity:1;transform:none}
-.col-text{min-width:0;max-width:76ch;margin-left:0;margin-right:0}
-.letter-mast{position:relative;text-align:center;margin:0 0 clamp(40px,7vh,76px)}
-.letter-mast h1,.letter-mast p{opacity:0}
+.col-text{min-width:0;max-width:86ch;margin-left:0;margin-right:0}
+.letter-mast{position:relative;text-align:right;margin:0 0 clamp(26px,4.5vh,44px)}
 .letter-mast h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.12;
   letter-spacing:.005em;color:var(--ink);margin:0}
 .letter-mast p{font-family:var(--serif);font-size:clamp(15px,1.35vw,18px);line-height:1.3;color:var(--ink);
@@ -46,10 +45,10 @@ body{
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(46px,6vw,86px);line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
-.asm{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
-.asm span{position:absolute;font-family:var(--serif);font-style:italic;font-weight:400;
-  color:var(--ink);white-space:pre;will-change:transform,opacity;
-  transition:transform 2.1s cubic-bezier(.16,.84,.24,1),opacity .7s ease}
+.asm-body{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;
+  pointer-events:none;z-index:6}
+.asm-body span{position:absolute;white-space:pre;will-change:transform,opacity;
+  transition:transform .78s cubic-bezier(.16,.84,.24,1),opacity .45s ease}
 .body-slot{min-height:clamp(80px,12vh,150px);display:flex;align-items:flex-start}
 .body-slot .mono{font-size:8.5px;letter-spacing:.18em;color:rgba(110,106,99,.55)}
 .inf{width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .1em;fill:none;stroke:currentColor;
@@ -59,18 +58,18 @@ body{
 .jhead{font-family:var(--mono);font-size:8.5px;line-height:1.9;letter-spacing:.18em;text-transform:uppercase;
   color:var(--sepia-2);margin:0 0 clamp(24px,3.6vh,36px)}
 .jtext{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.74;color:var(--sepia);
-  margin:0 0 clamp(18px,2.8vh,28px);max-width:62ch}
+  margin:0 0 clamp(18px,2.8vh,28px);max-width:74ch}
 .jtext em{font-style:italic}
-.jtext strong{font-weight:600;font-style:normal}
+.jtext strong{font-weight:600;font-style:normal;white-space:nowrap}
 .jquote{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.7;color:var(--sepia);
-  text-align:center;max-width:60ch;margin:clamp(26px,4vh,40px) auto;padding:clamp(18px,2.6vh,26px) clamp(18px,2.4vw,30px);
+  text-align:center;max-width:68ch;margin:clamp(26px,4vh,40px) auto;padding:clamp(18px,2.6vh,26px) clamp(18px,2.4vw,30px);
   background:rgba(99,95,58,.07)}
 .jsign{font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.15vw,16px);line-height:1.62;
   color:rgba(110,106,99,.8);margin:clamp(30px,5vh,54px) 0 0;letter-spacing:.01em}
 @media (max-width:720px){.jtext,.jquote{font-size:18px}}
 .rule{height:0;border:0;border-top:1px dotted var(--line2);margin:clamp(18px,2.6vh,30px) 0 clamp(20px,3.4vh,34px)}
 .loi-ngo{font-style:italic;font-size:clamp(18px,1.55vw,21px);line-height:1.72;color:var(--sepia);
-  margin:0;max-width:62ch}
+  margin:0;max-width:74ch}
 @media (max-width:720px){
   .letter{display:block;padding-top:26px}
   .col-img{width:88%;margin:0 auto clamp(26px,4vh,36px)}
@@ -85,16 +84,16 @@ body{
 <main class="letter" id="letter">
   <aside class="col-img"><img src="img/j.jpg" alt="Chân dung người viết" width="864" height="1152"></aside>
   <div class="col-text">
-  <header class="letter-mast">
-    <h1>Giữa Những Dòng</h1>
-    <p>Between The Lines</p>
-  </header>
   <div class="dearest-wrap" id="wrap"><h1 class="dearest" id="dearest">Dearest,</h1></div>
   <div class="jbody">
   <p class="jhead">Cảm ơn người đã mở thư!</p>
   <p class="jtext">Vốn dĩ, Jammy Nguyễn - J. Chim Gõ Kiến - Thuỵ Dương  - Tuệ Hương - Minh Đan…  Dù là vệt mực nào, cũng đều là tôi - một phiến thơ độc hành, một người viết lại lòng mình dưới trời viễn xứ. Và, một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui và trân trọng vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ còn tiếng lá thở bên nhịp trôi thong thả của thời gian.</p>
   <p class="jtext"><em>Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống từng nét chữ ngổn ngang. Nơi đây, thật gần gũi… <strong>Giữa Những Dòng</strong>… riêng mang.</em></p>
   <p class="jquote">"Và ta đi, những bước chân mộng mị. Mang trái tim thương đời si luỵ, như phận phàm trần, sống - còn vẫn phải đi. "</p>
+  <header class="letter-mast">
+    <h1>Giữa Những Dòng</h1>
+    <p>Between The Lines</p>
+  </header>
   <p class="jtext">Dẫu trên hành trình nào, vẫn thương chúc tách trà trên tay người luôn giữ được hơi ấm, thân - tâm người bình an, luôn gặp được những khoảng lặng để trái tim nở hoa và đôi môi nở nụ cười rực rỡ chan hoà.</p>
   <p class="jsign">Biển Đảo, Bali<br>Mùa mưa. Tháng 12. 2026</p>
   </div>
@@ -103,83 +102,13 @@ body{
 <script>
 (function(){
   var letter = document.getElementById('letter');
-  var wrap = document.getElementById('wrap');
-  var h = document.getElementById('dearest');
-  var mast = document.querySelector('.letter-mast');
-  var mh = mast.querySelector('h1'), mp = mast.querySelector('p');
+  var body = document.querySelector('.jbody');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CLEAN_MS = 1150;
 
-  function assemble(el, host, base){
-    var node = el.firstChild, text = el.textContent;
-    if (!node) return 0;
-    var wr = host.getBoundingClientRect();
-    var cs = getComputedStyle(el);
-    var layer = document.createElement('div');
-    layer.className = 'asm';
-    host.appendChild(layer);
-    var spans = [], i;
-    for (i = 0; i < text.length; i++){
-      var rg = document.createRange();
-      rg.setStart(node, i); rg.setEnd(node, i + 1);
-      var rc = rg.getBoundingClientRect();
-      if (!rc.width) continue;
-      var sp = document.createElement('span');
-      sp.textContent = text[i];
-      sp.style.fontSize = cs.fontSize;
-      sp.style.left = (rc.left - wr.left) + 'px';
-      sp.style.top = (rc.top - wr.top) + 'px';
-      layer.appendChild(sp);
-      spans.push(sp);
-    }
-    spans.forEach(function(sp){
-      var ang = (Math.random() * 34 - 17);
-      var dx = (Math.random() * 260 - 130);
-      var dy = (Math.random() * 150 - 75);
-      sp.style.opacity = '0';
-      sp.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
-    });
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        spans.forEach(function(sp, k){
-          var d = base + 0.13 * k;
-          sp.style.transitionDelay = d.toFixed(2) + 's, ' + (d - 0.1).toFixed(2) + 's';
-          sp.style.opacity = '1';
-          sp.style.transform = 'translate(0,0) rotate(0deg)';
-        });
-      });
-    });
-    var done = (base + 0.13 * spans.length) * 1000 + 900;
-    setTimeout(function(){
-      el.style.opacity = '1';
-      if (layer.parentNode) layer.parentNode.removeChild(layer);
-    }, done);
-    return done;
-  }
-
-  function open(){
-    letter.classList.add('open');
-    if (reduce){
-      mh.style.opacity = '1'; mp.style.opacity = '1'; h.style.opacity = '1';
-      return;
-    }
-    setTimeout(function(){
-      assemble(mh, mast, 0.10);
-      setTimeout(function(){ assemble(mp, mast, 0.10); }, 420);
-      setTimeout(function(){ assemble(h, wrap, 0.10); }, 900);
-    }, 200);
-  }
-  /* the letters are measured from their own layout, so the faces must be in
-     place first: font-display:block keeps the fallback metrics live for a
-     moment, and a measurement taken then strands the last letter on a
-     second line. load the faces, wait for the font set, then let layout
-     settle for two frames before measuring. */
   function whenFontsReady(cb){
-    if (!document.fonts || !document.fonts.load){ setTimeout(cb, 240); return; }
-    var faces = [
-      '400 42px "Cormorant Garamond"',
-      'italic 400 42px "Cormorant Garamond"',
-      '300 20px "Helvetica Neue"'
-    ];
+    if (!document.fonts || !document.fonts.load){ setTimeout(cb, 150); return; }
+    var faces = ['400 42px "Cormorant Garamond"', 'italic 400 42px "Cormorant Garamond"'];
     var loads = faces.map(function(f){
       try { return document.fonts.load(f).catch(function(){}); }
       catch (e){ return Promise.resolve(); }
@@ -187,12 +116,118 @@ body{
     Promise.all(loads).then(function(){ return document.fonts.ready; })
       .then(function(){
         requestAnimationFrame(function(){
-          requestAnimationFrame(function(){ setTimeout(cb, 60); });
+          requestAnimationFrame(function(){ setTimeout(cb, 40); });
         });
       })
-      .catch(function(){ setTimeout(cb, 240); });
+      .catch(function(){ setTimeout(cb, 150); });
   }
-  whenFontsReady(open);
+
+  function copyFont(sp, el){
+    var cs = getComputedStyle(el);
+    sp.style.fontFamily = cs.fontFamily;
+    sp.style.fontSize = cs.fontSize;
+    sp.style.fontStyle = cs.fontStyle;
+    sp.style.fontWeight = cs.fontWeight;
+    sp.style.letterSpacing = cs.letterSpacing;
+    sp.style.lineHeight = cs.lineHeight;
+    sp.style.color = cs.color;
+  }
+
+  function firstRect(rg){
+    var rs = rg.getClientRects(), i;
+    for (i = 0; i < rs.length; i++){ if (rs[i].width > 0.5) return rs[i]; }
+    return null;
+  }
+
+  function assembleBody(){
+    var layer = document.createElement('div');
+    var words = [], wi = 0, blocks = [], measured = [];
+
+    /* pass 1: measure every character before touching the DOM, so the page
+       is laid out once instead of once per letter */
+    Array.prototype.forEach.call(body.children, function(block){
+      if (block.closest && block.closest('.letter-mast')) return;
+      if (block.tagName === 'HR' || block.tagName === 'SCRIPT') return;
+      var jobs = [], walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), node;
+      while ((node = walker.nextNode())){
+        var text = node.nodeValue, re = /\S+/g, m;
+        while ((m = re.exec(text))) jobs.push({node: node, start: m.index, end: m.index + m[0].length, text: m[0]});
+      }
+      if (!jobs.length) return;
+      blocks.push(block);
+      jobs.forEach(function(j){
+        var w = {chars: [], i: wi++}, k, rg, rc;
+        for (k = j.start; k < j.end; k++){
+          rg = document.createRange();
+          rg.setStart(j.node, k); rg.setEnd(j.node, k + 1);
+          rc = firstRect(rg);
+          if (!rc) continue;
+          w.chars.push({ch: j.text.charAt(k - j.start), left: rc.left, top: rc.top, el: j.node.parentNode});
+        }
+        if (w.chars.length) words.push(w);
+      });
+    });
+
+    /* pass 2: build the layer */
+    layer.className = 'asm-body';
+    words.forEach(function(w){
+      w.spans = w.chars.map(function(c){
+        var sp = document.createElement('span');
+        sp.textContent = c.ch;
+        copyFont(sp, c.el);
+        sp.style.left = c.left.toFixed(2) + 'px';
+        sp.style.top = c.top.toFixed(2) + 'px';
+        layer.appendChild(sp);
+        return sp;
+      });
+    });
+    document.body.appendChild(layer);
+
+    if (!words.length){ if (layer.parentNode) layer.parentNode.removeChild(layer); return; }
+
+    words.forEach(function(w){
+      var ang = (Math.random() * 26 - 13),
+          dx = (Math.random() * 60 - 30),
+          dy = (Math.random() * 70 - 20);
+      w.spans.forEach(function(sp){
+        sp.style.opacity = '0';
+        sp.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
+      });
+    });
+    blocks.forEach(function(b){ b.style.opacity = '0'; });
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        words.forEach(function(w){
+          var d = Math.min(0.24, 0.04 + w.i * 0.0030);
+          w.spans.forEach(function(sp){
+            sp.style.transitionDelay = d.toFixed(2) + 's, ' + d.toFixed(2) + 's';
+            sp.style.opacity = '1';
+            sp.style.transform = 'none';
+          });
+        });
+      });
+    });
+
+    setTimeout(function(){
+      if (layer.parentNode) layer.parentNode.removeChild(layer);
+      blocks.forEach(function(b){ b.style.opacity = ''; });
+    }, CLEAN_MS);
+  }
+
+  letter.classList.add('open');
+  if (reduce) return;
+
+  function boot(){
+    var started = false;
+    function go(){ if (started) return; started = true; assembleBody(); }
+    var t = setTimeout(go, 260);
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){ clearTimeout(t); go(); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
