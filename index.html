@@ -408,7 +408,16 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .tp-rule.dot{width:64px;border-top:1px dotted var(--line)}
 .tp-rule.solid{width:74px;border-top:1px solid var(--line);margin-top:26px}
 .note{font-style:italic;color:var(--sepia-2);font-size:clamp(calc(14px * var(--ts)), calc(1.2vw * var(--ts)), calc(16px * var(--ts)));line-height:1.6;margin:.5em 0 0}
-.sub-note{margin:.45em 0 0 0;padding-left:0}
+.sub-row{display:flex;align-items:baseline;gap:.85em;flex-wrap:wrap}
+.sub-row .sub-note{margin:0}
+.kho-list{display:block;padding-top:6px}
+.kho-item{display:block;width:100%;text-align:left;padding:11px 0;border-bottom:.5px solid var(--line2);
+  font-family:var(--serif);font-size:clamp(calc(16px * var(--ts)), calc(1.5vw * var(--ts)), calc(19px * var(--ts)));
+  line-height:1.5;color:var(--ink)}
+.kho-item:hover{color:var(--moss)}
+.kho-item .l{display:block;font-family:var(--mono);font-size:max(11px, calc(9px * var(--ts)));letter-spacing:.16em;
+  text-transform:uppercase;color:var(--sepia-2);margin-top:5px}
+#tat-ca-bai-tho .tp-list{max-width:min(100%,44em)}
 .lede.note{margin:.7em 0 1.6em}
 .tp-caps{display:block;font-family:var(--mono);font-size:max(11px, calc(9px * var(--ts)));line-height:2.05;letter-spacing:.2em;
   text-transform:uppercase;color:var(--sepia-2);margin:13px 0 0;max-width:250px}
@@ -1004,50 +1013,26 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   <div class="sec-inner">
     <button class="back mono" data-go="home">‹ Trang chủ</button>
     <h2>Ngăn Thơ</h2>
-    <p class="lede note">/ những bài thơ bên dòng năm tháng /</p>
     <ul class="subs">
       <li>
-        <button class="sub" aria-expanded="false">Viết Khi Lòng Còn Nóng</button>
-        <p class="note sub-note">/ bài thơ mới mỗi ngày /</p>
+        <div class="sub-row">
+          <button class="sub" aria-expanded="false">Viết Khi Lòng Còn Nóng</button>
+          <span class="note sub-note">/ bài thơ mới mỗi ngày /</span>
+        </div>
         <div class="panel"><div></div></div>
       </li>
       <li>
-        <button class="sub" data-go="tat-ca-bai-tho">Tuyển Tập Thơ</button>
+        <div class="sub-row">
+          <button class="sub" aria-expanded="false">Kho Thơ</button>
+          <span class="note sub-note">/ những bài thơ bên dòng năm tháng /</span>
+        </div>
+        <div class="panel"><div class="kho-list" id="kho-list"></div></div>
       </li>
       <li>
-        <button class="sub" data-go="tap-long-da">Lòng Đã Cháy Khản Mùa Hoang</button>
+        <div class="sub-row">
+          <button class="sub" data-go="tat-ca-bai-tho">Tất Cả</button>
+        </div>
       </li>
-      <li>
-        <button class="sub" data-go="tap-mau-muon">Màu Muôn Trùng Đã Hoá Không</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-tram-nam">Trăm Năm Lòng Ta Trên Đất Lạ</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-vinh-cuu">Vĩnh Cữu</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-buoc-qua">Bước Qua Trăm Năm</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-binh-yen">Bình Yên Rất Lạ</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-vun-sang">Vụn Sáng Cuộc Chiều Rơi</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-mua-ngang">Mưa Ngang Dòng Phố</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-nang-mat">Nắng Mật</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-xuan-lac">Xuân Lạc</button>
-      </li>
-      <li>
-        <button class="sub" data-go="tap-khong-ten">Tập Không Tên</button>
-      </li>
-
     </ul>
   </div>
   <div class="band" aria-hidden="true"></div>
@@ -6212,6 +6197,37 @@ var views = {};
     });
   }
 
+  function fillPoemLists(){
+    var esc2 = esc;
+    var kho = document.getElementById('kho-list');
+    if (kho && !kho.childNodes.length){
+      Object.keys(TAPS).forEach(function(k){
+        TAPS[k].poems.forEach(function(p, i){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'kho-item';
+          b.setAttribute('data-tap', k); b.setAttribute('data-i', i);
+          b.innerHTML = '<span class="t">' + esc2(p.t) + '</span><span class="l">' + esc2(TAPS[k].name) + '</span>';
+          kho.appendChild(b);
+        });
+      });
+    }
+  }
+  var allBuilt = false;
+  function buildAllPoems(){
+    if (allBuilt) return; allBuilt = true;
+    var list = document.querySelector('#tat-ca-bai-tho .tp-list');
+    if (!list) return;
+    list.innerHTML = '';
+    Object.keys(TAPS).forEach(function(k){
+      TAPS[k].poems.forEach(function(p, i){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'tp-item';
+        b.setAttribute('data-tap', k); b.setAttribute('data-i', i);
+        b.innerHTML = '<span class="t">' + esc(p.t) + '</span><span class="l">' + esc(TAPS[k].name) + '</span>';
+        list.appendChild(b);
+      });
+    });
+  }
   function rebuildToc(){
     tocList.innerHTML = '';
     POEMS.forEach(function(p, i){
@@ -6465,6 +6481,7 @@ var views = {};
     var t = e.target.closest('[data-go]');
     if (t){
       var go = t.getAttribute('data-go');
+      if (go === 'tat-ca-bai-tho' && typeof buildAllPoems === 'function') buildAllPoems();
       show(go === 'home' ? 'home' : (titles[go] ? 'soon' : go));
       var to = t.getAttribute('data-to') || t.getAttribute('data-scroll');
       if (go === 'dong-hanh-bai' && to && to.indexOf('m-') === 0) openMate(to);
@@ -6479,7 +6496,7 @@ var views = {};
     }
     var s = e.target.closest('.sub');
     if (s && s.hasAttribute('aria-expanded')){
-      var li = s.parentNode, isOpen = s.getAttribute('aria-expanded') === 'true';
+      var li = s.closest('li') || s.parentNode, isOpen = s.getAttribute('aria-expanded') === 'true';
       s.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
       li.classList.toggle('open', !isOpen);
     }
@@ -6524,6 +6541,7 @@ var views = {};
 
   buildTaps();
   rebuildToc();
+  fillPoemLists();
 
   document.addEventListener('click', function(e){
     var el = e.target.closest ? e.target.closest('[data-tap]') : null;
