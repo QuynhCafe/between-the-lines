@@ -11,6 +11,7 @@
   --ts:1.1;
   --paper:#F6F3EB; --ink:#181818; --ink-2:#212121;
   --sepia:#4A4640; --sepia-2:#6E6A63; --moss:#635F3A;
+  --cue-fs:clamp(calc(15px * var(--ts)), calc(1.3vw * var(--ts)), calc(17px * var(--ts)));
   --line:rgba(24,24,24,.5); --line2:rgba(24,24,24,.24); --wavec:rgba(24,24,24,.45);
   --pill-moss:#E2E6D5; --pill-cin:#F0DFCE;
   --weave:overlay;
@@ -63,11 +64,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 
 /* ---------- companions ---------- */
 .mast{min-height:62vh}
-.hero-cue{display:inline-block;margin-top:2.6em;font-size:max(11px, calc(10.5px * var(--ts)));letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:.5px solid var(--line2);padding-bottom:4px}
+.hero-cue{display:inline-flex;align-items:center;gap:.5em;margin-top:2.6em;font-size:max(11px, calc(10.5px * var(--ts)));letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:.5px solid var(--line2);padding-bottom:4px}
 .hero-cue:hover{color:var(--ink);border-bottom-color:var(--line)}
 .hero-cue:visited{color:var(--ink)}
 .hero-cue:focus-visible{outline:2px solid var(--line);outline-offset:3px}
-.hero-cue svg{display:inline-block;width:.95em;height:.76em;margin:0 .52em 0 0;vertical-align:-.02em;overflow:visible}
+.hero-cue svg{display:block;width:1em;height:1em;margin:0;overflow:visible}
 .mate .pl-empty{color:rgba(110,106,99,.55);font-style:italic;letter-spacing:.08em;cursor:default}
 
 /* ---------- companions: full articles ---------- */
@@ -615,17 +616,18 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   font-size:clamp(calc(17px * var(--ts)), calc(1.55vw * var(--ts)), calc(21px * var(--ts)));line-height:1.5;letter-spacing:0;text-transform:none;
   color:var(--sepia);margin:0;max-width:20em}
 .mast .hero-cue{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:4.6em;
-  font-family:var(--serif);font-size:clamp(calc(15px * var(--ts)), calc(1.3vw * var(--ts)), calc(17px * var(--ts)));letter-spacing:.01em;text-transform:none}
+  font-family:var(--serif);font-size:var(--cue-fs);letter-spacing:.01em;text-transform:none}
 .sol-stack{position:static;right:auto;top:auto;display:block;align-items:flex-start;
   grid-column:1;grid-row:1;align-self:start;justify-self:start;margin-top:9.4em}
 .sol-cred{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;
-  gap:.42em;text-align:left;margin:13px 0 0;max-width:34em;
+  gap:.42em;text-align:left;margin:13px 0 0;padding-left:calc(1.5 * var(--cue-fs));max-width:34em;
   font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.12em;text-transform:uppercase;
   color:var(--sepia-2);opacity:.82;pointer-events:none}
 .sol{border:0;background:none;height:auto;padding:0;font-weight:400;border-radius:0;font-family:var(--serif);
-  font-size:clamp(calc(15px * var(--ts)), calc(1.3vw * var(--ts)), calc(17px * var(--ts)));letter-spacing:.01em;text-transform:none;color:var(--ink);
+  font-size:var(--cue-fs);letter-spacing:.01em;text-transform:none;color:var(--ink);
   border-bottom:.5px solid var(--line2);padding-bottom:3px;cursor:pointer;white-space:nowrap;width:max-content}
-.sol svg{display:inline-block;width:.8em;height:1.04em;margin:0 .46em 0 0;vertical-align:-.1em;overflow:visible}
+.sol{display:inline-flex;align-items:center;gap:.5em}
+.sol svg{display:block;width:1em;height:1em;margin:0;overflow:visible}
 .sol.mono,.sol{font-family:var(--serif)!important}
 @media (max-width:760px){
   .mast{display:block;min-height:0;min-height:calc(100vh - 16vh);min-height:calc(100svh - 16vh)}
@@ -1200,7 +1202,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
         <button class="pl-card-open" type="button" data-go="tpn-duehi">
           <span class="pl-card-photo"><img src="img/nguoi/duehi.jpg" alt="Thường Duệ Hi Kết Hợp Cùng Công Nghệ AI" loading="lazy"></span>
           <span class="pl-card-name">Thường Duệ Hi</span>
-          <span class="pl-card-role">TIẾNG HÁT &amp; AI</span>
+          <span class="pl-card-role">SÁNG TÁC &amp; AI</span>
           <span class="pl-card-lead">Một tâm hồn đồng điệu - một trái tim đa cảm dịu dàng</span>
         </button>
         <div class="pl-card-links"><a class="s4-a" href="https://www.youtube.com/playlist?list=PLOdfxsnOnRsg" target="_blank" rel="noopener">playlist</a><a class="s4-a" href="https://www.youtube.com/@QuynhCafe" target="_blank" rel="noopener">kênh riêng</a></div>
