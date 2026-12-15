@@ -627,21 +627,30 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 #ldk-read>.tp-body{padding-bottom:clamp(200px,26vh,260px)}
 #tap-long-da #ldk-rain{position:absolute;left:0;right:0;top:0;height:120px;overflow:hidden;z-index:1}
 #tap-long-da #ldk-waves{position:absolute;left:0;bottom:40px;width:100%;height:clamp(120px,17vh,170px);z-index:1}
-.ldk-count{position:absolute;right:var(--gut);bottom:14px;z-index:4;
-  font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--sepia-2)}
+.ldk-pageno{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--sepia-2)}
+.ldk-head{left:var(--gut);right:var(--gut);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ldk-backbtn,.ldk-fbtn{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;
+  align-items:center;min-height:44px;margin:-11px 0;color:var(--ink)}
+.ldk-backbtn span,.ldk-fbtn span{border-bottom:.5px solid var(--line);padding-bottom:3px;white-space:nowrap}
+.ldk-backbtn span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.ldk-fbtn span{font-family:var(--serif);font-size:15px;letter-spacing:.01em}
+.ldk-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:8px;z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:3px}
+.ldk-footrow{display:flex;width:100%;max-width:720px;margin:0 auto;align-items:center;
+  justify-content:space-between;gap:10px}
+.ldk-fbtn:disabled{opacity:.26;cursor:default}
+.ldk-fbtn:disabled span{border-bottom-color:var(--line2)}
+.ldk-hint{position:absolute;left:0;right:0;bottom:78px;z-index:4;margin:0;text-align:center;
+  font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.02em;
+  color:var(--sepia-2);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.ldk-hint.on{opacity:1}
 .ldk-read.turn .tp-body{animation:ldkTurn .26s ease-out both}
 @keyframes ldkTurn{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:none}}
-.ldk-nav{position:absolute;top:34%;height:32%;width:38px;border:0;background:none;cursor:pointer;
-  z-index:4;color:var(--line2);font-family:var(--serif);font-size:19px;opacity:.5}
-.ldk-nav:hover{opacity:.9}
-.ldk-prev{left:2px}
-.ldk-next{right:2px}
-.ldk-back{position:absolute;left:var(--gut);bottom:14px;z-index:4;border:0;background:none;
-  padding:0;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--sepia-2);cursor:pointer}
+
 @media (max-width:720px){
   .ldk-cover img{width:min(74vw,290px)}
-  .ldk-nav{width:30px}
+  .ldk-fbtn span{font-size:14px}
+  .ldk-footrow{gap:6px}
 }
 </style>
 </head>
@@ -1208,7 +1217,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       </div>
     </section>
     <section class="ldk-screen ldk-read" id="ldk-read" hidden>
-      <div class="tp-head"><span class="tp-crumb" id="ldk-crumb">BETWEEN LINES · NGĂN THƠ · 001</span></div>
+      <div class="tp-head ldk-head">
+        <button class="ldk-backbtn" id="ldk-backtop" type="button"><span>‹ Mục lục</span></button>
+        <span class="ldk-pageno" id="ldk-pageno">001 / 82</span>
+      </div>
       <div class="tp-rain tp-rain-r" id="ldk-rain" aria-hidden="true"></div>
       <div class="tp-body">
         <h2 class="tp-title" id="ldk-title"></h2>
@@ -1221,10 +1233,15 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
         <div class="ldk-poem" id="ldk-poem"></div>
       </div>
       <svg class="tp-waves tp-waves-b" id="ldk-waves" aria-hidden="true"></svg>
-      <button class="ldk-nav ldk-prev" id="ldk-prev" type="button" aria-label="Bài trước">‹</button>
-      <button class="ldk-nav ldk-next" id="ldk-next" type="button" aria-label="Bài sau">›</button>
-      <button class="ldk-back" id="ldk-back" type="button">‹ Mục lục</button>
-      <span class="ldk-count" id="ldk-count"></span>
+      <p class="ldk-hint" id="ldk-hint" aria-hidden="true">/ vuốt ngang để lật /</p>
+      <div class="ldk-foot">
+        <div class="ldk-footrow">
+          <button class="ldk-fbtn" id="ldk-prev" type="button"><span>‹ Bài trước</span></button>
+          <button class="ldk-fbtn" id="ldk-foot-toc" type="button"><span>Mục lục</span></button>
+          <button class="ldk-fbtn" id="ldk-next" type="button"><span>Bài sau ›</span></button>
+        </div>
+        <span class="ldk-pageno" id="ldk-count">001 / 82</span>
+      </div>
     </section>
   </div>
   <div class="tp-body" style="display:none">
@@ -7237,7 +7254,10 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
       elToc = document.getElementById('ldk-toc'),
       elRead = document.getElementById('ldk-read'),
       elChaps = document.getElementById('ldk-chaps'),
-      elCrumb = document.getElementById('ldk-crumb'),
+      elPageno = document.getElementById('ldk-pageno'),
+      elHint = document.getElementById('ldk-hint'),
+      elPrev = document.getElementById('ldk-prev'),
+      elNext = document.getElementById('ldk-next'),
       elTitle = document.getElementById('ldk-title'),
       elCap1 = document.getElementById('ldk-cap1'),
       elCount = document.getElementById('ldk-count'),
@@ -7280,10 +7300,13 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
     if (i > flat.length - 1) i = flat.length - 1;
     idx = i;
     var f = flat[i];
-    elCrumb.textContent = 'BETWEEN LINES · NGĂN THƠ · ' + pad(i + 1);
     elTitle.textContent = f.poem.title;
     elCap1.textContent = f.chap.name;
-    if (elCount) elCount.textContent = pad(i + 1) + ' / ' + flat.length;
+    var num = pad(i + 1) + ' / ' + flat.length;
+    if (elCount) elCount.textContent = num;
+    if (elPageno) elPageno.textContent = num;
+    if (elPrev) elPrev.disabled = i === 0;
+    if (elNext) elNext.disabled = i === flat.length - 1;
     elPoem.innerHTML = '';
     var blank = !f.poem.stanzas.length;
     elRain.hidden = blank; elWaves.hidden = blank;
@@ -7292,6 +7315,7 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
       elPoem.appendChild(p);
     });
     show('read');
+    maybeHint();
     elRead.classList.remove('turn');
     void elRead.offsetWidth;
     elRead.classList.add('turn');
@@ -7310,10 +7334,30 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
     });
   }
 
+  var hintShown = false, hintTimer = null;
+  function hideHint(){
+    if (!elHint || elHint.hidden) return;
+    elHint.classList.remove('on');
+    clearTimeout(hintTimer);
+    setTimeout(function(){ elHint.hidden = true; }, 520);
+  }
+  function maybeHint(){
+    if (hintShown || !elHint) return;
+    hintShown = true;
+    var seen = false;
+    try { seen = sessionStorage.getItem('btl-swipe-hint') === '1'; } catch (e){}
+    if (seen) return;
+    try { sessionStorage.setItem('btl-swipe-hint', '1'); } catch (e){}
+    elHint.hidden = false;
+    requestAnimationFrame(function(){ elHint.classList.add('on'); });
+    hintTimer = setTimeout(hideHint, 6000);
+  }
+
   document.getElementById('ldk-open').addEventListener('click', function(){ show('toc'); });
-  document.getElementById('ldk-back').addEventListener('click', function(){ show('toc'); });
-  document.getElementById('ldk-prev').addEventListener('click', function(){ showPage(idx - 1); });
-  document.getElementById('ldk-next').addEventListener('click', function(){ showPage(idx + 1); });
+  document.getElementById('ldk-backtop').addEventListener('click', function(){ show('toc'); });
+  document.getElementById('ldk-foot-toc').addEventListener('click', function(){ show('toc'); });
+  document.getElementById('ldk-prev').addEventListener('click', function(){ hideHint(); showPage(idx - 1); });
+  document.getElementById('ldk-next').addEventListener('click', function(){ hideHint(); showPage(idx + 1); });
 
   var tx = null;
   elRead.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive: true});
@@ -7321,13 +7365,14 @@ window.BTL_NVL = [{"id": "PLBXY_8VElbuwH3_dNLYzl6bgc4ZBxkHKE", "n": "Tiếng Há
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) < 44) return;
+    hideHint();
     if (dx < 0) showPage(idx + 1); else showPage(idx - 1);
   }, {passive: true});
 
   document.addEventListener('keydown', function(e){
     if (elRead.hidden) return;
-    if (e.key === 'ArrowRight') showPage(idx + 1);
-    if (e.key === 'ArrowLeft') showPage(idx - 1);
+    if (e.key === 'ArrowRight'){ hideHint(); showPage(idx + 1); }
+    if (e.key === 'ArrowLeft'){ hideHint(); showPage(idx - 1); }
     if (e.key === 'Escape') show('toc');
   });
 })();
