@@ -563,7 +563,8 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 /* ---------- hero two columns (đợt 3) ---------- */
 .mast{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
   grid-template-rows:auto auto;column-gap:clamp(20px,4vw,72px);
-  min-height:62vh;min-height:calc(100vh - clamp(56px,15vh,150px));align-content:start}
+  min-height:62vh;min-height:calc(100vh - clamp(56px,15vh,150px));
+  min-height:calc(100svh - clamp(56px,15vh,150px));align-content:start}
 .mast h1{grid-column:2;grid-row:1;font-size:6.33vw;line-height:.96;white-space:nowrap;letter-spacing:-.01em}
 .mast .mast-title{grid-column:2;grid-row:1;align-self:start}
 .mast .viet{grid-column:2;grid-row:2;margin:.22em 0 0}
@@ -583,7 +584,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .sol.mono,.sol{font-family:var(--serif)!important}
 @media (max-width:760px){
   .sol-cred{display:none}
-  .mast{display:block;min-height:0;min-height:calc(100vh - 16vh)}
+  .mast{display:block;min-height:0;min-height:calc(100vh - 16vh);min-height:calc(100svh - 16vh)}
   .sol #sol-label{display:inline}
   .sol-stack{margin-top:2.7em}
   .mast h1{font-size:clamp(30px,11.7vw,64px);line-height:1.02;white-space:nowrap}
@@ -4938,19 +4939,24 @@ var views = {};
     var W = window.innerWidth, H = window.innerHeight, mob = W <= 720;
     var hb = layer.getBoundingClientRect(), ox = hb.left, oy = hb.top;
     var fs = mob ? 18 : 21, lh = mob ? 29 : 35;
-    var shelvesAll = document.querySelectorAll('.shelves .shelf');
-    var shelfC = [], shelfR = 0, i0;
-    for (i0 = 0; i0 < shelvesAll.length; i0++){
-      var rb0 = shelvesAll[i0].getBoundingClientRect();
-      shelfC.push((rb0.top + rb0.bottom) / 2 - (layer.getBoundingClientRect().top));
-      if (rb0.right > shelfR) shelfR = rb0.right;
+    /* khung màn một: từ đỉnh trang tới đáy vùng nhìn thấy thật, chừa 16px ở đáy */
+    var vv = window.visualViewport;
+    var VH = (vv && vv.height) ? Math.min(vv.height, H) : H;
+    var frameBottom = VH - 16;
+    var safeTop = 0, gi;
+    var guard = ['.mast h1', '.mast .en', '.mast .intro', '.hero-cue', '#sol-stack'];
+    for (gi = 0; gi < guard.length; gi++){
+      var ge = document.querySelector(guard[gi]);
+      if (!ge) continue;
+      var gr = ge.getBoundingClientRect();
+      if (gr.height && gr.bottom - oy > safeTop) safeTop = gr.bottom - oy;
     }
-    var shelfR0 = shelvesAll.length ? (shelvesAll[0].getBoundingClientRect().right - ox) : shelfR;
-    var bx = mob ? (shelfR0 + 42) : W * 0.60;
-    var by = (shelfC[0] || H * 0.5) - 2 * lh;
+    safeTop += 18;
+    var poemH = LINES.length * lh;
+    var room = Math.max(0, frameBottom - safeTop);
 
     var probe = document.createElement('div');
-    probe.style.cssText = 'position:absolute;left:' + (bx - ox) + 'px;top:' + (by - oy) + 'px;font-family:var(--serif);' +
+    probe.style.cssText = 'position:absolute;left:0;top:0;font-family:var(--serif);' +
       'font-size:' + fs + 'px;line-height:' + lh + 'px;white-space:pre;visibility:hidden;pointer-events:none';
     for (var li = 0; li < LINES.length; li++){
       var d = document.createElement('div');
@@ -4958,11 +4964,17 @@ var views = {};
       probe.appendChild(d);
     }
     layer.appendChild(probe);
+    var pw = 0, pi;
+    for (pi = 0; pi < probe.children.length; pi++) pw = Math.max(pw, probe.children[pi].getBoundingClientRect().width);
+    var bx, by = safeTop + Math.max(0, (room - poemH) / 2);
     if (mob){
-      var pw = 0;
-      for (var pi = 0; pi < probe.children.length; pi++) pw = Math.max(pw, probe.children[pi].getBoundingClientRect().width);
-      if (pw && bx + pw > W - 14) bx = Math.max(shelfR0 + 12, W - 14 - pw);
+      bx = Math.max(14, (W - pw) / 2);
+    } else {
+      bx = Math.min(W * 0.60, W - 26 - pw);
+      if (bx < 14) bx = 14;
     }
+    probe.style.left = (bx - ox) + 'px';
+    probe.style.top = (by - oy) + 'px';
 
     var total = 0;
     for (var a0 = 0; a0 < LINES.length; a0++)
@@ -5052,8 +5064,8 @@ var views = {};
       s2.style.fontSize = size + 'px';
       layer.appendChild(s2);
       fill.push({el: s2,
-        x: -0.07 * W + Math.random() * 1.14 * W,
-        y: -0.12 * H + Math.random() * 1.24 * H,
+        x: 8 + Math.random() * Math.max(10, W - 24),
+        y: safeTop + Math.random() * Math.max(20, frameBottom - 18 - safeTop),
         dx: Math.random() * 40 - 20, dy: -28 - Math.random() * 46,
         rot: Math.random() * 18 - 9, o: 0.10 + Math.random() * 0.17});
     }
@@ -5067,15 +5079,13 @@ var views = {};
 
     for (var m = 0; m < words.length; m++){
       var w = words[m];
-      w.x0 = Math.round(-0.06 * W + Math.random() * 1.12 * W);
-      w.y0 = Math.round(-0.10 * H + Math.random() * 1.20 * H);
+      w.x0 = Math.round(6 + Math.random() * Math.max(10, W - 20));
+      w.y0 = Math.round(safeTop + Math.random() * Math.max(20, frameBottom - 12 - safeTop));
       w.rot = Math.random() * 24 - 12;
       w.dx = (Math.random() * 2 - 1) * 0.20 * W;
-      if (mob){
-        var lim = navR + 8 - w.x1;
-        if (w.dx < lim) w.dx = lim;
-      }
-      w.dy = H * (1.10 + Math.random() * 0.30) - w.y1;
+      if (w.x1 + w.dx > W - 8) w.dx = W - 8 - w.x1;
+      if (w.x1 + w.dx < 8) w.dx = 8 - w.x1;
+      w.dy = Math.max(30, frameBottom - 4 - w.y1);
       w.frot = Math.random() * 34 - 17;
       w.fd = Math.pow(Math.random(), 1.6) * 0.65;
       w.fd2 = Math.pow(Math.random(), 1.6) * 0.5;
@@ -5104,7 +5114,7 @@ var views = {};
       cw.fx = cw.x1 + cw.dx * Math.min(1, fkA * 2.6);
       cw.fy = cw.y1 + cw.dy * Math.pow(fkA, 1.5);
       cw.frot2 = cw.frot * fkA;
-      cw.dy2 = H * 1.1 - cw.A.y;
+      cw.dy2 = Math.max(30, frameBottom - 4 - cw.A.y);
     }
     for (ti = 0; ti < brecs.length; ti++){
       want = brecs[ti].ch; best = -1; bestScore = 1e9;
