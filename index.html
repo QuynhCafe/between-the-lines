@@ -398,6 +398,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .tp-rule{display:block;height:0}
 .tp-rule.dot{width:64px;border-top:1px dotted var(--line)}
 .tp-rule.solid{width:74px;border-top:1px solid var(--line);margin-top:26px}
+.note{font-style:italic;color:var(--sepia-2);font-size:clamp(14px,1.2vw,16px);line-height:1.6;margin:.5em 0 0}
+.sub-note{margin:.45em 0 0 0;padding-left:0}
+.lede.note{margin:.7em 0 1.6em}
 .tp-caps{display:block;font-family:var(--mono);font-size:9px;line-height:2.05;letter-spacing:.2em;
   text-transform:uppercase;color:var(--sepia-2);margin:13px 0 0;max-width:250px}
 .tp-wave{display:block;width:140px;height:26px;margin:clamp(20px,3.4vh,30px) 0 0;color:var(--wavec)}
@@ -677,7 +680,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 
     <nav class="shelves" aria-label="Bảy ngăn">
       <button class="shelf s1" data-go="ngan-tho">Ngăn Thơ</button>
-      <button class="shelf s2" data-go="tuyen-tap">Tuyển Tập</button>
+      <button class="shelf s2" data-go="tuyen-tap">Những Tập Thơ</button>
       <button class="shelf s3" data-go="tho-pho-nhac">Thơ Phổ Nhạc</button>
       <button class="shelf s5" data-go="su-kien">Ký Ức Theo Dòng Sự Kiện</button>
       <button class="shelf s6" data-go="tuong-tac">Góc Thương</button>
@@ -973,14 +976,15 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   <div class="sec-inner">
     <button class="back mono" data-go="home">‹ Trang chủ</button>
     <h2>Ngăn Thơ</h2>
-    <p class="lede">Mọi bài thơ, mới nhất trước.</p>
+    <p class="lede note">/ những bài thơ bên dòng năm tháng /</p>
     <ul class="subs">
       <li>
-        <button class="sub" aria-expanded="false">Bài mới mỗi ngày</button>
-        <div class="panel"><div><p>Mỗi ngày một bài. Bài cũ tự trôi vào tổng hợp, không mất.</p></div></div>
+        <button class="sub" aria-expanded="false">Viết Khi Lòng Còn Nóng</button>
+        <p class="note sub-note">/ bài thơ mới mỗi ngày /</p>
+        <div class="panel"><div></div></div>
       </li>
       <li>
-        <button class="sub" data-go="tat-ca-bai-tho">Tất cả bài thơ</button>
+        <button class="sub" data-go="tat-ca-bai-tho">Tuyển Tập Thơ</button>
       </li>
       <li>
         <button class="sub" data-go="tap-long-da">Lòng Đã Cháy Khản Mùa Hoang</button>
@@ -1076,8 +1080,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 <section id="tuyen-tap" class="view">
   <div class="sec-inner">
     <button class="back mono" data-go="home">‹ Trang chủ</button>
-    <h2>Tuyển Tập</h2>
-    <p class="lede">Mỗi tập một tấm bìa, một lời tựa, một chặng thơ.</p>
+    <h2>Những Tập Thơ</h2>
     <div class="tt-grid" id="tt-grid"></div>
   </div>
   <div class="band" aria-hidden="true"></div>
