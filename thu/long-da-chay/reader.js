@@ -16,10 +16,12 @@
   // Mẫu chỉ có năm bài nên ba vị trí rơi vào mẫu; hai vị trí còn lại nằm ngoài mẫu.
   // Đổi danh sách này để thử cách rải khác.
   const plateTotal = 5;
+  // Năm vị trí tranh cho cả tập; mỗi vị trí là một khối chữ, không phải hình.
+  // Mẫu chỉ có năm bài nên ba vị trí rơi vào mẫu. Chữ lấy nguyên văn từ chính bài đó.
   const plates = [
-    { after: 'title', n: 1 },
-    { before: 'Tuyệt Giao', n: 3 },
-    { before: 'Đốm Sáng Vô Hình', n: 4 }
+    { after: 'title', n: 1, text: 'Lòng đã cháy khản mùa hoang', accent: 'cháy', from: 'tựa tập' },
+    { before: 'Tuyệt Giao', n: 3, text: 'Nhưng không, nỗi đau này là thật!', accent: 'thật', from: 'Tuyệt Giao' },
+    { before: 'Đốm Sáng Vô Hình', n: 4, text: 'Ru những ngày không nhau.', accent: 'không', from: 'Đốm Sáng Vô Hình' }
   ];
   const plateAfterTitle = plates.find(p => p.after === 'title');
   const plateBefore = new Map(plates.filter(p => p.before).map(p => [p.before, p]));
@@ -104,7 +106,7 @@
 
   function buildPages() {
     const list = [{ kind: 'inside' }, { kind: 'title' }];
-    if (plateAfterTitle) list.push({ kind: 'plate', n: plateAfterTitle.n });
+    if (plateAfterTitle) list.push({ kind: 'plate', n: plateAfterTitle.n, plate: plateAfterTitle });
     let chapterSeen;
     (window.readerSample || []).forEach((p, order) => {
       if (chapterSeen !== p.chapterNumber) {
@@ -112,7 +114,7 @@
         chapterSeen = p.chapterNumber;
       }
       const plate = plateBefore.get(p.title);
-      if (plate) list.push({ kind: 'plate', n: plate.n });
+      if (plate) list.push({ kind: 'plate', n: plate.n, plate });
       const parts = columnize(p.stanzas);
       parts.forEach((blocks, part) => list.push({ kind: 'poem', p, order, part, total: parts.length, blocks }));
     });
@@ -143,18 +145,28 @@
       el.append(element('p', 'eyebrow', 'Thơ tuyển tập'), title, element('p', 'author', 'Tuệ Hương'));
     } else if (p.kind === 'chapter') {
       el.classList.add('chapterleaf');
-      el.append(element('p', 'eyebrow', 'Chương ' + chapterNumerals[p.chapterNumber]), element('h2', 'leaf-title', p.name), folio(index));
+      el.append(element('p', 'eyebrow', 'Chương ' + chapterNumerals[p.chapterNumber]), element('h2', 'leaf-title', p.name), element('div', 'chapter-rule'), folio(index));
     } else if (p.kind === 'plate') {
       el.classList.add('plateleaf');
       const slot = element('div', 'plate-slot');
-      slot.append(element('span', 'plate-note', 'Vị trí tranh · chờ J chọn'));
-      el.append(element('p', 'eyebrow', 'Tranh ' + p.n + ' / ' + plateTotal), slot, folio(index));
+      const line = element('p', 'plate-line');
+      const words = (p.plate.text || '').split(' ');
+      words.forEach((word, i) => {
+        if (i) line.append(' ');
+        line.append(word === p.plate.accent ? element('span', 'accent', word) : document.createTextNode(word));
+      });
+      slot.append(line);
+      if (p.plate.from) slot.append(element('p', 'plate-from', '— ' + p.plate.from));
+      slot.append(element('p', 'plate-note', 'Tranh ' + p.n + ' / ' + plateTotal + ' · chờ J chọn'));
+      el.append(slot, folio(index));
     } else if (p.kind === 'end') {
       el.classList.add('coverleaf');
       el.append(element('h2', 'leaf-title', 'Hết bản đọc thử'));
     } else {
       el.classList.add(p.p.layout);
       if (p.part > 0) el.classList.add('cont');
+      const shift = ['shift-a', '', 'shift-b'][p.order % 3];
+      if (shift) el.classList.add(shift);
       const shown = p.blocks.reduce((n, s) => n + s.split('\n').length, 0);
       if (p.total === 1 && shown <= 6) el.classList.add('compact');
       if (!p.part) el.append(element('p', 'eyebrow', p.p.chapter));
