@@ -1,0 +1,37 @@
+# doc-sync
+
+`apply_doc.py` is the write path from the master poem Doc ("Thơ — bản chính") to the
+two poem sites. The Doc is the master copy; the sites are copies of it.
+
+## Running it
+
+    tools google-docs get --document-id 1cP1LZkd9kKgB-KN69lf-F4qsp68gyvD45pDj6icIRBM --json > /tmp/doc.json
+    python3 tools/doc-sync/apply_doc.py --doc-json /tmp/doc.json \
+        --repo <clone of between-the-lines> --site btl --mode check
+
+    # QUYNH CAFE poems live in the other repo; --site minhdan reads data/tho.js and needs node
+    python3 tools/doc-sync/apply_doc.py --doc-json /tmp/doc.json \
+        --repo <clone of MinhDan> --site minhdan --mode check
+
+Modes: `check` prints the exact diff and writes nothing; `branch` commits to a new
+branch; `main` commits to main. Add `--push` to push after committing and `--fresh`
+to refuse if the clone is not at origin/main.
+
+Exit codes: 0 changes committed (or found, in check mode), 3 no change, 10 the Doc
+is not safe to apply, 11 the repo is not safe to write to, 20 git failed.
+
+## What it refuses
+
+Structure, title and order must match the site exactly. A poem that has text may not
+become empty. The rewritten file is re-parsed and must match the Doc before anything
+is written. A dirty working tree, or a site file that changed since the last recorded
+sync, stops the run. The first sync needs `--first-sync`. On any refusal nothing is
+written and nothing is committed. The script header lists the reasons for each rule.
+
+## Sync state
+
+`.doc-sync/<site>.json` records the hash of the poems file at the last successful sync.
+It is committed with each sync. If the live file no longer matches that hash, someone
+edited the site outside the Doc: reconcile by hand, then re-record the baseline.
+
+Only the poems file and the state file are ever touched.
