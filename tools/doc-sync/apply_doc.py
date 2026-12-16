@@ -26,9 +26,12 @@ WHAT IT REFUSES, AND WHY
     entry must never blank a live poem.
   * The rewritten file does not re-parse to exactly the Doc's text. The script
     parses its own output and compares it to the Doc before anything is written.
-  * The working tree is dirty, or the site file changed since the last recorded
-    sync (someone edited it outside the Doc). The Doc would otherwise push older
-    text over newer edits, so the run stops and asks a human to reconcile.
+  * The working tree is dirty, or the poem text on the site changed since the last
+    recorded sync (someone edited it outside the Doc). The Doc would otherwise push
+    older text over newer edits, so the run stops and asks a human to reconcile.
+    This keys on a hash of the poem text alone, so design commits to the same page
+    (hero, shelves, covers, players, CSS) never look like a poem change, and a poem
+    edit cannot hide inside one.
   * No sync baseline exists and the Doc already differs. The first sync must be
     established deliberately with --first-sync.
 
@@ -179,6 +182,25 @@ def btl_render(src, cols, changes):
 def esc_html(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
+def poem_fingerprint(repo_cols):
+    """Hash of the poem text only: section id, chapter label, title, lines.
+
+    Deliberately blind to everything else in the page (hero, shelves, covers,
+    players, CSS, attributes). A design commit must not look like a change to the
+    words, and a change to the words must not hide inside a design commit.
+    Trailing whitespace and line endings are normalised so a re-save is not a change.
+    """
+    parts = []
+    for c in repo_cols:
+        parts.append('C:' + str(c.get('id') or c.get('name') or ''))
+        for ch in c['chapters']:
+            parts.append('H:' + (ch['label'] or ''))
+            for p in ch['poems']:
+                parts.append('P:' + p['title'])
+                for l in p['lines']:
+                    parts.append('L:' + l.replace('\r', '').rstrip())
+    return hashlib.sha256('\n'.join(parts).encode()).hexdigest()
+
 # ---------- QUYNH CAFE (data/tho.js) ----------
 
 def md_load(path):
@@ -319,15 +341,17 @@ def main():
                     changes.append((rp, dp['lines']))
                     diffs.append(diff_text(label, dc['name'], d['label'], rp['title'], rp['lines'], dp['lines']))
 
+    before_fp = poem_fingerprint(repo_cols)
     state = None
     if os.path.exists(state_path):
         try:
             state = json.load(open(state_path))
         except Exception as e:
             print('ABORT: sync state unreadable: %s' % e); return EXIT_BAD_REPO
-        if state.get('file_sha256') != before_hash:
-            print('ABORT: %s changed since the last sync (edited outside the Doc). '
-                  'Nothing written. Reconcile the site and the Doc, then record the new baseline.' % rel)
+        recorded = state.get('poem_sha256') or state.get('file_sha256')
+        if state.get('poem_sha256') and recorded != before_fp:
+            print('ABORT: the poem text on the site changed since the last sync (edited outside the Doc). '
+                  'Nothing written. Reconcile the site and the Doc, then record the new baseline.')
             return EXIT_BAD_REPO
     if changes and state is None and not a.first_sync:
         print('ABORT: no sync baseline for %s and the Doc already differs. '
@@ -395,8 +419,14 @@ def main():
     new_hash = sha(open(path, encoding='utf-8').read())
     if new_hash == before_hash:
         print('NO CHANGE after render; nothing to commit.'); return EXIT_NOCHANGE
+    if a.site == 'btl':
+        after_fp = poem_fingerprint(btl_extract(new_src))
+    else:
+        after_fp = poem_fingerprint([{'id': 'quynh-cafe', 'chapters': [{'label': None, 'poems': [
+            {'title': p['ten'], 'lines': [str(x) for x in p['dong']]} for p in data2]}]}])
     os.makedirs(os.path.dirname(state_path), exist_ok=True)
-    json.dump({'file': rel, 'file_sha256': new_hash, 'doc_sha256': sha(json.dumps(parsed, sort_keys=True)),
+    json.dump({'file': rel, 'poem_sha256': after_fp, 'file_sha256': new_hash,
+               'doc_sha256': sha(json.dumps(parsed, sort_keys=True)),
                'base_commit': base, 'at': time.strftime('%Y-%m-%dT%H:%M:%S%z')},
               open(state_path, 'w'), ensure_ascii=False, indent=2)
     git('add', rel, os.path.relpath(state_path, repo))
