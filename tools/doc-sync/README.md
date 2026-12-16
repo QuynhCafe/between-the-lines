@@ -35,3 +35,20 @@ It is committed with each sync. If the live file no longer matches that hash, so
 edited the site outside the Doc: reconcile by hand, then re-record the baseline.
 
 Only the poems file and the state file are ever touched.
+
+## Scheduled run (every 30 minutes)
+
+The durable scheduled agent runs this, one site at a time, and reports rather than
+retrying:
+
+    tools google-docs get --document-id 1cP1LZkd9kKgB-KN69lf-F4qsp68gyvD45pDj6icIRBM --json > /tmp/doc.json
+    rm -rf /tmp/btl /tmp/md
+    git clone -q https://github.com/QuynhCafe/between-the-lines.git /tmp/btl
+    git clone -q https://github.com/QuynhCafe/MinhDan.git /tmp/md
+    python3 /tmp/btl/tools/doc-sync/apply_doc.py --doc-json /tmp/doc.json --repo /tmp/btl --site btl --mode check
+    python3 /tmp/btl/tools/doc-sync/apply_doc.py --doc-json /tmp/doc.json --repo /tmp/md --site minhdan --mode check
+
+Exit 3 means nothing to do. Exit 0 means the printed diff is what would change: apply it
+with `--mode main --push` on that repo, after `export TOK="$(cat <vault file>)"` (the
+token comes from `tools vault write-file --name 'GitHub token' --key password`). Exit 10,
+11 or 20 means stop: report the message, change nothing, do not retry, never force.

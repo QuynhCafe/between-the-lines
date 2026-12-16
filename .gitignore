@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+tools/doc-sync/.tho_check.js

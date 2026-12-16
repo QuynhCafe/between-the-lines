@@ -405,9 +405,14 @@ def main():
     print('COMMITTED %s on %s (base %s)' % (sha_c[:7], branch if a.mode == 'branch' else cur_branch, base[:7]))
     print('FILES: %s, %s' % (rel, os.path.relpath(state_path, repo)))
     if a.push:
+        ref = branch if a.mode == 'branch' else cur_branch
         try:
-            git('push', 'origin', 'HEAD:refs/heads/%s' % (branch if a.mode == 'branch' else cur_branch))
-            print('PUSHED to origin/%s' % (branch if a.mode == 'branch' else cur_branch))
+            tok = os.environ.get('DOC_SYNC_TOKEN') or os.environ.get('TOK')
+            url = git('remote', 'get-url', 'origin')
+            if tok and url.startswith('https://'):
+                url = 'https://QuynhCafe:%s@%s' % (tok, url[len('https://'):])
+            git('push', url, 'HEAD:refs/heads/%s' % ref)
+            print('PUSHED to origin/%s' % ref)
         except RuntimeError as e:
             print('PUSH FAILED (commit %s exists locally): %s' % (sha_c[:7], e))
             return EXIT_GIT
