@@ -47,6 +47,10 @@ EXIT_OK, EXIT_NOCHANGE, EXIT_BAD_DOC, EXIT_BAD_REPO, EXIT_GIT = 0, 3, 10, 11, 20
 
 # ---------- Doc parsing ----------
 
+def norm_chap(label):
+    """Drop the derived "· N bài" count so a recounted chapter is not a change to her text."""
+    return re.sub(r'\s*·\s*\d+\s*bài\s*$', '', label or '')
+
 def parse_doc(path):
     doc = json.load(open(path))
     body = doc['document']['tabs'][0]['documentTab']['body']['content']
@@ -81,7 +85,7 @@ def parse_doc(path):
             cur_chap = {'label': None, 'poems': []}
             cur_col['chapters'].append(cur_chap); cur_poem = None
         elif st == 'NORMAL_TEXT' and bold and txt.startswith('Chương · '):
-            lbl = txt[len('Chương · '):]
+            lbl = norm_chap(txt[len('Chương · '):])
             if cur_chap is not None and cur_chap['label'] is None and not cur_chap['poems']:
                 cur_chap['label'] = lbl
             else:
@@ -124,7 +128,7 @@ def btl_extract(src):
         j = body.find('<div class="tp-body"', i)
         seg = body[i:j] if j > 0 else body[i:]
         seg_abs = s0 + i
-        marks = [(m.start(), m.group(1).strip()) for m in CHAP_TOK.finditer(seg)]
+        marks = [(m.start(), norm_chap(m.group(1).strip())) for m in CHAP_TOK.finditer(seg)]
         chunks = []
         if not marks:
             chunks.append((None, 0, len(seg)))

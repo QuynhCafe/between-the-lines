@@ -1,8 +1,8 @@
 {
   "file": "index.html",
-  "poem_sha256": "91feb80d64f31f9e6e3e56dd688777c8bb8dba0df7dacc1da64f101eea87b71c",
+  "poem_sha256": "ef64ca0cfa00e528d08d5ee557ffa87affeebe7543bdbc9f58092ae140a24319",
   "file_sha256": "b5d5f3d59359ad5e331d03046e34b8bbe540ec64995174c6e9733c6061ad218b",
-  "doc_sha256": "3031d8a1282e93269ffb5488379af9e3d089d226fc3c0e05690c521da1ff5874",
-  "base_commit": "4be268bd0dffc2aebaefafd06aae799496aa84f7",
-  "at": "2026-12-16T09:46:49+0700"
+  "doc_sha256": "b05a7793912695895e372b0b6f7418c9140d1becefe315d8a3da2aaa16c0911f",
+  "base_commit": "21d441f03a7d8b5652c961096824d9422086fa2b",
+  "at": "2026-12-16T09:47:06+0700"
 }
