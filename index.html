@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 
 /* ---------- falling letters ---------- */
-.letters{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.letters{position:absolute;left:0;right:0;top:0;bottom:auto;height:0;pointer-events:none;z-index:0;overflow:hidden}
 .letters span{position:absolute;top:0;left:0;font-family:var(--serif);font-style:italic;
   color:var(--ink);line-height:1;will-change:transform,opacity;transform-origin:50% 50%}
 
@@ -7021,9 +7021,10 @@ var views = {};
     /* khung màn một: từ đỉnh trang tới đáy vùng nhìn thấy thật, chừa 16px ở đáy */
     var vv = window.visualViewport;
     var VH = (vv && vv.height) ? Math.min(vv.height, H) : H;
-    var frameBottom = VH - 16;
+    var frameBottom = VH - oy - 16;
     var safeTop = 0, gi;
-    var guard = ['.mast h1', '.mast .en', '.mast .intro', '.hero-cue', '#sol-stack'];
+    /* tran tren: nhung gi khung phai nam duoi */
+    var guard = ['.mast h1', '.mast .en', '.hero-cue', '#sol-stack'];
     for (gi = 0; gi < guard.length; gi++){
       var ge = document.querySelector(guard[gi]);
       if (!ge) continue;
@@ -7031,6 +7032,18 @@ var views = {};
       if (gr.height && gr.bottom - oy > safeTop) safeTop = gr.bottom - oy;
     }
     safeTop += 18;
+    /* san duoi: nhung gi khung phai nam tren - chu dan, chu ky, cac ngan, bia sach.
+       Khung bi cat dung o day nen chu trang tri khong bao gio cham vao chu that. */
+    var ceilTop = Infinity, ci;
+    var clear = ['.intro-j', '.home-sign', '.shelves', '#home-tap'];
+    for (ci = 0; ci < clear.length; ci++){
+      var ce = document.querySelector(clear[ci]);
+      if (!ce) continue;
+      var cr = ce.getBoundingClientRect();
+      if (cr.height && cr.top - oy < ceilTop) ceilTop = cr.top - oy;
+    }
+    if (isFinite(ceilTop)) frameBottom = Math.min(frameBottom, ceilTop - 14);
+    layer.style.height = Math.max(0, Math.round(frameBottom)) + 'px';
     var poemH = LINES.length * lh;
     var room = Math.max(0, frameBottom - safeTop);
 
@@ -7052,8 +7065,10 @@ var views = {};
       bx = Math.min(W * 0.60, W - 26 - pw);
       if (bx < 14) bx = 14;
     }
-    probe.style.left = (bx - ox) + 'px';
-    probe.style.top = (by - oy) + 'px';
+    /* dat probe theo toa do cua layer (khong tru oy): nho vay ket qua khong doi
+       du build() chay luc trang da cuon, vi du khi thanh dia chi thu lai */
+    probe.style.left = bx + 'px';
+    probe.style.top = by + 'px';
 
     var total = 0;
     for (var a0 = 0; a0 < LINES.length; a0++)
