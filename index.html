@@ -581,7 +581,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 
 /* the recorded reading of a collection */
 .tp-listen{display:flex;align-items:center;gap:clamp(10px,1.6vw,16px);flex-wrap:wrap;margin:clamp(18px,3vh,26px) 0 0}
-.tp-listen .s4-play{padding:0 18px;min-height:44px;gap:.6em;font-size:max(11px, calc(10px * var(--ts)))}
+.tp-listen .s4-play{padding:0 18px;min-height:44px;gap:.6em;font-size:max(11px, calc(10px * var(--ts)));
+  /* the chip is a light pill on every collection's paper, so its text is a fixed dark ink:
+     var(--ink) turns cream on the dark collections and the label disappears */
+  color:#22190F}
 .tp-listen-time{font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.14em;color:var(--sepia-2)}
 .s4-p{grid-column:1 / -1;margin:4px 0 0;padding:14px 16px;border:.75px dashed var(--line2);
   font-size:calc(14px * var(--ts));line-height:1.65;color:var(--sepia)}
@@ -4806,6 +4809,11 @@ Vẫn chưa cùng lối nhau</p>
     <p class="tp-blurb">Bình yên ở đây không phải không còn gì, mà là thôi không cần gì nữa.</p>
     <p class="tp-viet">An</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">6 bài</span></div>
+    <div class="tp-listen">
+      <button class="s4-play tp-listen-btn" id="by-play" type="button" aria-pressed="false" aria-label="Nghe bản đọc tập Bình Yên Rất Lạ" data-total="721.96"><span class="ic"></span><span id="by-label">Nghe bài đọc</span></button>
+      <span class="tp-listen-time" id="by-time">0:00 / 12:02</span>
+      <audio id="by-audio" src="audio/binh-yen-rat-la-doc.mp3" preload="metadata"></audio>
+    </div>
     <div class="tp-poem">
       <p class="tp-ptitle">Tách trà mùa tản mạn</p>
       <p class="tp-st">Khói trầm quyện lời kinh
@@ -6091,8 +6099,8 @@ Và em… người đã viết những bài thơ...</p>
     <p class="tp-viet">Amber Sunshine</p>
     <div class="tp-rules"><span class="tp-rule dot"></span><span class="tp-caps">11 bài</span></div>
     <div class="tp-listen">
-      <button class="s4-play tp-listen-btn" id="nm-play" type="button" aria-pressed="false" aria-label="Nghe bản đọc tập Nắng Mật"><span class="ic"></span><span id="nm-label">Nghe bài đọc</span></button>
-      <span class="tp-listen-time" id="nm-time">0:00 / 4:40</span>
+      <button class="s4-play tp-listen-btn" id="nm-play" type="button" aria-pressed="false" aria-label="Nghe bản đọc tập Nắng Mật" data-total="290.66"><span class="ic"></span><span id="nm-label">Nghe bài đọc</span></button>
+      <span class="tp-listen-time" id="nm-time">0:00 / 4:51</span>
       <audio id="nm-audio" src="audio/nang-mat-doc.mp3" preload="metadata"></audio>
     </div>
     <div class="tp-poem">
@@ -7956,16 +7964,18 @@ window.BTL_AUDIO = {
 })();
 </script>
 <script>
-/* ---------- Nắng Mật: the recorded reading ---------- */
+/* ---------- the recorded readings: one player, one page each ---------- */
 (function(){
-  var btn = document.getElementById('nm-play');
+  function wire(prefix, view){
+  var btn = document.getElementById(prefix + '-play');
   if (!btn) return;
-  var au = document.getElementById('nm-audio'),
-      lab = document.getElementById('nm-label'),
-      time = document.getElementById('nm-time'),
-      total = 280.76;
-  function fmt(x){ x = Math.max(0, Math.floor(x || 0)); return Math.floor(x/60) + ':' + ('0' + (x%60)).slice(-2); }
-  function paint(){ time.textContent = fmt(au.currentTime) + ' / ' + fmt(total); }
+  var au = document.getElementById(prefix + '-audio'),
+      lab = document.getElementById(prefix + '-label'),
+      time = document.getElementById(prefix + '-time'),
+      total = parseFloat(btn.getAttribute('data-total')) || 0;
+  function fmt(x, round){ x = Math.max(0, round ? Math.round(x || 0) : Math.floor(x || 0)); return Math.floor(x/60) + ':' + ('0' + (x%60)).slice(-2); }
+  /* the total is rounded, not floored: a 4:50.66 reading is 4:51 to a listener */
+  function paint(){ time.textContent = fmt(au.currentTime) + ' / ' + fmt(total, true); }
   function idle(){ btn.classList.remove('playing'); btn.setAttribute('aria-pressed','false'); lab.textContent = 'Nghe bài đọc'; }
   function busy(){ btn.classList.add('playing'); btn.setAttribute('aria-pressed','true'); lab.textContent = 'dừng'; }
   au.addEventListener('loadedmetadata', function(){ if (isFinite(au.duration) && au.duration > 0){ total = au.duration; paint(); } });
@@ -7982,10 +7992,13 @@ window.BTL_AUDIO = {
   });
   if (window.MutationObserver){
     new MutationObserver(function(){
-      if (!au.paused && document.body.getAttribute('data-view') !== 'tap-nang-mat') au.pause();
+      if (!au.paused && document.body.getAttribute('data-view') !== view) au.pause();
     }).observe(document.body, {attributes:true, attributeFilter:['data-view']});
   }
   paint();
+  }
+  wire('nm', 'tap-nang-mat');
+  wire('by', 'tap-binh-yen');
 })();
 </script>
 </body>
