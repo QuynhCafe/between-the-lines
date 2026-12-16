@@ -24,13 +24,17 @@ is not safe to apply, 11 the repo is not safe to write to, 20 git failed.
 
 Structure, title and order must match the site exactly. A poem that has text may not
 become empty. The rewritten file is re-parsed and must match the Doc before anything
-is written. A dirty working tree, or a site file that changed since the last recorded
-sync, stops the run. The first sync needs `--first-sync`. On any refusal nothing is
+is written. A dirty working tree, or poem text on the site that changed since the last
+recorded sync, stops the run. The first sync needs `--first-sync`. On any refusal nothing is
 written and nothing is committed. The script header lists the reasons for each rule.
 
 ## Sync state
 
-`.doc-sync/<site>.json` records the hash of the poems file at the last successful sync.
+`.doc-sync/<site>.json` records a hash of the poem text at the last successful sync: section
+ids, chapter labels, poem titles and lines only, with trailing whitespace and the derived
+"· N bài" counts normalised away. It is blind to the rest of the page, so design commits to
+the same file (hero, shelves, covers, players, CSS) never look like a poem change, and a
+poem edit cannot hide inside one.
 It is committed with each sync. If the live file no longer matches that hash, someone
 edited the site outside the Doc: reconcile by hand, then re-record the baseline.
 
