@@ -742,6 +742,15 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   line-height:1.12;letter-spacing:0;max-width:22ch;text-wrap:balance;margin:0 0 2px}
 .ldk-fbtn{color:var(--sepia-2)}
 #ldk-cap1{max-width:none;text-wrap:balance}
+#ldk-spine{display:none}
+@media (min-width:1024px){
+  #ldk-spine{display:block;position:absolute;z-index:3;right:var(--gut);
+    top:clamp(120px,17vh,168px);
+    writing-mode:vertical-rl;text-orientation:mixed;
+    font-family:var(--mono);font-size:max(10.5px, calc(8.5px * var(--ts)));
+    letter-spacing:.3em;text-transform:uppercase;line-height:1;
+    color:var(--sepia-2);white-space:nowrap;pointer-events:none;user-select:none}
+}
 .ldk-read.turn .tp-body{animation:ldkTurn .26s ease-out both}
 @keyframes ldkTurn{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:none}}
 
@@ -1582,6 +1591,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
         <svg class="ldk-curve" viewBox="0 0 88 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round"><path d="M2 10.4C19 3.1 33 11.6 52 7.2 66 3.9 76 8.6 86 4.4"/></svg>
         <div class="ldk-poem" id="ldk-poem"></div>
       </div>
+      <span id="ldk-spine" aria-hidden="true">Lòng Đã Cháy Khản Mùa Hoang</span>
       <svg class="tp-waves tp-waves-b" id="ldk-waves" aria-hidden="true"></svg>
       <p class="ldk-hint" id="ldk-hint" aria-hidden="true">/ vuốt ngang để lật /</p>
       <div class="ldk-foot">
