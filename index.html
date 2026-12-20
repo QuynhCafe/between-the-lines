@@ -747,9 +747,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   #ldk-spine{display:block;position:absolute;z-index:3;right:var(--gut);
     top:clamp(120px,17vh,168px);
     writing-mode:vertical-rl;text-orientation:mixed;
-    font-family:var(--mono);font-size:max(10.5px, calc(8.5px * var(--ts)));
-    letter-spacing:.3em;text-transform:uppercase;line-height:1;
-    color:var(--sepia-2);white-space:nowrap;pointer-events:none;user-select:none}
+    font-family:var(--mono);font-weight:700;font-size:clamp(20px, 1.6vw, 26px);
+    letter-spacing:.12em;text-transform:uppercase;line-height:1;
+    color:var(--ink);white-space:nowrap;pointer-events:none;user-select:none;
+    border:1px solid rgba(24,24,24,.42);padding:26px 16px}
 }
 .ldk-read.turn .tp-body{animation:ldkTurn .26s ease-out both}
 @keyframes ldkTurn{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:none}}
@@ -1583,7 +1584,6 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
       <div class="tp-rain tp-rain-r" id="ldk-rain" aria-hidden="true"></div>
       <div class="tp-body">
         <h2 class="tp-title" id="ldk-title"></h2>
-        <p class="tp-viet" id="ldk-viet">Lòng Đã Cháy Khản Mùa Hoang</p>
         <div class="tp-rules">
           <span class="tp-rule dot"></span>
           <span class="tp-caps" id="ldk-cap1"></span>
@@ -7759,7 +7759,7 @@ window.BTL_AUDIO = {
       elNext = document.getElementById('ldk-next'),
       elTitle = document.getElementById('ldk-title'),
       elCap1 = document.getElementById('ldk-cap1'),
-      elViet = document.getElementById('ldk-viet'),
+      elSpine = document.getElementById('ldk-spine'),
       elCount = document.getElementById('ldk-count'),
       elPoem = document.getElementById('ldk-poem'),
       elRain = document.getElementById('ldk-rain'),
@@ -7797,7 +7797,7 @@ window.BTL_AUDIO = {
   (function(){
     var info = null;
     (window.BTL_TAP || []).forEach(function(t){ if (t.id === sec.id) info = t; });
-    if (elViet && info && info.n) elViet.textContent = 'Tập Thơ: ' + info.n;
+    if (elSpine && info && info.n) elSpine.textContent = info.n;
   })();
 
   var idx = 0;
