@@ -604,6 +604,28 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
      var(--ink) turns cream on the dark collections and the label disappears */
   color:#22190F}
 .tp-listen-time{font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.14em;color:var(--sepia-2)}
+
+/* ---------- danh sách bài hát nghe ngay trên trang ---------- */
+.nghe{margin:clamp(4px,1.4vh,12px) 0 clamp(34px,7vh,64px)}
+.nghe-cap{font-family:var(--mono);font-size:max(11px, calc(9px * var(--ts)));letter-spacing:.24em;
+  text-transform:uppercase;color:var(--sepia-2);margin:0 0 clamp(12px,2vh,18px)}
+.nghe-list{border-top:.5px solid var(--line2)}
+.nghe-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(12px,2.2vw,26px);
+  align-items:center;padding:clamp(15px,2.6vh,22px) 0;border-bottom:.5px solid var(--line2)}
+.nghe-main{min-width:0}
+.nghe-t{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0;color:var(--ink);
+  font-size:clamp(calc(19px * var(--ts)), calc(1.7vw * var(--ts)), calc(26px * var(--ts)))}
+.nghe-c{display:block;margin-top:6px;font-family:var(--mono);font-size:max(10px, calc(8.5px * var(--ts)));
+  line-height:1.7;letter-spacing:.08em;color:var(--sepia-2)}
+.nghe-time{font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.14em;
+  color:var(--sepia-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nghe .s4-play{color:#22190F}
+@media (max-width:600px){
+  .nghe-row{grid-template-columns:auto 1fr;row-gap:12px}
+  .nghe-main{grid-column:1 / -1}
+  .nghe-play{justify-self:start}
+  .nghe-time{justify-self:end}
+}
 .s4-p{grid-column:1 / -1;margin:4px 0 0;padding:14px 16px;border:.75px dashed var(--line2);
   font-size:calc(14px * var(--ts));line-height:1.65;color:var(--sepia)}
 .pl-box{display:grid;grid-template-columns:clamp(88px,11vw,132px) minmax(0,1fr);
@@ -1247,6 +1269,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
     <button class="back mono" data-go="home">‹ Trang chủ</button>
     <h2>Thơ Phổ Nhạc</h2>
     <p class="lede note">/ Trân quý từng mối hữu duyên giữa nhạc và thơ, giữa những nghệ sĩ đồng hành - những tâm hồn tri kỷ, trong mỗi hành trình thắp nốt cho chữ đều là một kỷ niệm vô cùng dịu dàng. Xin lưu ký nơi đây, những tuyệt vời này. /</p>
+    <div class="nghe" id="nghe">
+      <p class="nghe-cap">Nghe tại đây</p>
+      <div class="nghe-list" id="nghe-list"></div>
+    </div>
     <p class="tpn-note">Đường link nơi ảnh từng vị nhạc sĩ là lối đi vào không gian YouTube Album những tác phẩm đã phổ thơ.. Đường link nơi giới thiệu là ngôi nhà sáng tác của nhạc sĩ.</p>
     <div class="pl-grid" id="tpn-grid">
       <div class="pl-card">
@@ -8056,6 +8082,64 @@ window.BTL_AUDIO = {
   }
   wire('nm', 'tap-nang-mat');
   wire('by', 'tap-binh-yen');
+})();
+</script>
+<script src="nhac.js?v=1"></script>
+<script>
+/* ---------- danh sách bài hát: một danh sách, một trình phát ---------- */
+(function(){
+  var list = document.getElementById('nghe-list');
+  if (!list) return;
+  var box = document.getElementById('nghe');
+  var songs = window.BTL_SONGS || [];
+  if (!songs.length){ if (box) box.hidden = true; return; }
+  var au = document.getElementById('nghe-audio');
+  if (!au){ au = document.createElement('audio'); au.id = 'nghe-audio'; au.preload = 'none'; document.body.appendChild(au); }
+  var cur = null;
+  function fmt(x){ x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
+  function fmtRound(x){ x = Math.max(0, Math.round(x || 0)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
+  function idle(r){ r.btn.classList.remove('playing'); r.btn.setAttribute('aria-pressed','false'); r.lab.textContent = 'Nghe'; }
+  function stop(){ if (cur){ idle(cur); au.pause(); cur = null; } }
+  function paint(){ if (cur) cur.time.textContent = fmt(au.currentTime) + ' / ' + fmtRound(cur.total); }
+  songs.forEach(function(s){
+    var row = document.createElement('div'); row.className = 'nghe-row';
+    var main = document.createElement('div'); main.className = 'nghe-main';
+    var t = document.createElement('p'); t.className = 'nghe-t'; t.textContent = s.t || 'Chưa đặt tên';
+    var c = document.createElement('span'); c.className = 'nghe-c';
+    c.textContent = 'Nhạc: ' + (s.nhac || '—') + ' · Thơ: ' + (s.tho || '—');
+    main.appendChild(t); main.appendChild(c);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 's4-play nghe-play';
+    btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Nghe ' + (s.t || 'bài này'));
+    var ic = document.createElement('span'); ic.className = 'ic'; btn.appendChild(ic);
+    var lab = document.createElement('span'); lab.textContent = 'Nghe'; btn.appendChild(lab);
+    var time = document.createElement('span'); time.className = 'nghe-time';
+    var rec = { btn: btn, lab: lab, time: time, total: s.dur || 0 };
+    time.textContent = '0:00 / ' + fmtRound(rec.total);
+    row.appendChild(main); row.appendChild(btn); row.appendChild(time);
+    list.appendChild(row);
+    btn.addEventListener('click', function(){
+      if (cur === rec){ stop(); return; }
+      stop();
+      var solA = document.getElementById('sol-audio'), solB = document.getElementById('sol');
+      if (solA && !solA.paused && solB) solB.click();
+      cur = rec;
+      au.src = s.file;
+      rec.time.textContent = '0:00 / ' + fmtRound(rec.total);
+      btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true'); lab.textContent = 'dừng';
+      var p = au.play();
+      if (p && p.catch) p.catch(function(){ if (cur === rec){ idle(rec); cur = null; } });
+    });
+  });
+  au.addEventListener('loadedmetadata', function(){
+    if (cur && isFinite(au.duration) && au.duration > 0){ cur.total = au.duration; paint(); }
+  });
+  au.addEventListener('timeupdate', paint);
+  au.addEventListener('ended', function(){ if (cur){ var r = cur; idle(r); au.currentTime = 0; r.time.textContent = '0:00 / ' + fmtRound(r.total); cur = null; } });
+  if (window.MutationObserver){
+    new MutationObserver(function(){
+      if (cur && document.body.getAttribute('data-view') !== 'tho-pho-nhac') stop();
+    }).observe(document.body, {attributes:true, attributeFilter:['data-view']});
+  }
 })();
 </script>
 </body>
