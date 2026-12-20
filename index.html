@@ -6,6 +6,7 @@
 <title>Between Lines · Giữa Những Dòng</title>
 <link rel="stylesheet" href="fonts.css?v=cg1">
 <link rel="stylesheet" href="fonts-ebg.css?v=eb1">
+<link rel="stylesheet" href="fonts-whisper.css?v=w1">
 <style>
 :root{
   --ts:1.1;
@@ -736,6 +737,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   font-family:var(--serif);font-style:italic;font-size:calc(14px * var(--ts));letter-spacing:.02em;
   color:var(--sepia-2);opacity:0;transition:opacity .5s ease;pointer-events:none}
 .ldk-hint.on{opacity:1}
+#ldk-title{font-family:"Whisper","EB Garamond",Georgia,serif;font-weight:400;
+  font-size:clamp(calc(44px * var(--ts)), calc(4.9vw * var(--ts)), calc(64px * var(--ts)));
+  line-height:1.12;letter-spacing:0;max-width:22ch;text-wrap:balance;margin:0 0 2px}
+.ldk-fbtn{color:var(--sepia-2)}
 .ldk-read.turn .tp-body{animation:ldkTurn .26s ease-out both}
 @keyframes ldkTurn{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:none}}
 
@@ -1596,7 +1601,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
          trang nguồn có tựa nhưng chưa có câu thơ nào, đang chờ chữ từ tác giả. -->
     <div class="tp-poem">
       <div class="tp-chap"><span class="tp-caps">Những Mùa Lòng Còn Nóng · 12 bài</span>
-        <p class="tp-ptitle">Đoá Mênh Mang</p>
+        <p class="tp-ptitle">Đoá mênh mang</p>
         <p class="tp-st">Em đến từ tiền kiếp trước
 cho ta dịu ngọt những nỗi đau
 em đến như một cơn mưa rào...
@@ -1622,7 +1627,7 @@ dịu dàng lên tiếng...
 cảm ơn trái tim hiền,
 vừa biết... thương em
 thương em!</p>
-        <p class="tp-ptitle">Những Kẻ Mơ Đời Qua Mắt Khổ</p>
+        <p class="tp-ptitle">Những kẻ mơ đời qua mắt khổ</p>
         <p class="tp-st">Mưa giăng mắc
 Áng mây buồn tịch lặng
 Âm thanh đời ngả nghiêng phố vắng
@@ -1654,7 +1659,7 @@ Ru em
 Nửa cuộc tình bỡ ngỡ
 Ru ta
 Nửa giấc mơ... lạc loài.</p>
-        <p class="tp-ptitle">Em Bé Của Riêng Tôi</p>
+        <p class="tp-ptitle">Em bé của riêng tôi</p>
         <p class="tp-st">Tôi gọi em là người đàn bà...
 đi qua bão giông để thấy mình được sống
 như đóa hoa đẹp rạng ngời
@@ -1692,7 +1697,7 @@ Là mãi mãi
 Là tình
 Em... một khoảnh khắc
 Một... bình minh.</p>
-        <p class="tp-ptitle">Ru Em Mùa Mưa Đêm</p>
+        <p class="tp-ptitle">Ru em mùa mưa đêm</p>
         <p class="tp-st">Mưa nặng hạt rồi, thôi ngủ đi em!
 Giọt nhớ
 Giọt thương
@@ -1726,7 +1731,7 @@ Giấu vào chiếc hôn xa
 Ngủ đi em
 Ngủ đi em
 Mưa... sẽ đón em về nhà.</p>
-        <p class="tp-ptitle">Một Nửa Là Tình</p>
+        <p class="tp-ptitle">Một nửa là tình</p>
         <p class="tp-st">Em không thể hiểu được điều tôi sắp nói đây
 Sâu thẳm trong phiến đá lì lợm trơ cứng này, là trái tim có dòng máu đỏ
 Tôi yêu em, ừ em biết đó!
@@ -1772,7 +1777,7 @@ Sau quách thành thương nhớ
 Tình yêu là gì?
 Tình yêu bắt đầu từ đâu?
 Tôi không biết nữa.</p>
-        <p class="tp-ptitle">Chỉ Còn Một Khoảnh Khắc</p>
+        <p class="tp-ptitle">Chỉ còn một khoảnh khắc</p>
         <p class="tp-st">Khoảnh khắc... anh chạm vào lòng tay em
 sau tháng tháng - năm năm
 sau cách xa biền biệt
@@ -1804,7 +1809,7 @@ Nở rụt rè trong đêm thanh vắng
 Khoảnh khắc này…
 Là em
 Là anh.</p>
-        <p class="tp-ptitle">Vùi Sâu Vào Lấp Lánh</p>
+        <p class="tp-ptitle">Vùi sâu vào lấp lánh</p>
         <p class="tp-st">Em sẽ không thắp đêm tìm anh
 Hãy gặp em khi bình minh hừng sáng
 Nơi giọt nắng đất trời khơi rạng
@@ -1836,7 +1841,7 @@ Vun đầy em đi!
 Vùi lấp đi những nhạt nhòa...
 Chân trời kia
 Viễn lòng mùa nắng tỏa.</p>
-        <p class="tp-ptitle">Vườn Nắng Đã Vương Đầy Tiếng Thương</p>
+        <p class="tp-ptitle">Vườn nắng đã vương đầy tiếng thương</p>
         <p class="tp-ptitle">Em về lại khu vườn ngọc lan tây</p>
         <p class="tp-st">Tiếng chim líu lo, đắp cho đầy rạ rơm trên chiếc tổ
 Em nhớ chúng mình ngồi đó
@@ -1862,7 +1867,7 @@ Tìm em đi, hoang ảnh đời thênh thang
 Hương ngọc tây
 Bình minh đó, nơi đây
 Vườn nắng đã vương đầy... tiếng thương.</p>
-        <p class="tp-ptitle">Lạ Lẫm Một Tình Yêu</p>
+        <p class="tp-ptitle">Lạ lẫm một tình yêu</p>
         <p class="tp-st">Ta thêu mộng trên vách tình hoa
 Ru em mùa mơ lá
 Lời ru à ơi...
@@ -1885,7 +1890,7 @@ Ta yêu say...
 Yêu điên...
 Vườn trần gian thắm một đóa yêu hiền
 Em có biết?</p>
-        <p class="tp-ptitle">Được Anh Yêu Một Khắc</p>
+        <p class="tp-ptitle">Được anh yêu một khắc</p>
         <p class="tp-st">Trong thế giới cuồng quay
 Tháng năm tháng đổ đầy
 Em gặp anh, gặp anh…
@@ -1915,7 +1920,7 @@ Xin được làm tri kỷ
 Loang nửa trang thơ người
 Một mai này, cát bụi
 Thơ đã từng chung đôi</p>
-        <p class="tp-ptitle">Lá Trên Cành Ngủ Mơ</p>
+        <p class="tp-ptitle">Lá trên cành ngủ mơ</p>
         <p class="tp-st">Ta ru em mùa thu...
 Ru vết thời gian nghiêng lòng tình tự
 Ru tháng năm hoang vu... mưa gió trời giăng phủ
@@ -1938,7 +1943,7 @@ Ta vẫn ru em... mùa thu
 trong giấc mơ muộn sầu.</p>
       </div>
       <div class="tp-chap"><span class="tp-caps">Ảo Ảnh · 12 bài</span>
-        <p class="tp-ptitle">Hoang Ảnh</p>
+        <p class="tp-ptitle">Hoang ảnh</p>
         <p class="tp-st">Anh sẽ không thể vẽ đêm
 Khi đôi môi em như vệ rừng mùa Hạ cháy
 Nâng giấc mơ anh thành cánh chim trốn chạy
@@ -1960,7 +1965,7 @@ Khi màu đêm thì thầm lời tình ái
 Anh chỉ là người đàn ông giữa đêm hè thơ dại
 Mê sảng gọi tên em giữa hoang ảnh lâu đài
 Anh vẫn… không thể vẽ đêm!</p>
-        <p class="tp-ptitle">Đêm Cháy</p>
+        <p class="tp-ptitle">Đêm cháy</p>
         <p class="tp-st">đêm vỡ trên vết thời gian
 đôi môi tình nứt nẻ
 mùa xuân trượt qua tuổi trẻ
@@ -1989,7 +1994,7 @@ trăng nghiêng đổ qua thềm
 đường cong em đổ xuống...
 sóng sánh
 ngôi thiên đường.</p>
-        <p class="tp-ptitle">Embracing - Lần nữa lại từ đầu</p>
+        <p class="tp-ptitle">Embracing - lần nữa lại từ đầu</p>
         <p class="tp-st">Hãy hôn lên những ngón tay em buồn
 Những ngón tay cố tìm thương giữa miên trường khổ hạnh
 Sạn chai màu ánh nắng
@@ -2015,7 +2020,7 @@ Rã rời ôm cơn buốt lòng tư lự
 Hôn em đi, lần nữa lại từ đầu
 Thời gian nào cất giữ!
 Nỗi nhớ màu phong thư.</p>
-        <p class="tp-ptitle">Love Shakes - Tình Em</p>
+        <p class="tp-ptitle">Love Shakes - tình em</p>
         <p class="tp-st">Tình yêu em như một dòng sông
 Tưới vào niềm anh mùa hy vọng
 Sống
@@ -2042,7 +2047,7 @@ Vào mù khơi
 Anh trong tình em...
 Mê sảng
 Tơi bời.</p>
-        <p class="tp-ptitle">Love Shakes - Tình Anh</p>
+        <p class="tp-ptitle">Love Shakes - tình anh</p>
         <p class="tp-st">Tình yêu anh như một áng đêm
 Bao phủ em bằng ngọt mềm, ẩn dụ
 Em cư trú
@@ -2075,7 +2080,7 @@ Tan tành.
 Em đấu tranh
 Em gìn giữ
 Như đám rêu phong cố tình bám trụ, vào trơn trượt suối hồ’’</p>
-        <p class="tp-ptitle">Mưa Rơi Trên Vách Tình Đêm</p>
+        <p class="tp-ptitle">Mưa rơi trên vách tình đêm</p>
         <p class="tp-st">Mưa... mưa rơi trên tiếng thơ em buồn
 Mưa... mưa rơi trên phím tơ tôi tìm...
 Mùa trời khúc khích bên nhau
@@ -2106,7 +2111,7 @@ Mưa nên....
 Đôi phút lạ quen
 Một cuộc tình dặm trường thương nhớ... triền miên
 Mưa rơi... trên vách tình đêm!</p>
-        <p class="tp-ptitle">Xin Đêm Ru Em Biết Hồn Nhiên</p>
+        <p class="tp-ptitle">Xin đêm ru em biết hồn nhiên</p>
         <p class="tp-st">em biết đó…
 có những mùa thu
 đổ xuống từ vô tận
@@ -2163,7 +2168,7 @@ trái tim hiền hòa giấc mơ thiêng…
 xin đêm ru em…
 biết hồn nhiên…
 biết hồn nhiên…</p>
-        <p class="tp-ptitle">Soaking - Hoà Giấc</p>
+        <p class="tp-ptitle">Soaking - hoà giấc</p>
         <p class="tp-st">Em trong tôi hơi thở
 Huyễn hoặc trời  như thơ
 Làn da đêm nức nở
@@ -2187,7 +2192,7 @@ Mưa đêm trời ái ân
 Em trong tôi, lặng thầm
 Du giấc mùa trăm năm
 Hòa đẫm.</p>
-        <p class="tp-ptitle">In Veins - Mạch Tình</p>
+        <p class="tp-ptitle">In Veins - mạch tình</p>
         <p class="tp-st">Đêm không thể gói những giấc mơ
 Lấp đầy cơn mộng mị
 Giữa cơn say muội tình và lý trí...
@@ -2214,7 +2219,7 @@ Hoang mừng đầy mê hoặc
 Và rồi em biến mất... trong một giấc không tên!
 Tôi ngồi lại với đêm
 Gió lênh đênh.</p>
-        <p class="tp-ptitle">Nắng Đêm</p>
+        <p class="tp-ptitle">Nắng đêm</p>
         <p class="tp-st">đêm đổ dài lên thiên thai
 lên giấc mơ đời
 ngôi sao xa
@@ -2229,7 +2234,7 @@ không giọt nắng đêm đọng trên nét ngọc ngà
 không hương trầm ru uẩn say vành biên giới
 từ em giấc mơ còn dịu vợi
 từ tôi lấm tấm mùa huân khơi.</p>
-        <p class="tp-ptitle">Anh Có Muốn Vẽ Em?</p>
+        <p class="tp-ptitle">Anh có muốn vẽ em?</p>
         <p class="tp-st">Anh có muốn vẽ em trong phản màu mộng tưởng?
 Người đàn bà bước ra từ mất - được, thuộc về anh
 Vẽ em bằng tất cả dịu dàng và nổi loạn nơi anh
@@ -2286,7 +2291,7 @@ Vẽ em đi
 Vẽ em thêm!
 Những giấc êm đềm…
 Trên tấm toan màu cổ tích.</p>
-        <p class="tp-ptitle">Đêm Hồng Hạc</p>
+        <p class="tp-ptitle">Đêm hồng hạc</p>
         <p class="tp-st">Lại gần đây em, bên đời nhau mùa cỏ ướt
 Mưa đã... lấm lem
 trời hoàng hôn trút ngược
@@ -2324,7 +2329,7 @@ Sợi hiu hắt
 Sợi buồn.</p>
       </div>
       <div class="tp-chap"><span class="tp-caps">Những Kẻ Ôm Mưa · 10 bài</span>
-        <p class="tp-ptitle">Xin Yêu Nhau Thêm Một Lần Thôi</p>
+        <p class="tp-ptitle">Xin yêu nhau thêm một lần thôi</p>
         <p class="tp-st">Tình yêu em ơi,
 đôi khi lòng đau rã rời
 Mùa như hôn mê
@@ -2368,7 +2373,7 @@ khoảnh khắc này
 là chúng ta
 xin yêu nhau
 thêm một lần thôi…</p>
-        <p class="tp-ptitle">Điệu Blues Hời</p>
+        <p class="tp-ptitle">Điệu blues hời</p>
         <p class="tp-st">Hương gió biển thổi mặn thêm
 Màu trăng nhàu cuối phố
 phờ phạc tóc mây
@@ -2383,7 +2388,7 @@ cũng chỉ là
 cơn mơ
 giữa những phiến lòng người
 đã bạc lấm mấy mươi...</p>
-        <p class="tp-ptitle">Trên Vùng Thương Nhớ Này</p>
+        <p class="tp-ptitle">Trên vùng thương nhớ này</p>
         <p class="tp-st">Đêm dày sâu...
 đêm chìm vào đêm
 thầm kín
@@ -2408,7 +2413,7 @@ lòng lại mới
 Đêm vời vợi
 Em đó - tôi đây
 Trên vùng thương nhớ này</p>
-        <p class="tp-ptitle">Vầng Ái Ngữ Loang Mờ</p>
+        <p class="tp-ptitle">Vầng ái ngữ loang mờ</p>
         <p class="tp-st">Người đan phím tơ nhàu đêm cung cấm
 Trải nốt tình da diết mộng thiên thanh
 Tôi nắn nót vần âm từ cùng tận
@@ -2433,7 +2438,7 @@ Ngữ lòng chuốc nốt tình tràn lên gió
 Sảng mê mùa miết muội từng cung tơ
 Giọt mưa đẫm màn đêm chừ nhắc nhớ
 Hát lên đi, vần ái ngữ loang mờ.</p>
-        <p class="tp-ptitle">Ru Một Đêm Mưa</p>
+        <p class="tp-ptitle">Ru một đêm mưa</p>
         <p class="tp-st">Ngủ đi gối mộng chiếu hoang
 Mành mưa đã dột loang lời thơ đêm
 Mùa xưa giọt nắng ru em
@@ -2454,12 +2459,12 @@ Ngủ đi, dẫu giấc lỡ làng
 Ngày mai thắp lại mơn man những gì...
 Ngủ đi anh!
 Ngủ đi anh!</p>
-        <p class="tp-ptitle">Thiên Cầu Cô Đơn</p>
+        <p class="tp-ptitle">Thiên cầu cô đơn</p>
         <p class="tp-st">Tình ơi tôi lại ru em
 Ru từng rạn vỡ lòng em đượm sầu
 Ru niềm khát vọng nông sâu
 Bừng lên giữa chốn thiên cầu cô đơn</p>
-        <p class="tp-ptitle">Xuôi Theo Dòng Lục Bát</p>
+        <p class="tp-ptitle">Xuôi theo dòng lục bát</p>
         <p class="tp-st">Tay chạm hư vô
 Mơ hồ tình mụ mị
 Cơn gió thầm thì trên đỉnh ngọn sầu đông
@@ -2505,7 +2510,7 @@ Lời ru đã nhuốm màu hoang hoải
 Mà yêu ái… còn xa
 Tôi ru tôi…
 Tình tội tháng ngày qua.</p>
-        <p class="tp-ptitle">Trái Tim Hoang Vu</p>
+        <p class="tp-ptitle">Trái tim hoang vu</p>
         <p class="tp-st">Chiều nhạt nắng
 Miền tôi, mùa Thu về ngang
 Bước chân khẽ khàng
@@ -2532,7 +2537,7 @@ Mà tình còn đong đầy trên đỉnh chiều chót vót
 Ôi đời là mật ngọt!
 Hay đời là phù du?
 Nơi em... bồng bềnh một trái tim hoang vu.</p>
-        <p class="tp-ptitle">Hư Vô</p>
+        <p class="tp-ptitle">Hư vô</p>
         <p class="tp-st">Mành đêm ru tiếng thở dài
 Lồng tim nhân loại mệt nhoài ái - si
 Trên vùng dĩ vãng lỡ thì
@@ -2609,7 +2614,7 @@ Anh vắng em Mùa Thu
 Anh vắng em trời ngâu
 Ôi anh vắng em!
 Vắng em đến ngàn sau!</p>
-        <p class="tp-ptitle">Thu Đốt Lá Trên Vách Tình Hoa</p>
+        <p class="tp-ptitle">Thu đốt lá trên vách tình hoa</p>
         <p class="tp-st">Ta tìm em, Thu uẩn sầu mơ lá hoen say
 trong bể đời đắm đuối khôn may
 trong mòn mong nửa vời đầy oan trái
@@ -2633,7 +2638,7 @@ Thu… đốt lửa tình
 Vàng võ đời mình… Thu ơi!
 Ta đốt lòng mình
 Huyên náo, lặng thầm, thương em!</p>
-        <p class="tp-ptitle">Khi Loài Người Nói Về Tình</p>
+        <p class="tp-ptitle">Khi loài người nói về tình</p>
         <p class="tp-st">Khi loài người nói về tình yêu
 Bóng trăng màu phủ dụ
 Những lời yêu trên vùng đau thú
@@ -2666,7 +2671,7 @@ Mùa cứ trôi như một vết thương
 Bóng thời gian gõ nhịp
 Níu gì trái tim đó
 Ngoài những điều mông lung?</p>
-        <p class="tp-ptitle">Nỗi Nhớ Mang Tên Em</p>
+        <p class="tp-ptitle">Nỗi nhớ mang tên em</p>
         <p class="tp-st">Anh nhìn vào khoảng trống của lòng đêm
 Vô tận
 Mênh mang
@@ -2694,7 +2699,7 @@ Anh nhìn vào tháng ngày êm đềm
 Nửa giấc mơ chưa tròn vùng ân ái
 Anh chỉ thấy trái tim không thể trốn chạy
 Một nỗi nhớ... mang tên em... mang tên em... mang tên em.</p>
-        <p class="tp-ptitle">Một Nốt Tình Điên</p>
+        <p class="tp-ptitle">Một nốt tình điên</p>
         <p class="tp-st">Hoàng hôn đang dần rơi,  anh yêu dấu!
 Nắng đã tắt
 Tình em màu bóng mây
@@ -2737,7 +2742,7 @@ Quách thành tình nương náu...
 Em
 Có biết đâu....
 Một nốt sầu hoen đêm!</p>
-        <p class="tp-ptitle">Lắng Nghe Tình Rong Rêu</p>
+        <p class="tp-ptitle">Lắng nghe tình rong rêu</p>
         <p class="tp-st">Ta đã ngồi... dưới đêm thâu
 Người rời tay... người xa xôi nỗi nhớ
 Tiếng đêm say nức nở
@@ -2772,7 +2777,7 @@ Lần tên nhau trong đôi mắt mỏi
 Rồi phân ly xa nhau phút cuối
 Hoang vắng ôi.... những mùa mưa bay
 Đăm đắm ôi... nốt sầu trên vai .</p>
-        <p class="tp-ptitle">Giã Biệt</p>
+        <p class="tp-ptitle">Giã biệt</p>
         <p class="tp-st">Một làn khói bay dày đêm mộng tưởng
 Vầng trăng cong môi ngả xuống
 Đêm lấp lánh đêm
@@ -2795,7 +2800,7 @@ Bay qua vùng thương nhớ
 Phấp phới ru, sợi tình mùa tan vỡ
 Giã biệt này,
 Thật sao?</p>
-        <p class="tp-ptitle">Tuyệt Giao</p>
+        <p class="tp-ptitle">Tuyệt giao</p>
         <p class="tp-st">Em yêu dấu,
 Cuộc đời này mãi vậy...
 Sóng gió
@@ -2873,7 +2878,7 @@ Nếu có mỹ từ nào có thể miết xuống ngôi đêm
 Tôi sẽ buộc lòng viết xuống
 Để cứu rỗi tôi - em trong cơn sầu muộn
 Nhưng… tôi cần quên đi!</p>
-        <p class="tp-ptitle">Buồn Thế Kỷ</p>
+        <p class="tp-ptitle">Buồn thế kỷ</p>
         <p class="tp-st">Rót đi buồn thế kỷ
 Vào lòng điên,
 vốn dĩ cũng quen rồi!
@@ -2949,7 +2954,7 @@ Cạn khản màu môi luống
 Cạn mơ cạn phiến mùa bạc nhược
 Cạn em
 Cạn cả một trời thương!</p>
-        <p class="tp-ptitle">Một Ngày Tin Yêu Khép Lại</p>
+        <p class="tp-ptitle">Một ngày tin yêu khép lại</p>
         <p class="tp-st">Rồi một ngày đôi mi em khép lại
 Anh sẽ không nhận ra...
 Em trong giọt mưa đêm
@@ -2985,7 +2990,7 @@ Không đôi bàn tay hứng
 Anh sẽ không nhận ra em...
 Một hồn thơ vô tướng...  lấm lem
 Sầu hồn nhiên.</p>
-        <p class="tp-ptitle">Những Cơn Đau Nguyên Hình</p>
+        <p class="tp-ptitle">Những cơn đau nguyên hình</p>
         <p class="tp-st">Có thể em sẽ viết những lời thơ vụn gãy
 Như ánh nắng thưa mỏng hao gầy
 Thần kinh vành não trái oằn vây, sưng tấy
@@ -3028,7 +3033,7 @@ Những cơn đau nguyên hình
 Phủ đầy thân dại
 Tâm cạn mòn
 Thương thay!</p>
-        <p class="tp-ptitle">Lưng Chừng Bình Minh</p>
+        <p class="tp-ptitle">Lưng chừng bình minh</p>
         <p class="tp-st">Bình minh ngủ quên
 Vầng thơ thôi phát sáng
 Anh đi về phía nắng
@@ -3057,7 +3062,7 @@ Gió thổi tung những lời thơ nồng cháy
 Trái tim đầy hoang vu
 Em bỏ quên đôi phép tu từ
 Tình... bẻ cong con chữ.</p>
-        <p class="tp-ptitle">Hoang Vu Một Mùa Thu</p>
+        <p class="tp-ptitle">Hoang vu một mùa thu</p>
         <p class="tp-st">Mùa thu co ro trên phố vắng
 Lá rụng muôn trùng trăm năm
 Em đứng trầm mình nghe hồn lá
@@ -3086,7 +3091,7 @@ Và tự đó lời thơ em mỏng
 Lạc mềm như tiếng thở ban đầu
 Vây dấu ái lên mùa thu trông ngóng
 Tôi -  vẽ vời cơn nhau!</p>
-        <p class="tp-ptitle">Diễm Tình Một Cơn Đau</p>
+        <p class="tp-ptitle">Diễm tình một cơn đau</p>
         <p class="tp-st">Ta vẫn bước...
 giữa đời hoang
 Nghe lá hát
@@ -3106,7 +3111,7 @@ ru vết hôn mê vật vờ
 tha thiết mối tình điên
 như giấc dã tràng... se bến cát mù khơi
 diễm tình sao… cơn đau hời!</p>
-        <p class="tp-ptitle">Bước Tango Lưu Đày</p>
+        <p class="tp-ptitle">Bước tango lưu đày</p>
         <p class="tp-st">bài ca anh hát
 dòng thư cũ
 lời thư như gió trời nghiêng mưa
@@ -3126,7 +3131,7 @@ anh ngồi với anh
 tỉnh hay mơ?</p>
       </div>
       <div class="tp-chap"><span class="tp-caps">SẦU ĐÃ XUỐNG THẤP · 7 bài</span>
-        <p class="tp-ptitle">Huyễn Mộng</p>
+        <p class="tp-ptitle">Huyễn mộng</p>
         <p class="tp-st">Xin em ru giấc ái mơ huyền thoại
 Đã vùi sâu trong lơ đễnh loài người
 Những giấc mơ phủ đầy màu hoa bưởi
@@ -3151,7 +3156,7 @@ Này em hỡi giữ tình tôi riêng cõi
 Viễn du lòng xin giữ cất riêng ngôi
 Tay nâng giấc mộng hoành thêm đắm đuối
 Ru tôi đi! Huyễn mộng ái mơ người.</p>
-        <p class="tp-ptitle">Ẩn Dụ Đêm</p>
+        <p class="tp-ptitle">Ẩn dụ đêm</p>
         <p class="tp-st">Ẩn dụ đêm...
 những mảng màu sáng - tối im lìm
 tiếng côn trùng ngoài vườn khuya hát vội
@@ -3182,7 +3187,7 @@ hao gầy em, lãng phai em...
 ảo huyền từ tiền kiếp
 Ta đã nhìn thấy em
 mầu nhiệm... lấm lem sầu, hồn nhiên.</p>
-        <p class="tp-ptitle">Giấc Dại Khờ</p>
+        <p class="tp-ptitle">Giấc dại khờ</p>
         <p class="tp-st">Em... đã từng nói yêu tôi dại khờ
 Những lời yêu trên bờ môi tuổi trẻ
 Những lời yêu vượt ngoài dâu bể
@@ -3203,7 +3208,7 @@ Tôi nhìn em sau tất cả cung đường
 Sao màu son vẫn buồn tráng lệ?
 Buốt lòng tôi đến thế
 Hỡi dại khờ em!</p>
-        <p class="tp-ptitle">Mùa Lá Chiêm Bao</p>
+        <p class="tp-ptitle">Mùa lá chiêm bao</p>
         <p class="tp-st">Mùa lá chiêm bao... rơi rụng xuống xuân xanh
 Rừng Thu đau hoang... như tỉnh giấc trăm năm
 Những trái tim tình nhân... tay qua tay thật nhanh...
@@ -3237,7 +3242,7 @@ mắt đêm đắm sầu em hỡi
 hạnh phúc xa tầm tay với
 Thu đứng bên thềm không nói
 Lấm lem mắt huyền lẻ loi.</p>
-        <p class="tp-ptitle">Ngụ Ngôn</p>
+        <p class="tp-ptitle">Ngụ ngôn</p>
         <p class="tp-st">Người ta nói về tình yêu
 Niềm tin
 Trăm năm
@@ -3251,7 +3256,7 @@ Em…
 Đứng bên ngoài khúc ca lãng mạn
 Bên ngoài tình yêu
 Em nói về tình tôi trong… hữu hạn, tiêu điều.</p>
-        <p class="tp-ptitle">Lem Luốc Một Mùa Thu</p>
+        <p class="tp-ptitle">Lem luốc một mùa thu</p>
         <p class="tp-st">Ta cứ mãi thêu đời mình bằng ngôn từ còm cõi
 Như cánh bướm sầu chắp cánh kén xuyên đêm
 Như loài chim thiên cổ mãi bay tìm
@@ -3286,14 +3291,14 @@ Ta sống sót mà thơ khản lòng đau
 Ví dầu ôi, những mảng mầu mắc đọa
 Ngữ điệu nào bôi xóa
 Cho ta trở về tinh khôi?</p>
-        <p class="tp-ptitle">Sầu Đã Xuống Thấp</p>
+        <p class="tp-ptitle">Sầu đã xuống thấp</p>
         <p class="tp-st">Ừ thôi đoản khúc tình ca
 Bên tòa nắng khảm vỡ òa mộng nhau
 Mùa em mộng ấp trăng cao
 Mùa tôi sầu thấp, xạc xào gió lên.</p>
       </div>
       <div class="tp-chap"><span class="tp-caps">Ngồi Nhặt Tàn Tro · 8 bài</span>
-        <p class="tp-ptitle">Lưng Chừng Một Mùa Đông</p>
+        <p class="tp-ptitle">Lưng chừng một mùa đông</p>
         <p class="tp-st">Nỗi buồn như sợi khói đầu đông
 Lam biếc chiều trên tóc
 Em hanh hao gầy rộc
@@ -3310,7 +3315,7 @@ Em bằng lòng nhiêu khê
 Tôi - em hai phiến người, hai cuộc
 Những nỗi buồn mực thước
 Rơi trượt vào mùa đông</p>
-        <p class="tp-ptitle">Hoang Tưởng Khôn Kham</p>
+        <p class="tp-ptitle">Hoang tưởng khôn kham</p>
         <p class="tp-st">Em uống tình anh như rượu đắng
 Vị trăng sầu niên kỷ lả khô ran
 Em uống tình anh vào thanh quản
@@ -3331,7 +3336,7 @@ Em uống tình anh đến cạn lời
 Đến khôn kham mùa em và hoang tưởng
 Khúc tình lỡ em - anh cùng hợp xướng
 Là viễn tình... em vẽ suốt mùa xuân</p>
-        <p class="tp-ptitle">Anh Ru Gì Cho Em?</p>
+        <p class="tp-ptitle">Anh ru gì cho em?</p>
         <p class="tp-st">Anh ru gì… cho em...
 Lời phong kín rêu buồn
 Giấu trong chiều cổ tích…
@@ -3354,7 +3359,7 @@ Một diễm tình mồ côi
 Một hoang vu lạc loài
 Anh ru gì cho em...
 Anh ru gì… cho em?</p>
-        <p class="tp-ptitle">Ru Mùa Em Trên Đỉnh Muộn Sầu</p>
+        <p class="tp-ptitle">Ru mùa em trên đỉnh muộn sầu</p>
         <p class="tp-st">Tình yêu này...
 Anh viết cho em...
 ru mùa em trên đỉnh muộn sầu
@@ -3397,7 +3402,7 @@ Dẫu mai này… hoang vắng trăm năm
 Dẫu mai này...
 quên lãng...
 tên anh...</p>
-        <p class="tp-ptitle">Ru Nhau Qua Vết Lầm Than</p>
+        <p class="tp-ptitle">Ru nhau qua vết lầm than</p>
         <p class="tp-st">Tôi ngồi đây...
 nghe lá buồn bay qua phố nhỏ
 Tình yêu... vẫn tình yêu đó
@@ -3436,7 +3441,7 @@ Tôi ru em... qua vết lầm than
 ru em quên mưa gió buồn hoang
 ... ngủ... ngủ đi em...
 dẫu tình phai tàn.</p>
-        <p class="tp-ptitle">Điệu Ru Mùa Em</p>
+        <p class="tp-ptitle">Điệu ru mùa em</p>
         <p class="tp-st">Một đêm gió nghiêng thu, trong bóng đêm lặng lẽ
 Anh mang đến cho em… một chiếc lá tình yêu
 Vườn khuya dưới đêm mưa, tình yêu trong hơi thở
@@ -3473,7 +3478,7 @@ Lặng im mái tóc em
 Buồn tênh tiếng hát em
 Nói đi anh, xa em…
 Lời ru đêm qua đêm.</p>
-        <p class="tp-ptitle">Mùa Hè Trên Da</p>
+        <p class="tp-ptitle">Mùa hè trên da</p>
         <p class="tp-st">Tôi nhắm nghiền đôi mắt
 nghe mùa hè chảy dọc trên da…
 em đi qua
@@ -3505,7 +3510,7 @@ biền biệt quên
 Nắng vẫn rót qua thềm
 Tôi nhắm nghiền đôi mắt…
 nghe mùa hè khắc sẹo trên da.</p>
-        <p class="tp-ptitle">Đóa Thương Cũ Ngủ Vùi</p>
+        <p class="tp-ptitle">Đóa thương cũ ngủ vùi</p>
         <p class="tp-st">Vệt nắng mỏng phơi chiều lồng lộng nhớ
 Hương rừng thiêng còn đẫm vị em - anh
 Mùa Thu kể đêm ái tình dang dở
@@ -3572,7 +3577,7 @@ em
 đắng cho lời tình lên ngôi
 lần cuối
 rồi thôi.</p>
-        <p class="tp-ptitle">Xin Lỗi Mưa Xưa</p>
+        <p class="tp-ptitle">Xin lỗi mưa xưa</p>
         <p class="tp-st">Xin lỗi tình yêu, bình minh và mây gió
 Ta đã trao những lời thương bỏ ngỏ, chung chiêng
 Xin lỗi đóa xuyến chi thinh lặng nở bên thềm
@@ -3596,7 +3601,7 @@ Xin lỗi mùa trăng trầm mặc
 Vời vợi buồn em... rưng rưng
 Xin lỗi rừng thiêng, vườn khuya tha thiết nụ hôn gần...
 Một đoản tình, mơ mãi trăm năm…</p>
-        <p class="tp-ptitle">Phía Sau Chúng Ta</p>
+        <p class="tp-ptitle">Phía sau chúng ta</p>
         <p class="tp-st">Em giấu buồn em vào ngực trái
 Anh giận lòng xoa tay
 Phố chừng quen, phố giờ mù xa lại
@@ -3615,7 +3620,7 @@ Ta đâu biết
 Thời gian không trở lại
 Thời gian cứ đến...
 Thời gian bay...</p>
-        <p class="tp-ptitle">Đốm Sáng Vô Hình</p>
+        <p class="tp-ptitle">Đốm sáng vô hình</p>
         <p class="tp-st">Em xoa tay
 Giấu đi chông chênh sợi chỉ đời đứt gãy
 Mưa bay ngang khung trời sưng tấy
@@ -3640,7 +3645,7 @@ Lời thơ đau xô xát nửa ngôi hồn
 Em viết tên nỗi buồn, ai đã từng đặt xuống
 Lục bát ngày mưa dã dầm đêm sầu muộn
 Ru những ngày không nhau.</p>
-        <p class="tp-ptitle">Đoạn Mưa Qua</p>
+        <p class="tp-ptitle">Đoạn mưa qua</p>
         <p class="tp-st">Hoàng hôn nào cho anh...
 Và em
 Khi xích đạo ướt mèm ngày mưa bão
@@ -3676,7 +3681,7 @@ Anh khoác tay ôm cơn nắng lụa là
 Em lấm lem phiên ái tình vội vã
 Giấc mơ nào bôi xóa
 Đưa nhau về không nhau!</p>
-        <p class="tp-ptitle">Có Một Người Vừa Đi Qua Phố</p>
+        <p class="tp-ptitle">Có một người vừa đi qua phố</p>
         <p class="tp-st">Có một người vừa đi qua phố
 để lại mùa những đoá mộng mơ
 Có hai người vừa đi qua phố
@@ -3709,7 +3714,7 @@ Có một người vừa đi qua phố
 Buông tay tan vỡ mùa thương đó
 Để xót xa, góc phố chiều chia tay
 Này gió mây... xin lỗi chuyện hôm nay!</p>
-        <p class="tp-ptitle">Nghịch Dòng</p>
+        <p class="tp-ptitle">Nghịch dòng</p>
         <p class="tp-st">Em đi giữa trời nắng
 Tôi về giữa mùa mưa
 Bao nhiêu mùa mất - được
@@ -3726,7 +3731,7 @@ Và rồi trăm năm nữa
 Hay luân hồi kiếp sau
 Em và tôi... có lẽ
 Vẫn chưa cùng lối nhau</p>
-        <p class="tp-ptitle">Determinism - Tọa Độ</p>
+        <p class="tp-ptitle">Determinism - tọa độ</p>
         <p class="tp-st">Buổi sáng không vội vàng
 ánh sáng rơi xuống toang như điểm dừng cuộc lữ
 Một tách trà gừng
@@ -3767,7 +3772,7 @@ cút bắt
 định mệnh nhau!</p>
       </div>
       <div class="tp-chap"><span class="tp-caps">Vệt Xám Tàn Dư · 9 bài</span>
-        <p class="tp-ptitle">Mảng Chàm Lam</p>
+        <p class="tp-ptitle">Mảng chàm lam</p>
         <p class="tp-st">Đêm đã rót áng khuya đầy vào tối
 Trên tấm toan, gầy rộc ánh trăng vơi
 Em vẽ đêm ngổn ngang màu viễn tưởng
@@ -3800,7 +3805,7 @@ Anh đứng ngoài bức họa ấy, mông mênh
 Ánh trăng loang... lem luốc mộng trần gian
 Em vẽ mãi ngôi thiên đường ly biệt
 Nơi nỗi buồn nở trắng, một quỳnh lan.</p>
-        <p class="tp-ptitle">Giấc Hôn Mê</p>
+        <p class="tp-ptitle">Giấc hôn mê</p>
         <p class="tp-st">Tay em thắp nụ bình minh màu nắng
 một đóa hoa ngoài vườn tịch lặng, rộ hương
 hoàng hôn ru nửa giấc miên trường
@@ -3819,7 +3824,7 @@ triền sóng cuộn cào thút thít...
 Tôi mong bước em lại về
 Ru nhau mùa tĩnh mịch
 Ru lại giấc hôn mê!</p>
-        <p class="tp-ptitle">Nếu Mùa Đông Bỗng Mang Em Về Lại</p>
+        <p class="tp-ptitle">Nếu mùa đông bỗng mang em về lại</p>
         <p class="tp-st">Ta gửi bình minh vào hoa cúc
 Tháng 11 quắc quay
 Những nụ hôn chưa kịp cài lên tóc
@@ -3845,7 +3850,7 @@ Giữ dùm ta hơi ấm choàng qua vai
 Nếu Mùa Đông bỗng mang em về lại
 Một nụ hôn
 lên tóc nhé, thương này!</p>
-        <p class="tp-ptitle">Anh Có Muốn Nói Điều Gì Với Em Thêm?</p>
+        <p class="tp-ptitle">Anh có muốn nói điều gì với em thêm?</p>
         <p class="tp-st">• Is There Anything Else You'd Like to Tell Me? -
 Thành phố huyên náo đến dại khờ
 Dầm dề sau cơn mưa
@@ -3913,7 +3918,7 @@ Mà sao... mi buồn em mênh mang
 Gió đêm khơi ngàn
 Bóng trăng thiên đàng
 Thôi ta quên!</p>
-        <p class="tp-ptitle">Giữa Đôi Bờ Hư Thực</p>
+        <p class="tp-ptitle">Giữa đôi bờ hư thực</p>
         <p class="tp-st">Chiều mỏng như tơ
 Em giấu buồn sau màu sương nhạt
 Tôi nhặt đôi ba điều chưa kịp hát
@@ -3938,7 +3943,7 @@ Cả tinh cầu tinh tú sáng long lanh
 Giữa đôi bờ hư thực...
 Giữa lưng chừng hạnh phúc...
 Mùa đông và em... thật đến tận cùng.</p>
-        <p class="tp-ptitle">Lam Chiều</p>
+        <p class="tp-ptitle">Lam chiều</p>
         <p class="tp-st">Những cánh hoa mùa xuân
 Tôi nâng niu bằng bàn tay mòn nhẵn
 Giọt buồn nơi khóe mắt
@@ -3991,7 +3996,7 @@ Em sống động
 Em rạng ngời
 Nắng Sài Gòn bỏng giấc tinh khôi
 Ta thiết cần yêu em, một cuộc người.</p>
-        <p class="tp-ptitle">Giấc Mộng Dài</p>
+        <p class="tp-ptitle">Giấc mộng dài</p>
         <p class="tp-st">Chiều còn cõng nắng trên vai
 Còn soi phiến nắng lưng chừng chân mây
 Lòng phiêu lãng hết hôm nay
