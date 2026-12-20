@@ -741,6 +741,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   font-size:clamp(calc(44px * var(--ts)), calc(4.9vw * var(--ts)), calc(64px * var(--ts)));
   line-height:1.12;letter-spacing:0;max-width:22ch;text-wrap:balance;margin:0 0 2px}
 .ldk-fbtn{color:var(--sepia-2)}
+#ldk-cap1{max-width:none;text-wrap:balance}
 .ldk-read.turn .tp-body{animation:ldkTurn .26s ease-out both}
 @keyframes ldkTurn{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:none}}
 
@@ -7716,7 +7717,7 @@ window.BTL_AUDIO = {
     if (!chEl.classList.contains('tp-chap')) return;
     var caps = chEl.querySelector('.tp-caps');
     var label = (caps ? caps.textContent : chEl.textContent).trim();
-    var c = {label: label, name: label.split('·')[0].trim(), poems: []};
+    var c = {no: chaps.length + 1, label: label, name: label.split('·')[0].trim(), poems: []};
     chaps.push(c);
     var poem = null;
     Array.prototype.forEach.call(chEl.children, function(el){
@@ -7748,6 +7749,7 @@ window.BTL_AUDIO = {
       elNext = document.getElementById('ldk-next'),
       elTitle = document.getElementById('ldk-title'),
       elCap1 = document.getElementById('ldk-cap1'),
+      elViet = document.getElementById('ldk-viet'),
       elCount = document.getElementById('ldk-count'),
       elPoem = document.getElementById('ldk-poem'),
       elRain = document.getElementById('ldk-rain'),
@@ -7782,6 +7784,12 @@ window.BTL_AUDIO = {
     window.scrollTo(0, 0);
   }
 
+  (function(){
+    var info = null;
+    (window.BTL_TAP || []).forEach(function(t){ if (t.id === sec.id) info = t; });
+    if (elViet && info && info.n) elViet.textContent = 'Tập Thơ: ' + info.n;
+  })();
+
   var idx = 0;
   function showPage(i){
     if (i < 0) i = 0;
@@ -7789,7 +7797,7 @@ window.BTL_AUDIO = {
     idx = i;
     var f = flat[i];
     elTitle.textContent = f.poem.title;
-    elCap1.textContent = f.chap.name;
+    elCap1.textContent = 'Chương ' + f.chap.no + ': ' + f.chap.name;
     var num = pad(i + 1) + ' / ' + flat.length;
     if (elCount) elCount.textContent = num;
     if (elPageno) elPageno.textContent = num;
