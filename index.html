@@ -60,6 +60,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 .letters{position:absolute;left:0;right:0;top:0;bottom:auto;height:0;pointer-events:none;z-index:0;overflow:hidden}
 .letters span{position:absolute;top:0;left:0;font-family:var(--serif);font-style:italic;
   color:var(--ink);line-height:1;will-change:transform,opacity;transform-origin:50% 50%}
+/* bài thơ đáp xuống khoảng trống dưới con hạc: chữ thật, đọc được, nằm lại */
+.poem-land{position:absolute;z-index:2;margin:0;pointer-events:none;
+  font-family:var(--serif);font-style:italic;color:var(--ink);
+  opacity:0;transition:opacity .55s ease}
+.poem-land p{margin:0}
+.poem-land.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.poem-land{transition:none}}
 
 /* ---------- home ---------- */
 .home-inner{padding:clamp(56px,15vh,150px) var(--gut) 30vh;position:relative;z-index:1}
@@ -884,6 +891,12 @@ window.__onWidthChange = (function(){
 
 <section id="home" class="view on">
     <div class="letters" id="letters" aria-hidden="true"></div>
+  <div class="poem-land" id="poem-land">
+    <p>Em có về qua phố</p>
+    <p>Dẫu tuổi sầu hư hao</p>
+    <p>Về nghe mưa nức nở</p>
+    <p>Những hồn nhiên thuở nào</p>
+  </div>
   <div class="home-inner">
     <header class="mast">
       <div class="mast-title">
@@ -7034,6 +7047,8 @@ var views = {};
   var TITLE_B = 'Between The Lines';
   var POOL = 'aăâbcdđeêghiklmnopqrstuvxy';
   var words = [], title = [], fill = [], ent = 0, built = false;
+  var landEl = document.getElementById('poem-land'), landed = false;
+  var T_LAND = 4.9;
   var MOB = window.innerWidth <= 720, h1Op = '';
   var P = 49.5, T_SETTLE = 4, T_HOLD1 = 10.0, T_FALL1 = 12.5;
   var TA1 = 11.5, TA2 = 13.8, T_A_END = 38;
@@ -7047,10 +7062,23 @@ var views = {};
   function lerp(a, b, k){ return a + (b - a) * k; }
   function elapsed(){ return T0 ? (performance.now() - T0) / 1000 : 0; }
 
+  /* chữ bay xong thi bai tho nam lai, khong bay di nua */
+  function finish(){
+    if (landed) return;
+    landed = true;
+    if (landEl) landEl.classList.add('on');
+    var i;
+    for (i = 0; i < words.length; i++) words[i].el.style.opacity = '0';
+    for (i = 0; i < title.length; i++) title[i].el.style.opacity = '0';
+    for (i = 0; i < fill.length; i++) fill[i].el.style.opacity = '0';
+    if (h1El){ h1El.style.opacity = '1'; h1Op = '1'; }
+    stopLoop();
+  }
   function apply(sec){
     var t = sec % P;
-    var h1want = (t >= TA1 && t < T_FALL2E) ? '0' : '1';
-    if (h1El && h1Op !== h1want){ h1Op = h1want; h1El.style.opacity = h1want; }
+    if (t >= T_LAND){ finish(); return; }
+    /* tựa luôn hiện: chữ bay không được làm tựa biến mất */
+    if (h1El && h1Op !== '1'){ h1Op = '1'; h1El.style.opacity = '1'; }
     var mob = MOB;
     var base = mob ? 0.40 : 0.13, amp = mob ? 0.45 : 0.72, km = mob ? 0.82 : 1;
     var opStan = (base + amp) * km;
@@ -7201,8 +7229,13 @@ var views = {};
     if (mob){
       bx = Math.max(14, (W - pw) / 2);
     } else {
-      bx = Math.min(W * 0.60, W - 26 - pw);
-      if (bx < 14) bx = 14;
+      /* may tinh: dat bai tho ngay duoi con hac, giua cot cua no */
+      if (window.__btlPlaceCrane) window.__btlPlaceCrane();
+      var crc = document.querySelector('.haccrane');
+      var crr = crc ? crc.getBoundingClientRect() : null;
+      if (crr && crr.width) bx = Math.round(crr.left + crr.width / 2 - pw / 2);
+      else bx = Math.min(W * 0.60, W - 26 - pw);
+      bx = Math.max(14, Math.min(bx, W - 26 - pw));
     }
     /* dat probe theo toa do cua layer (khong tru oy): nho vay ket qua khong doi
        du build() chay luc trang da cuon, vi du khi thanh dia chi thu lai */
@@ -7236,6 +7269,13 @@ var views = {};
       }
     }
     layer.removeChild(probe);
+    /* khối thơ thật nằm đúng chỗ chữ sẽ đáp xuống */
+    if (landEl){
+      landEl.style.fontSize = fs + 'px';
+      landEl.style.lineHeight = lh + 'px';
+      landEl.style.left = bx + 'px';
+      landEl.style.top = by + 'px';
+    }
 
     /* tựa: 13 chữ cái đáp đúng vào vị trí từng ký tự của h1 thật, đúng cỡ chữ thật */
     var tfs = mob ? 24 : 44, hcs = null, trecs = [];
@@ -7374,6 +7414,7 @@ var views = {};
     var sec = (now - T0) / 1000;
     ent = Math.min(1, sec / 1.2);
     apply(sec);
+    if (landed) return;
     rafId = requestAnimationFrame(frame);
   }
   function startLoop(){ if (running) return; running = true; rafId = requestAnimationFrame(frame); }
@@ -7401,9 +7442,12 @@ var views = {};
     }, {threshold: 0}).observe(layer);
   }
 
-  function start(){ build(); if (reduce){ ent = 1; apply(T_SETTLE - 0.01); } else run(); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-  else start();
+  function start(){ build(); if (reduce){ ent = 1; apply(0); finish(); } else run(); }
+  /* doi ca phong chu lan anh/bo cuc xong: con hac phai dat cho roi moi do bai tho theo no */
+  var readyN = 0;
+  function readyGo(){ readyN++; if (readyN >= 2) start(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(readyGo); else readyN++;
+  if (document.readyState === 'complete') readyGo(); else window.addEventListener('load', readyGo);
   var rt;
   window.__onWidthChange(function(){
     clearTimeout(rt);
@@ -8246,6 +8290,7 @@ window.BTL_AUDIO = {
     }
   }
   place(); window.__onWidthChange(place); addEventListener('load', place);
+  window.__btlPlaceCrane = place;
 })();
 </script>
 </body>
