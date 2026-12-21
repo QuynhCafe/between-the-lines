@@ -856,8 +856,9 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 .haccrane{display:block;width:100%;height:auto}
 /* con hạc và sợi dây xoay quanh điểm treo trên cùng, như một vật liền */
 @keyframes hacsway{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+@keyframes hacswaym{0%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}100%{transform:rotate(-3.5deg)}}
+@media (max-width:760px){.mast h1{font-size:clamp(30px, 9.4vw, 64px)} .hacpend{width:88px;animation-name:hacswaym;animation-duration:7s}}
 @media (prefers-reduced-motion:reduce){.hacpend{animation:none}}
-@media (max-width:760px){.mast h1{font-size:clamp(30px, 9.4vw, 64px)} .hacpend{width:88px}}
 </style>
 </head>
 <body>
@@ -8199,7 +8200,7 @@ window.BTL_AUDIO = {
       sol=document.querySelector('#sol-stack'), h1=document.querySelector('.mast h1'),
       pend=document.getElementById('hacpend');
   if(!mast||!cue||!sol||!h1||!pend) return;
-  var SWING=8, DROP_MOB=205, DROP_DESK=135;
+  var SWING=8, MOB_RIGHT='-18px', DROP_MOB=150, DROP_DESK=135;
   function place(){
     var mr=mast.getBoundingClientRect(), cr=cue.getBoundingClientRect(), sr=sol.getBoundingClientRect(),
         hr=h1.getBoundingClientRect(), w=pend.offsetWidth, h=pend.offsetHeight;
@@ -8219,11 +8220,8 @@ window.BTL_AUDIO = {
       pend.style.right='auto'; pend.style.left=pl+'px';
     } else {
       /* tren dien thoai: doi cho treo vao trong du cho ca bien do, khong giam goc */
-      var pr=Math.round(swing+(mr.right-innerWidth)+10);
-      if(pr<0) pr=0;
-      over=(mr.right-pr+swing)-maxRight;
-      if(over>0) pr+=Math.ceil(over);
-      pend.style.left='auto'; pend.style.right=pr+'px';
+      /* tren dien thoai: treo sat mep phai, cho phep mot phan hac ra ngoai khung */
+      pend.style.left='auto'; pend.style.right=MOB_RIGHT;
     }
   }
   place(); addEventListener('resize', place); addEventListener('load', place);
