@@ -847,7 +847,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 @media (max-width:720px){.tpn-one .tpn-top{grid-template-columns:minmax(0,1fr);row-gap:14px}.tpn-one .tpn-photo{width:56%;max-width:180px}}
 /* Con hạc treo bên phải hai lối vào */
 .mast{position:relative}
-.hacpend{position:absolute;z-index:0;width:clamp(104px,8.6vw,124px);pointer-events:none}
+.hacpend{position:absolute;z-index:2;width:clamp(104px,8.6vw,124px);pointer-events:none}
 .hacthread{position:absolute;left:50%;bottom:calc(100% - 44.16%);width:1px;height:var(--th,220px);
   transform:translateX(-50%);
   background:linear-gradient(180deg,rgba(126,58,52,0) 0%,rgba(126,58,52,.5) 46%,rgba(126,58,52,.68) 100%)}
@@ -8197,7 +8197,7 @@ window.BTL_AUDIO = {
       sol=document.querySelector('#sol-stack'), h1=document.querySelector('.mast h1'),
       pend=document.getElementById('hacpend');
   if(!mast||!cue||!sol||!h1||!pend) return;
-  var MOB_RIGHT='-17px', DROP_MOB=175, DROP_DESK=105;
+  var MOB_RIGHT='-17px', DROP_MOB=205, DROP_DESK=135;
   function place(){
     var mr=mast.getBoundingClientRect(), cr=cue.getBoundingClientRect(), sr=sol.getBoundingClientRect(),
         hr=h1.getBoundingClientRect(), w=pend.offsetWidth, h=pend.offsetHeight;
