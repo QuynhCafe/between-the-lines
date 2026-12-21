@@ -137,7 +137,7 @@
     el.dataset.page = String(index);
     if (p.kind === 'inside') {
       el.classList.add('coverleaf');
-      el.append(element('p', 'eyebrow', 'Giữa Những Dòng'), element('p', 'author', 'Bản đọc thử'));
+      el.append(element('p', 'eyebrow', 'Giữa Những Dòng...'), element('p', 'author', 'Bản đọc thử'));
     } else if (p.kind === 'title') {
       const title = element('h2', 'leaf-title title-main');
       title.append(element('span', '', 'Lòng Đã Cháy'), ' ', element('span', '', 'Khản Mùa Hoang'));
