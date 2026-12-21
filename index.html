@@ -7228,8 +7228,14 @@ var views = {};
     var bx, by = safeTop + Math.max(0, (room - poemH) / 2);
     if (mob){
       bx = Math.max(14, (W - pw) / 2);
+    } else if (W >= 1024){
+      /* may tinh rong: cot phai, canh trai thang mep trai cua tua */
+      if (window.__btlPlaceCrane) window.__btlPlaceCrane();
+      var hlr = h1El ? h1El.getBoundingClientRect() : null;
+      bx = (hlr && hlr.width) ? Math.round(hlr.left - ox) : Math.min(W * 0.60, W - 26 - pw);
+      bx = Math.max(14, Math.min(bx, W - 26 - pw));
     } else {
-      /* may tinh: dat bai tho ngay duoi con hac, giua cot cua no */
+      /* may tinh bang: dat bai tho ngay duoi con hac, giua cot cua no */
       if (window.__btlPlaceCrane) window.__btlPlaceCrane();
       var crc = document.querySelector('.haccrane');
       var crr = crc ? crc.getBoundingClientRect() : null;
@@ -7239,6 +7245,18 @@ var views = {};
     }
     /* dat probe theo toa do cua layer (khong tru oy): nho vay ket qua khong doi
        du build() chay luc trang da cuon, vi du khi thanh dia chi thu lai */
+    /* khong de dong chu cat qua chu, khong de hac de len chu: neu vuong thi xuong duoi hac */
+    if (!mob && landEl){
+      var pendEl = document.getElementById('hacpend');
+      var prr = pendEl ? pendEl.getBoundingClientRect() : null;
+      if (prr && prr.width){
+        var thX = prr.left + prr.width / 2 - ox;
+        var pL = bx, pR = bx + pw, pT = by, pB = by + poemH;
+        var crossThread = (thX > pL - 2 && thX < pR + 2) && (pT < (prr.bottom - oy));
+        var hitCrane = !(pR < prr.left - ox || pL > prr.right - ox || pB < (prr.top - oy) || pT > (prr.bottom - oy));
+        if (crossThread || hitCrane) by = Math.round(prr.bottom - oy + 26);
+      }
+    }
     probe.style.left = bx + 'px';
     probe.style.top = by + 'px';
 
