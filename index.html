@@ -863,6 +863,22 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 </head>
 <body>
 
+<script>
+/* Chỉ dựng lại bố cục khi BỀ RỘNG đổi thật.
+   Trên điện thoại, cuộn lên xuống làm thanh địa chỉ co giãn nên chỉ chiều cao đổi; nghe theo
+   sự kiện resize thì mọi thứ dựng lại: chữ tản ra lần nữa, bụi và hạc nhảy chỗ. */
+window.__onWidthChange = (function(){
+  var lastW = window.innerWidth, subs = [];
+  window.addEventListener('resize', function(){
+    var w = window.innerWidth;
+    if (Math.abs(w - lastW) < 2) return;
+    lastW = w;
+    for (var i = 0; i < subs.length; i++){ try { subs[i](w); } catch(e){} }
+  }, {passive:true});
+  return function(f){ subs.push(f); };
+})();
+</script>
+
 
   <audio id="sol-audio" src="coi-la-bay.mp3" preload="none"></audio>
 
@@ -7389,7 +7405,7 @@ var views = {};
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
   else start();
   var rt;
-  window.addEventListener('resize', function(){
+  window.__onWidthChange(function(){
     clearTimeout(rt);
     rt = setTimeout(function(){ build(); }, 220);
   });
@@ -7406,6 +7422,7 @@ var views = {};
   function rnd(a,b){ return a + Math.random()*(b-a); }
 
   function rain(layer){
+    if (layer.getAttribute('data-built') === '1' && layer.clientWidth === +(layer.getAttribute('data-w') || 0)) return;
     layer.innerHTML = '';
     var W = layer.clientWidth, H = layer.clientHeight;
     if (!W || !H) return;
@@ -7433,6 +7450,8 @@ var views = {};
       sp.style.transform = 'translate3d(' + (Math.random()*W).toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0) rotate(' + rnd(-17,17).toFixed(1) + 'deg)';
       layer.appendChild(sp);
     }
+    layer.setAttribute('data-built','1');
+    layer.setAttribute('data-w', layer.clientWidth);
   }
 
   function wavePath(x0, x1, base, amp, len, phase, step){
@@ -7503,7 +7522,7 @@ var views = {};
   window.__btlWaves = waves;
   window.__tpDraw = draw;
   var rt;
-  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(draw, 200); });
+  window.__onWidthChange(function(){ clearTimeout(rt); rt = setTimeout(draw, 200); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw();
 })();
 </script>
@@ -8007,7 +8026,7 @@ window.BTL_AUDIO = {
   }
   window.__ntDraw = draw;
   draw();
-  window.addEventListener('resize', function(){ draw(); }, { passive: true });
+  window.__onWidthChange(function(){ draw(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ draw(); });
   var ro = window.ResizeObserver ? new ResizeObserver(function(){ draw(); }) : null;
   if (ro) ro.observe(wrap);
@@ -8086,7 +8105,7 @@ window.BTL_AUDIO = {
     ctx.globalAlpha = 1;
   }
   size(); seed();
-  window.addEventListener('resize', function(){ size(); seed(); }, { passive: true });
+  window.__onWidthChange(function(){ size(); seed(); });
   document.addEventListener('visibilitychange', function(){
     if (document.hidden){ cancelAnimationFrame(raf); }
     else { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
@@ -8207,8 +8226,10 @@ window.BTL_AUDIO = {
     var centre=(cr.top+sr.bottom)/2-mr.top;
     var drop=(window.innerWidth<=760)?DROP_MOB:DROP_DESK;
     pend.style.top=Math.round(centre-h/2+drop)+'px';
-    var attach=h*0.4416, craneTop=mr.top+centre-h/2+drop, topY=0;
-    var th=Math.max(40, Math.round(craneTop+attach-topY));
+    /* do theo toa do trang, khong theo khung nhin: cuon trang thi day chi khong doi */
+    var sy=window.scrollY||document.documentElement.scrollTop||0;
+    var attach=h*0.4416, craneTop=mr.top+sy+centre-h/2+drop;
+    var th=Math.max(40, Math.round(craneTop+attach));
     pend.style.setProperty('--th', th+'px');
     /* bien dung dua tai cho treo hac, cong phan hop bao no ra khi xoay */
     var swing=th*Math.sin(SWING*Math.PI/180)+5, maxRight=innerWidth-8, over;
@@ -8224,7 +8245,7 @@ window.BTL_AUDIO = {
       pend.style.left='auto'; pend.style.right=MOB_RIGHT;
     }
   }
-  place(); addEventListener('resize', place); addEventListener('load', place);
+  place(); window.__onWidthChange(place); addEventListener('load', place);
 })();
 </script>
 </body>
