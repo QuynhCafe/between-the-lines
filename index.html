@@ -847,14 +847,16 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
 @media (max-width:720px){.tpn-one .tpn-top{grid-template-columns:minmax(0,1fr);row-gap:14px}.tpn-one .tpn-photo{width:56%;max-width:180px}}
 /* Con hạc treo bên phải hai lối vào */
 .mast{position:relative}
-.hacpend{position:absolute;z-index:2;width:clamp(104px,8.6vw,124px);pointer-events:none}
+.hacpend{position:absolute;z-index:2;width:clamp(104px,8.6vw,124px);pointer-events:none;
+  transform-origin:50% calc(44.16% - var(--th,220px));
+  animation:hacsway 4s ease-in-out infinite}
 .hacthread{position:absolute;left:50%;bottom:calc(100% - 44.16%);width:1px;height:var(--th,220px);
   transform:translateX(-50%);
   background:linear-gradient(180deg,rgba(126,58,52,0) 0%,rgba(126,58,52,.5) 46%,rgba(126,58,52,.68) 100%)}
-.haccrane{display:block;width:100%;height:auto;transform-origin:50% 44.16%;
-  animation:hacsway 2.6s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes hacsway{0%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}100%{transform:rotate(-7deg)}}
-@media (prefers-reduced-motion:reduce){.haccrane{animation:none}}
+.haccrane{display:block;width:100%;height:auto}
+/* con hạc và sợi dây xoay quanh điểm treo trên cùng, như một vật liền */
+@keyframes hacsway{0%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}100%{transform:rotate(-4.5deg)}}
+@media (prefers-reduced-motion:reduce){.hacpend{animation:none}}
 @media (max-width:760px){.mast h1{font-size:clamp(30px, 9.4vw, 64px)} .hacpend{width:88px}}
 </style>
 </head>
@@ -8197,18 +8199,32 @@ window.BTL_AUDIO = {
       sol=document.querySelector('#sol-stack'), h1=document.querySelector('.mast h1'),
       pend=document.getElementById('hacpend');
   if(!mast||!cue||!sol||!h1||!pend) return;
-  var MOB_RIGHT='-17px', DROP_MOB=205, DROP_DESK=135;
+  var SWING=4.5, DROP_MOB=205, DROP_DESK=135;
   function place(){
     var mr=mast.getBoundingClientRect(), cr=cue.getBoundingClientRect(), sr=sol.getBoundingClientRect(),
         hr=h1.getBoundingClientRect(), w=pend.offsetWidth, h=pend.offsetHeight;
     var centre=(cr.top+sr.bottom)/2-mr.top;
     var drop=(window.innerWidth<=760)?DROP_MOB:DROP_DESK;
     pend.style.top=Math.round(centre-h/2+drop)+'px';
-    var rightEdge=Math.max(cr.right,sr.right), room=hr.left-rightEdge;
-    if(room>w+40){ pend.style.left=Math.round(rightEdge+(room-w)/2-mr.left)+'px'; pend.style.right='auto'; }
-    else { pend.style.left='auto'; pend.style.right=MOB_RIGHT; }
     var attach=h*0.4416, craneTop=mr.top+centre-h/2+drop, topY=0;
-    pend.style.setProperty('--th', Math.max(40, Math.round(craneTop+attach-topY))+'px');
+    var th=Math.max(40, Math.round(craneTop+attach-topY));
+    pend.style.setProperty('--th', th+'px');
+    /* bien dung dua tai cho treo hac, cong phan hop bao no ra khi xoay */
+    var swing=th*Math.sin(SWING*Math.PI/180)+5, maxRight=innerWidth-8, over;
+    var rightEdge=Math.max(cr.right,sr.right), room=hr.left-rightEdge;
+    if(room>w+40){
+      var pl=Math.round(rightEdge+(room-w)/2-mr.left);
+      over=(mr.left+pl+w+swing)-maxRight;
+      if(over>0) pl-=Math.ceil(over);
+      pend.style.right='auto'; pend.style.left=pl+'px';
+    } else {
+      /* tren dien thoai: doi cho treo vao trong du cho ca bien do, khong giam goc */
+      var pr=Math.round(swing+(mr.right-innerWidth)+10);
+      if(pr<0) pr=0;
+      over=(mr.right-pr+swing)-maxRight;
+      if(over>0) pr+=Math.ceil(over);
+      pend.style.left='auto'; pend.style.right=pr+'px';
+    }
   }
   place(); addEventListener('resize', place); addEventListener('load', place);
 })();
