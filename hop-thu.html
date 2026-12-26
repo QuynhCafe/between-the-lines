@@ -90,8 +90,9 @@ body.dark .demo button:hover{color:#F6F3EB}
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
 .prow{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
-.pst{width:62px;height:38px;font-size:11.5px;flex-direction:column;gap:2.5px;line-height:1}
-.pst .ic{width:14px;height:14px;display:block}
+/* tem Kin/Mo: phong bi va chu cung mot dong */
+.pst{width:auto;min-width:64px;height:34px;font-size:11.5px;flex-direction:row;gap:6px;padding:0 11px;line-height:1}
+.pst .ic{width:13px;height:13px;display:block;flex:0 0 auto}
 .pst[aria-pressed="false"]{opacity:.5}
 .pst[aria-pressed="true"]{transform:rotate(-2deg)}
 .pnote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#3E3A32;margin:0}
@@ -108,14 +109,14 @@ body.dark .demo button:hover{color:#F6F3EB}
 .stuckrow.has{display:flex}
 .pstuck,.fstuck{opacity:0;pointer-events:none;
   transition:opacity .35s ease,transform .35s ease}
-.pstuck{width:64px;height:40px;font-size:11.5px;flex-direction:column;gap:2.5px;line-height:1;transform:rotate(4deg) translateY(-2px)}
-.pstuck .ic{width:13px;height:13px;display:block}
-.pstuck.on{opacity:1;transform:rotate(4deg) translateY(0)}
-.fstuck{width:78px;height:50px;font-size:10px;flex-direction:column;gap:3px;
-  transform:rotate(-4deg) scale(.94)}
-.fstuck.on{opacity:1;transform:rotate(-4deg) scale(1)}
-.fstuck .ic{width:19px;height:19px}
-.fstuck .n{font-size:8.5px;line-height:1.05;white-space:normal;text-wrap:balance}
+.pstuck{width:auto;min-width:64px;height:36px;font-size:11px;flex-direction:row;gap:5px;padding:0 10px;line-height:1;transform:rotate(2deg) translateY(-1px)}
+.pstuck .ic{width:13px;height:13px;display:block;flex:0 0 auto}
+.pstuck.on{opacity:1;transform:rotate(2deg) translateY(0)}
+.fstuck{width:auto;min-width:78px;height:36px;font-size:10px;flex-direction:row;gap:6px;padding:0 10px;
+  transform:rotate(-2deg) scale(.94)}
+.fstuck.on{opacity:1;transform:rotate(-2deg) scale(1)}
+.fstuck .ic{width:14px;height:14px;display:block;flex:0 0 auto}
+.fstuck .n{font-size:9.5px;line-height:1;white-space:nowrap}
 @media (max-width:820px){
   .lhead{margin-bottom:8px}
   .field .lbl{font-size:11px}
@@ -126,9 +127,9 @@ body.dark .demo button:hover{color:#F6F3EB}
   .fst .ic{width:19px;height:19px}
 
   .feelcap{font-size:11.5px;margin-top:7px}
-  .fstuck{bottom:14px;left:10px;width:70px;height:46px}
-  .pst{width:70px;height:44px;gap:3px}
-  .pst .ic{width:15px;height:15px}
+  .fstuck{width:auto;min-width:74px;height:36px}
+  .pst{width:auto;min-width:68px;height:36px;gap:6px;padding:0 12px}
+  .pst .ic{width:13px;height:13px}
   .sheet{padding:20px 14px 22px}
   .write{padding-bottom:78px}
 }
@@ -193,10 +194,10 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
 .sheetfoot{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:16px}
 .gfold{display:inline-flex;align-items:center;justify-content:center;
   min-height:48px;padding:0 24px;border:0;border-radius:2px;cursor:pointer;
-  background:#D9A24C;color:#241F18;font-family:var(--mono);font-size:13px;font-weight:500;
+  background:#E4DFD4;color:#241F18;font-family:var(--mono);font-size:13px;font-weight:500;
   letter-spacing:.06em;transition:background .3s ease}
-.gfold:hover{background:#CF9740}
-.gfold:active{background:#C48C38}
+.gfold:hover{background:#DBD5C9}
+.gfold:active{background:#D2CCBF}
 
 /* ---------- 3. khoảnh khắc gửi ---------- */
 .send{position:relative;min-height:100vh;display:grid;place-items:center;background:var(--night);overflow:hidden}
