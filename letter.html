@@ -397,7 +397,6 @@ body{
 <source src="audio/la-thu-hue.ogg" type="audio/ogg; codecs=opus">
 <source src="audio/la-thu-hue.m4a" type="audio/mp4">
 </audio>
-<script src="nhac-nen.js?v=2"></script>
 <script>
 /* Nghe đọc lá thư: bấm mới phát, không tự phát, không khung - cùng kiểu nút ở trang chủ */
 (function(){
@@ -410,9 +409,9 @@ body{
     btn.setAttribute('aria-label', on ? 'Tắt đọc lá thư' : 'Nghe đọc lá thư');
     if (lab) lab.textContent = on ? 'Tắt Đọc Lá Thư' : 'Nghe Đọc Lá Thư';
   }
-  au.addEventListener('play', function(){ paint(true); if (window.BTL_NHAC) window.BTL_NHAC.forReading(true); });
-  au.addEventListener('pause', function(){ paint(false); if (window.BTL_NHAC) window.BTL_NHAC.forReading(false); });
-  au.addEventListener('ended', function(){ paint(false); au.currentTime = 0; if (window.BTL_NHAC) window.BTL_NHAC.forReading(false); });
+  au.addEventListener('play', function(){ paint(true); });
+  au.addEventListener('pause', function(){ paint(false); });
+  au.addEventListener('ended', function(){ paint(false); au.currentTime = 0; });
   btn.addEventListener('click', function(e){
     e.preventDefault();
     if (!au.paused){ au.pause(); return; }
@@ -423,20 +422,59 @@ body{
 })();
 </script>
 <script>
-/* nhạc nền trang lá thư: chờ lần chạm hay cuộn đầu tiên rồi chạy, âm lượng nhỏ, lặp lại */
+/* Bài hát trang lá thư: phát BẢN ĐẦY ĐỦ có giọng hát — không lặp, không cắt, không tự phát.
+   Đang đọc lá thư thì tạm dừng bài hát (không hạ nhỏ) rồi phát tiếp đúng chỗ cũ khi đọc xong,
+   để hai giọng không chồng lên nhau. */
 (function(){
-  if (!window.BTL_NHAC) return;
-  window.BTL_NHAC.arm();
   var b = document.getElementById('nhac-btn'), lab = document.getElementById('nhac-label');
-  function paint(on){
-    if (!b) return;
+  if (!b) return;
+  var song = document.createElement('audio');
+  song.src = 'audio/nhung-buoc-tran-mong-mi.mp3';
+  song.preload = 'none';
+  song.loop = false;
+  song.setAttribute('data-bai-hat','1');
+  song.style.display = 'none';
+  document.body.appendChild(song);
+  var on = false, resumeAfterRead = false;
+
+  function paint(){
     b.classList.toggle('dang-phat', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Phát nhạc nền');
-    if (lab) lab.textContent = on ? 'Tắt Nhạc Nền' : 'Cùng Nghe Một Bài Nhạc';
+    b.setAttribute('aria-label', on ? 'Tắt nhạc' : 'Phát bài hát');
+    if (lab) lab.textContent = on ? 'Tắt Nhạc' : 'Cùng Nghe Một Bài Nhạc';
   }
-  window.BTL_NHAC.onchange(paint);
-  if (b) b.addEventListener('click', function(e){ e.preventDefault(); window.BTL_NHAC.toggle(); });
+
+  b.addEventListener('click', function(e){
+    e.preventDefault();
+    if (on){
+      on = false; resumeAfterRead = false;
+      song.pause(); song.currentTime = 0; paint();
+      return;
+    }
+    on = true; resumeAfterRead = false;
+    song.currentTime = 0; paint();
+    var pr = song.play();
+    if (pr && pr.catch) pr.catch(function(){ on = false; paint(); });
+  });
+
+  song.addEventListener('ended', function(){ on = false; song.currentTime = 0; paint(); });
+
+  var doc = document.getElementById('lt-audio');
+  if (doc){
+    doc.addEventListener('play', function(){
+      if (on && !song.paused){ song.pause(); resumeAfterRead = true; }
+    });
+    function resume(){
+      if (!resumeAfterRead) return;
+      resumeAfterRead = false;
+      if (!on) return;
+      var pr = song.play();
+      if (pr && pr.catch) pr.catch(function(){});
+    }
+    doc.addEventListener('pause', resume);
+    doc.addEventListener('ended', resume);
+  }
+  paint();
 })();
 </script>
 <script>
