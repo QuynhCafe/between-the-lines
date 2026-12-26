@@ -106,22 +106,34 @@ body.dark .demo button:hover{color:#F6F3EB}
 .fst .ic{width:21px;height:21px;display:block}
 .fst .n{display:block;white-space:nowrap}
 .fst .n.sm{font-size:9px;letter-spacing:-.03em}
-.feelcap{font-family:var(--serif);font-style:italic;font-size:12.5px;color:#4A4640;margin:8px 0 0;min-height:17px;text-align:right;line-height:1.3}
 .fst[aria-pressed="true"]{transform:rotate(-2.5deg);background-color:var(--stamp-bg-on);box-shadow:0 1px 2px rgba(24,24,24,.22)}
 /* tem da dan nam trong to giay, ngay duoi dong cuoi cua noi dung thu, khong ghim vao goc */
-.stuckrow{display:none;position:relative;z-index:1;align-items:flex-end;gap:12px;
-  margin:14px 0 20px;min-height:58px}
+.stuckrow{display:none;position:relative;z-index:1;align-items:flex-end;gap:14px;
+  margin:16px 0 22px}
 .stuckrow.has{display:flex}
-.pstuck,.fstuck{opacity:0;pointer-events:none;
-  transition:opacity .35s ease,transform .35s ease}
-.pstuck{width:auto;min-width:64px;height:36px;font-size:11px;flex-direction:row;gap:5px;padding:0 10px;line-height:1;transform:rotate(2deg) translateY(-1px)}
-.pstuck .ic{width:13px;height:13px;display:block;flex:0 0 auto}
-.pstuck.on{opacity:1;transform:rotate(2deg) translateY(0)}
-.fstuck{width:auto;min-width:78px;height:36px;font-size:10px;flex-direction:row;gap:6px;padding:0 10px;
-  transform:rotate(-2deg) scale(.94)}
-.fstuck.on{opacity:1;transform:rotate(-2deg) scale(1)}
-.fstuck .ic{width:14px;height:14px;display:block;flex:0 0 auto}
-.fstuck .n{font-size:9.5px;line-height:1;white-space:nowrap}
+.sflex{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.swrap{display:inline-flex;filter:drop-shadow(0 1.5px 2.2px rgba(24,24,24,.26))}
+.smean{font-family:var(--serif);font-style:italic;font-size:11.5px;color:#4A4640;line-height:1.25;max-width:210px}
+.smean:empty{display:none}
+.pstuck,.fstuck{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.pstuck{width:auto;min-width:78px;height:44px;font-size:12px;flex-direction:row;gap:6px;padding:0 12px;line-height:1;transform:rotate(2.5deg)}
+.pstuck .ic{width:15px;height:15px;display:block;flex:0 0 auto}
+.pstuck.on{opacity:1;transform:rotate(2.5deg)}
+.fstuck{width:auto;min-width:104px;height:60px;font-size:10.5px;flex-direction:row;gap:8px;padding:0 13px;
+  transform:rotate(-3deg) scale(.96)}
+.fstuck.on{opacity:1;transform:rotate(-3deg) scale(1)}
+.fstuck .ic{width:24px;height:24px;display:block;flex:0 0 auto}
+.fstuck .n{font-size:10.5px;line-height:1;white-space:nowrap}
+/* o tem da roi khoi dai: khung con lai, ruot trong */
+.fst.taken{background-color:var(--stamp-bg);transform:none;opacity:.72}
+.fst.taken .ic,.fst.taken .n,.fst.taken .crane{visibility:hidden}
+/* con tem dang bay tu dai len la thu */
+.flyclone{position:fixed;margin:0!important;pointer-events:none;z-index:90;opacity:1!important;
+  filter:drop-shadow(0 2px 3px rgba(24,24,24,.24))}
+@media (prefers-reduced-motion:reduce){
+  .pstuck,.fstuck{transition:none!important}
+  .flyclone{display:none!important}
+}
 @media (max-width:820px){
   .lhead{margin-bottom:8px}
   .field .lbl{font-size:11px}
@@ -131,8 +143,8 @@ body.dark .demo button:hover{color:#F6F3EB}
   .fst{width:auto;height:54px;font-size:8.5px;line-height:1.05;padding:3px 3px 4px;gap:3px;letter-spacing:0}
   .fst .ic{width:19px;height:19px}
 
-  .feelcap{font-size:11.5px;margin-top:7px}
-  .fstuck{width:auto;min-width:74px;height:36px}
+  .smean{font-size:11px;max-width:186px}
+  .fstuck{width:auto;min-width:98px;height:56px}
   .pst{width:auto;min-width:68px;height:36px;gap:6px;padding:0 12px}
   .pst .ic{width:13px;height:13px}
   .sheet{padding:20px 14px 22px}
@@ -337,8 +349,11 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
         </div>
         <textarea id="letter" spellcheck="false" placeholder="J,&#10;&#10;Có một buổi chiều tôi ngồi lại thật lâu bên mấy dòng thơ của chị."></textarea>
         <div class="stuckrow" id="stuckrow">
-          <div class="st fstuck" id="fstuck" aria-hidden="true"></div>
-          <div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div>
+          <div class="sflex">
+            <div class="swrap"><div class="st fstuck" id="fstuck" aria-hidden="true"></div></div>
+            <div class="smean" id="smean" aria-live="polite"></div>
+          </div>
+          <div class="swrap"><div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div></div>
         </div>
         <div class="feels" role="group" aria-label="Tem cảm xúc">
           <button class="st fst" type="button" style="--ic:#A8493F" data-sub="Hoài niệm, Giữ ấm, Thương nhớ" aria-pressed="false" aria-label="Dán tem Yêu Thương: Hoài niệm, Giữ ấm, Thương nhớ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3c-4.9-4.3-7.7-7.2-7.7-10.2a4.4 4.4 0 0 1 7.7-2.9 4.4 4.4 0 0 1 7.7 2.9c0 3-2.8 5.9-7.7 10.2Z" fill="currentColor" stroke="none"/></svg><span class="n">Yêu Thương</span></button>
@@ -358,7 +373,6 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
           <button class="st fst" type="button" style="--ic:#85536B" data-sub="đau, rát, còn ngấn" aria-pressed="false" aria-label="Dán tem Tổn thương: đau, rát, còn ngấn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 4.8 11.2 9.4l1.4.8-1.6 4.4 1.2.8-1.6 4"/><path d="M11.6 11.8 8.8 13.6"/></svg><span class="n">Tổn thương</span></button>
           <button class="st fst" type="button" style="--ic:#3B362D" data-sub="" aria-pressed="false" aria-label="Dán tem Tiễn Đưa"><span class="crane" aria-hidden="true"><svg class="folds" viewBox="0 0 32 26" preserveAspectRatio="none"><path d="M16.4 9.9 18.9 24.6"/><path d="M16.4 9.9 12.3 14.6"/><path d="M26.4 15.9 28.6 17.4"/></svg></span><span class="n">Tiễn Đưa</span></button>
         </div>
-        <p class="feelcap" id="feelcap" aria-live="polite"></p>
         <div class="sheetfoot"><button class="gfold" id="gfold">Dán tem và gửi thư</button></div>
         <div class="sender">
           <p class="sender-h">địa chỉ người gửi</p>
@@ -495,7 +509,45 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     show(3);
   };
 
-  function group(sel, stuck){
+  var takenEl = null, smean = document.getElementById('smean');
+  function reducedMotion(){
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  /* con tem bay that su: mot ban sao fixed bay tu o trong dai len la thu */
+  function flyTo(el, stuck, done){
+    if (reducedMotion()) { if (done) done(); return false; }
+    var a = el.getBoundingClientRect();
+    stuck.style.opacity = '0';
+    var b = stuck.getBoundingClientRect();
+    if (!a.width || !b.width || !document.body.animate) { stuck.style.opacity = ''; if (done) done(); return false; }
+    var clone = stuck.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.className = 'st fst flyclone';
+    clone.style.minWidth = '0';
+    clone.style.minHeight = '0';
+    clone.style.width = a.width + 'px';
+    clone.style.height = a.height + 'px';
+    clone.style.left = a.left + 'px';
+    clone.style.top = a.top + 'px';
+    var sc = b.width / a.width, dx = b.left - a.left, dy = b.top - a.top;
+    document.body.appendChild(clone);
+    var anim = clone.animate([
+      {transform:'translate(0,0) scale(1,1) rotate(0deg)'},
+      {transform:'translate(' + (dx * 0.5) + 'px,' + (dy * 0.5 - 42) + 'px) scale(' + ((1 + sc) / 2) + ',' + ((1 + sc) / 2) + ') rotate(5deg)', offset:0.56},
+      {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ',' + sc + ') rotate(-3deg)'}
+    ], {duration:540, easing:'cubic-bezier(.2,.72,.24,1)'});
+    function land(){
+      clone.remove();
+      stuck.style.transition = 'none';
+      stuck.style.opacity = '1';
+      if (done) done();
+      requestAnimationFrame(function(){ stuck.style.transition = ''; stuck.style.opacity = ''; });
+    }
+    anim.onfinish = land;
+    anim.oncancel = land;
+    return true;
+  }
+  function group(sel, stuck, isFeels){
     var list = Array.prototype.slice.call(document.querySelectorAll(sel));
     function pick(el){
       if (!el) return;
@@ -508,21 +560,17 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       stuck.classList.add('on');
       var row = document.getElementById('stuckrow');
       if (row) row.classList.toggle('has', !!row.querySelector('.on'));
+      if (!isFeels) return;
+      if (takenEl && takenEl !== el) takenEl.classList.remove('taken');
+      el.classList.add('taken');
+      takenEl = el;
+      if (smean) smean.textContent = '';
+      var sub = el.getAttribute('data-sub') || '';
+      flyTo(el, stuck, function(){ if (smean) smean.textContent = sub; });
     }
     list.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
     return pick;
   }
-  var fcap = document.getElementById('feelcap');   /* dat ten rieng: 'cap' o tren la dong chu cua man gui */
-  [].slice.call(document.querySelectorAll('.fst')).forEach(function(b){
-    function show(){ fcap.textContent = b.getAttribute('data-sub') || ''; }
-    function hide(){ var on = document.querySelector('.fst[aria-pressed="true"]');
-      fcap.textContent = on ? (on.getAttribute('data-sub') || '') : ''; }
-    b.addEventListener('mouseenter', show);
-    b.addEventListener('focus', show);
-    b.addEventListener('mouseleave', hide);
-    b.addEventListener('blur', hide);
-    b.addEventListener('click', show);
-  });
   /* ba kieu but va hai co chu: doi ngay tren o viet */
   (function(){
     var ta = document.getElementById('letter');
@@ -561,8 +609,8 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     });
     apply();
   })();
-  var pickP = group('.pst', document.getElementById('pstuck'));
-  var pickF = group('.fst', document.getElementById('fstuck'));
+  var pickP = group('.pst', document.getElementById('pstuck'), false);
+  var pickF = group('.fst', document.getElementById('fstuck'), true);
   var preP = document.querySelector('.pst[aria-pressed="true"]');
   if (preP) pickP(preP);
   window.mockStamp = function(name){
