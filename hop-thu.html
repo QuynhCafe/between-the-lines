@@ -17,7 +17,7 @@
   --serif:"EB Garamond",Georgia,serif;
   --mono:"Roboto Mono","Liberation Mono",ui-monospace,"Courier New",monospace;
   --gut:clamp(24px,7vw,120px);
-  --night:#14120E;
+  --night:#1C1916;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -82,7 +82,9 @@ body.dark .demo button:hover{color:#F6F3EB}
 .lhead{position:relative;margin:0 0 10px}
 .field{display:flex;align-items:baseline;gap:9px;border-bottom:1px solid rgba(24,24,24,.17);
   padding:0 0 5px;margin:0 0 7px}
-.field .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:#3B362D;flex:0 0 auto}
+.field .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#4A4640;flex:0 0 auto}
+.field .val{font-family:var(--mono);font-size:14px;letter-spacing:.08em;color:#221E18}
+.field input{font-family:var(--mono);font-size:14px;letter-spacing:.03em;color:#221E18}
 .field input,.field .val{flex:1 1 auto;min-width:0;background:none;border:0;outline:0;
   font-family:var(--serif);font-style:italic;font-size:17px;color:#221E18;padding:0;line-height:1.3}
 .field input::placeholder{color:rgba(34,30,24,.3)}
@@ -100,24 +102,45 @@ body.dark .demo button:hover{color:#F6F3EB}
 .st .crane{color:var(--ic,currentColor)}
 .pst .ic{width:13px;height:13px;display:block;flex:0 0 auto}
 .pst[aria-pressed="true"]{transform:rotate(-2deg);background-color:var(--stamp-bg-on)}
-.pnote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#3E3A32;margin:0 0 12px}
+.pnote{font-family:var(--mono);font-size:11px;line-height:1.66;letter-spacing:.01em;color:#4A4640;margin:0 0 14px}
 .feels{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
 .fst{flex:0 0 auto;width:clamp(82px,6.1vw,88px);height:56px;font-size:10px;letter-spacing:.01em;line-height:1.15;text-align:center;padding:4px 3px 5px;flex-direction:column;gap:3px}
 .fst .ic{width:21px;height:21px;display:block}
 .fst .n{display:block;white-space:nowrap}
 .fst .n.sm{font-size:9px;letter-spacing:-.03em}
 .fst[aria-pressed="true"]{transform:rotate(-2.5deg);background-color:var(--stamp-bg-on);box-shadow:0 1px 2px rgba(24,24,24,.22)}
+/* ---------- dau buu dien, anh dan bang, con dau ---------- */
+.postmark{position:absolute;top:0;right:150px;width:104px;z-index:4;pointer-events:none;
+  opacity:.30;transform:rotate(-4deg)}
+.postmark svg{display:block;width:100%;height:auto;overflow:visible}
+@media (max-width:899px){
+  .postmark{opacity:.34}
+  .postmark .pmrim{display:none}
+  .postmark .pmbars{stroke-width:2}
+}
+.photo{position:absolute;left:-18px;top:132px;width:108px;z-index:2;pointer-events:none;
+  transform:rotate(-2deg)}
+.photo svg{display:block;width:100%;height:auto;box-shadow:0 3px 9px rgba(60,48,32,.18)}
+.tape{position:absolute;left:20px;top:-8px;width:calc(100% - 10px);height:18px;
+  transform:rotate(-4deg);
+  background:rgba(252,246,233,.62);
+  clip-path:polygon(0 14%,3% 2%,6% 12%,10% 0,14% 10%,86% 4%,90% 0,94% 9%,97% 3%,100% 16%,99% 84%,96% 96%,93% 88%,89% 100%,85% 90%,15% 97%,11% 100%,7% 90%,3% 98%,1% 86%);
+  box-shadow:0 2px 6px rgba(60,48,32,.22)}
+.waxseal{position:absolute;right:-16px;bottom:-16px;width:74px;z-index:4;pointer-events:none;
+  opacity:.30;transform:rotate(6deg)}
+.waxseal svg{display:block;width:100%;height:auto}
 /* tem da dan: mot tem o goc tren phai to giay, nam trong le giay, ngoai dong chu */
 .corner{display:none;position:absolute;top:16px;right:22px;width:136px;z-index:3;pointer-events:none;
   flex-direction:column;align-items:flex-end;gap:6px}
 .corner.has{display:flex}
-.cornerzone{position:relative;min-height:132px}
+.cornerzone{position:relative;min-height:180px}
 .lhead{padding-right:170px}
 .prow{margin-top:10px}
 .swrap{display:inline-flex;filter:drop-shadow(0 1.6px 2.4px rgba(24,24,24,.27))}
-.smean{font-family:var(--serif);font-style:italic;font-size:11.5px;color:#4A4640;line-height:1.26;
-  max-width:136px;text-align:right}
-.smean:empty{display:none}
+.smean{font-family:var(--mono);font-size:11px;line-height:1.55;letter-spacing:.01em;
+  color:rgba(59,54,45,.6);text-align:center;margin:9px 0 0;min-height:1.55em;
+  opacity:0;transition:opacity .55s ease}
+.smean.show{opacity:1}
 .fstuck{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;
   width:auto;min-width:104px;max-width:136px;height:58px;font-size:10.5px;flex-direction:row;gap:7px;padding:0 12px;
   transform:rotate(-3deg) scale(.96)}
@@ -139,15 +162,19 @@ body.dark .demo button:hover{color:#F6F3EB}
   .lhead{margin-bottom:8px}
   .field .lbl{font-size:11px}
   .field input,.field .val{font-size:16px}
-  .pnote{font-size:12.5px;flex:1 1 100%}
+  .pnote{font-size:10.5px;line-height:1.7}
   .feels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .fst{width:auto;height:54px;font-size:8.5px;line-height:1.05;padding:3px 3px 4px;gap:3px;letter-spacing:0}
   .fst .ic{width:19px;height:19px}
 
-  .smean{font-size:11px;max-width:118px}
+  .smean{font-size:10.5px;min-height:3.1em;margin:8px 0 0}
   .corner{width:118px;top:13px;right:11px;gap:5px}
+  .postmark{width:104px;top:4px;right:120px}
+  .photo{width:72px;left:-14px;top:114px}
+  .waxseal{width:64px;right:-12px;bottom:-12px}
+  .tape{left:16px;width:calc(100% - 6px);height:17px;top:-8px}
   .lhead{padding-right:137px}
-  .cornerzone{min-height:120px}
+  .cornerzone{min-height:140px}
   .prow{margin-top:10px}
   .fstuck{width:auto;min-width:92px;max-width:118px;height:54px;font-size:9.5px;gap:6px;padding:0 10px}
   .fstuck .ic{width:20px;height:20px}
@@ -155,21 +182,38 @@ body.dark .demo button:hover{color:#F6F3EB}
   .pnote{margin:0 0 12px}
   .pst{width:auto;min-width:68px;height:36px;gap:6px;padding:0 12px}
   .pst .ic{width:13px;height:13px}
-  .sheet{padding:20px 14px 22px}
+  .sheet{padding:48px 19px 84px}
   .write{padding-bottom:78px}
 }
 
+@media (min-width:1200px){
+  .field .lbl{font-size:11px;letter-spacing:.16em}
+  .field input,.field .val{font-size:16px}
+  .pnote{font-size:12.5px;line-height:1.72}
+  .sender .lbl{font-size:11px;letter-spacing:.16em}
+  .sender input{font-size:14.5px}
+  .sender input::placeholder{font-size:12.5px}
+  .smean{font-size:12px}
+  .pst{min-width:72px;height:38px;font-size:12.5px}
+  .pst .ic{width:14px;height:14px}
+  .sheet{padding-top:clamp(52px,4.6vw,66px)}
+}
 .slotcap .t{font-family:var(--mono);font-weight:500;font-size:18px;letter-spacing:.13em;color:#1B1813;line-height:1.35}
 .slotcap .s{font-style:italic;font-size:16px;color:#3A362E}
 .write{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;
   justify-content:center;padding:clamp(78px,10vh,104px) var(--gut) clamp(90px,12vh,120px)}
-.veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(20,18,14,.82) 0%,rgba(20,18,14,.92) 55%,rgba(12,11,9,.96) 100%);
+.veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(38,32,26,.86) 0%,rgba(30,26,21,.93) 55%,rgba(24,20,17,.97) 100%);
   opacity:0;transition:opacity .6s ease}
 .write.lit .veil{opacity:1}
-.wrap{position:relative;width:100%;max-width:660px}
-.sheet{position:relative;background:#FBF7EC;border-radius:2px;
-  padding:clamp(28px,4vw,44px) clamp(24px,4vw,46px) clamp(30px,4vw,46px);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 2px 0 rgba(255,255,255,.4) inset,0 0 0 .5px rgba(24,24,24,.14);
+.write::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:url("assets/linen.png") repeat;opacity:.045;mix-blend-mode:overlay}
+.wrap{position:relative;width:100%;max-width:660px;transform:rotate(-0.35deg);z-index:1}
+.under{position:absolute;left:0;top:0;width:100%;height:100%;transform:translate(10px,10px);background:#F1E8D5;z-index:-1;
+  border-radius:2px;border:.5px solid rgba(24,24,24,.13);
+  box-shadow:0 34px 54px -34px rgba(0,0,0,.9)}
+.sheet{position:relative;background:#FAF4E7;border-radius:2px;
+  padding:clamp(52px,4.6vw,66px) clamp(30px,4.4vw,52px) clamp(88px,6vw,100px);
+  box-shadow:0 54px 86px -44px rgba(0,0,0,.9),0 12px 26px -18px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.4) inset,0 0 0 .5px rgba(24,24,24,.14);
   transform-origin:50% 50%}
 .sheet::before{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
   background:url("assets/linen.png") repeat;opacity:.55;mix-blend-mode:multiply}
@@ -181,9 +225,9 @@ body.dark .demo button:hover{color:#F6F3EB}
 .sender{margin-top:24px;padding-top:15px;border-top:1px solid rgba(24,24,24,.17)}
 .sender-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#4A4640;margin:0 0 11px}
 .sender .field{display:flex;align-items:baseline;gap:9px;border-bottom:1px solid rgba(24,24,24,.17);padding:0 0 5px;margin:0 0 8px}
-.sender .lbl{font-family:var(--serif);font-style:italic;font-size:14.5px;color:#4A4640;white-space:nowrap}
-.sender input{flex:1 1 auto;min-width:0;border:0;background:none;font-family:var(--serif);font-size:16px;color:#181818;padding:2px 0;outline:none}
-.sender input::placeholder{color:rgba(74,70,64,.45);font-style:italic}
+.sender .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#4A4640;white-space:nowrap}
+.sender input{flex:1 1 auto;min-width:0;border:0;background:none;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:#181818;padding:2px 0;outline:none}
+.sender input::placeholder{color:rgba(74,70,64,.45);font-style:normal;letter-spacing:.02em;font-size:11.5px}
 .send .sendcap{bottom:calc(clamp(46px,8vh,64px) + 100px)}
 .sendend{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(clamp(46px,8vh,64px) + 58px);margin:0;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(246,243,235,.8);opacity:0;transition:opacity .7s ease}
 .sendend.on{opacity:1}
@@ -228,16 +272,16 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
   overflow:visible}
 .sprig g{stroke-linecap:round}
 .gfold{display:inline-flex;align-items:center;justify-content:center;
-  min-height:48px;padding:0 24px;border:0;border-radius:2px;cursor:pointer;
-  background:#E4DFD4;color:#241F18;font-family:var(--mono);font-size:13px;font-weight:500;
-  letter-spacing:.06em;transition:background .3s ease}
-.gfold:hover{background:#DBD5C9}
-.gfold:active{background:#D2CCBF}
+  min-height:48px;padding:0 22px;border:1px solid rgba(59,54,45,.42);border-radius:1px;cursor:pointer;
+  background:transparent;color:#2B2620;font-family:var(--mono);font-size:12.5px;font-weight:400;
+  letter-spacing:.1em;transition:background .3s ease,border-color .3s ease}
+.gfold:hover{background:rgba(59,54,45,.05);border-color:rgba(59,54,45,.6)}
+.gfold:active{background:rgba(59,54,45,.1)}
 
 /* ---------- 3. khoảnh khắc gửi ---------- */
 .send{position:relative;min-height:100vh;display:grid;place-items:center;background:var(--night);overflow:hidden}
 .stage{position:relative;width:min(660px,86vw);height:clamp(300px,50vh,420px)}
-.psheet{position:absolute;left:0;top:0;width:100%;height:100%;background:#FBF7EC;border-radius:2px;
+.psheet{position:absolute;left:0;top:0;width:100%;height:100%;background:#FAF4E7;border-radius:2px;
   box-shadow:0 30px 60px -28px rgba(0,0,0,.8);transform-origin:50% 50%;overflow:hidden;will-change:transform,opacity}
 .psheet::before{content:"";position:absolute;inset:0;background:url("assets/linen.png") repeat;
   opacity:.55;mix-blend-mode:multiply}
@@ -350,8 +394,8 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       <div class="pens" role="group" aria-label="Kiểu bút và cỡ chữ">
         <div class="penrow">
           <span class="pens-l" aria-hidden="true">loại bút</span>
-          <button class="pen" type="button" data-f="may" aria-pressed="true" aria-label="kiểu bút máy"><span class="gl" aria-hidden="true">Aa</span></button>
-          <button class="pen" type="button" data-f="bay" aria-pressed="false" aria-label="kiểu bút bay"><span class="gl" aria-hidden="true">Aa</span></button>
+          <button class="pen" type="button" data-f="may" aria-pressed="false" aria-label="kiểu bút máy"><span class="gl" aria-hidden="true">Aa</span></button>
+          <button class="pen" type="button" data-f="bay" aria-pressed="true" aria-label="kiểu bút bay"><span class="gl" aria-hidden="true">Aa</span></button>
           <button class="pen" type="button" data-f="dung" aria-pressed="false" aria-label="kiểu bút đứng"><span class="gl" aria-hidden="true">Aa</span></button>
         </div>
         <div class="penrow">
@@ -361,10 +405,61 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
         </div>
       </div>
       <div class="sheet">
+        <div class="under" aria-hidden="true"></div>
+        <div class="postmark" aria-hidden="true">
+          <svg viewBox="0 0 120 70" fill="none" stroke="#3B362D" stroke-width="1.2" stroke-linecap="round">
+            <defs>
+              <linearGradient id="pmfade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+              </linearGradient>
+              <mask id="pmm"><rect x="0" y="0" width="120" height="70" fill="url(#pmfade)"/></mask>
+              <path id="pmTop" d="M72 35m-24.5 0a24.5 24.5 0 1 1 49 0"/>
+              <path id="pmBot" d="M72 35m-24.5 0a24.5 24.5 0 0 0 49 0"/>
+            </defs>
+            <g class="pmbars" mask="url(#pmm)" stroke-width="1.5">
+              <path d="M2 22c5-2 9-2 14 0s9 2 14 0 9-2 14 0"/>
+              <path d="M2 29c5-2 9-2 14 0s9 2 14 0 9-2 14 0"/>
+              <path d="M2 36c5-2 9-2 14 0s9 2 14 0 9-2 14 0"/>
+              <path d="M2 43c5-2 9-2 14 0s9 2 14 0 9-2 14 0"/>
+            </g>
+            <circle cx="72" cy="35" r="30" stroke-width="1.3"/>
+            <circle cx="72" cy="35" r="24.5" stroke-width=".7"/>
+            <text class="pmrim" fill="#3B362D" stroke="none" font-family="'Roboto Mono',monospace" font-size="7" letter-spacing=".5">
+              <textPath href="#pmTop" startOffset="50%" text-anchor="middle">BETWEEN THE LINES</textPath>
+            </text>
+            <text class="pmrim" fill="#3B362D" stroke="none" font-family="'Roboto Mono',monospace" font-size="7" letter-spacing=".5">
+              <textPath href="#pmBot" startOffset="50%" text-anchor="middle">GÓC THI HỮU</textPath>
+            </text>
+            <path d="M62 30h20M62 35h20M66 40h12" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="photo" aria-hidden="true">
+          <span class="tape"></span>
+          <svg viewBox="0 0 120 130" fill="none">
+            <rect width="120" height="130" fill="#F4EBD9"/>
+            <rect x="7" y="7" width="106" height="116" stroke="#3B362D" stroke-width=".55" opacity=".26"/>
+            <g stroke="#3B362D" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+              <path d="M60 122c-1-22-2-40-2-56"/>
+              <path d="M58 99c-7-2-12-7-13-15 7 1 12 6 13 15z"/>
+              <path d="M60 86c6-3 10-8 10-16-6 2-10 7-10 16z"/>
+              <path d="M52 56c-4-8-2-16 3-20 1 5 3 7 5 7s4-2 5-7c5 4 7 12 3 20-2 6-6 8-8 8s-6-2-8-8z"/>
+              <path d="M57 62c0 4 1 6 3 6s3-2 3-6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="waxseal" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="rgba(59,54,45,.045)"/>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#3B362D" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="38.5" fill="none" stroke="#3B362D" stroke-width=".7"/>
+            <text x="50" y="63" text-anchor="middle" fill="#3B362D" font-family="'Dancing Script',cursive" font-size="32">J</text>
+          </svg>
+        </div>
         <div class="corner" id="stuckrow">
           <div class="swrap"><div class="st fstuck" id="fstuck" role="button" tabindex="-1" aria-label="Bỏ tem đã dán"></div></div>
-          <div class="smean" id="smean" aria-live="polite"></div>
-        </div>
+                </div>
         <div class="cornerzone">
         <div class="lhead">
           <div class="field"><span class="lbl">Từ:</span><input id="from" type="text" autocomplete="off" spellcheck="false" aria-label="Từ"></div>
@@ -395,6 +490,7 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
           <button class="st fst" type="button" style="--ic:#85536B" data-sub="cảm giác đau khổ / rát bỏng / nặng nề" aria-pressed="false" aria-label="Dán tem Tổn thương: cảm giác đau khổ / rát bỏng / nặng nề"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 4.8 11.2 9.4l1.4.8-1.6 4.4 1.2.8-1.6 4"/><path d="M11.6 11.8 8.8 13.6"/></svg><span class="n">Tổn thương</span></button>
           <button class="st fst" type="button" style="--ic:#3B362D" data-sub="tạm biệt J / an nghỉ nhé / sẽ nhớ nhau / phân ưu" aria-pressed="false" aria-label="Dán tem Tiễn Đưa: tạm biệt J / an nghỉ nhé / sẽ nhớ nhau / phân ưu"><span class="crane" aria-hidden="true"><svg class="folds" viewBox="0 0 32 26" preserveAspectRatio="none"><path d="M16.4 9.9 18.9 24.6"/><path d="M16.4 9.9 12.3 14.6"/><path d="M26.4 15.9 28.6 17.4"/></svg></span><span class="n">Tiễn Đưa</span></button>
         </div>
+        <p class="smean" id="smean" aria-live="polite"></p>
         <div class="sheetfoot">
         <svg class="sprig" viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs><g id="bl">
@@ -422,7 +518,7 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
         <div class="sender">
           <p class="sender-h">địa chỉ người gửi</p>
           <div class="field"><span class="lbl">tên:</span><input id="ten" type="text" autocomplete="name" spellcheck="false" aria-label="Tên người gửi"></div>
-          <div class="field"><span class="lbl">địa chỉ liên lạc:</span><input id="lienlac" type="text" autocomplete="email" spellcheck="false" placeholder="email hoặc tài khoản" aria-label="Địa chỉ liên lạc"></div>
+          <div class="field"><span class="lbl">liên lạc:</span><input id="lienlac" type="text" autocomplete="email" spellcheck="false" placeholder="email hoặc tài khoản" aria-label="Địa chỉ liên lạc"></div>
           <div class="field"><span class="lbl">lời nhắn riêng:</span><input id="loinhan" type="text" spellcheck="false" placeholder="không bắt buộc" aria-label="Lời nhắn riêng"></div>
         </div>
       </div>
@@ -554,7 +650,22 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     show(3);
   };
 
-  var takenEl = null, smean = document.getElementById('smean');
+  var takenEl = null, smean = document.getElementById('smean'), meanTimer = null;
+  /* nghia phu chi hien trong choc lat roi mo di, khong nam lai tren giay */
+  function showMean(text, ms){
+    if (!smean) return;
+    if (typeof text === 'string') smean.textContent = text;
+    if (!smean.textContent) return;
+    if (meanTimer) clearTimeout(meanTimer);
+    smean.classList.add('show');
+    meanTimer = setTimeout(function(){ smean.classList.remove('show'); }, ms || 2600);
+  }
+  function hideMean(){
+    if (meanTimer) clearTimeout(meanTimer);
+    if (!smean) return;
+    smean.classList.remove('show');
+    smean.textContent = '';
+  }
   function reducedMotion(){
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -655,7 +766,7 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     st.classList.remove('on');
     st.style.pointerEvents = 'none';
     st.setAttribute('tabindex', '-1');
-    if (smean) smean.textContent = '';
+    hideMean();
     [].slice.call(document.querySelectorAll('.fst.taken')).forEach(function(b){
       b.classList.remove('taken');
       b.setAttribute('aria-pressed', 'false');
@@ -668,6 +779,7 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     var list = Array.prototype.slice.call(document.querySelectorAll(sel));
     function pick(el){
       if (!el) return;
+      if (isFeels && el.classList.contains('taken')) { unstick(); return; }
       list.forEach(function(b){ b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
       if (!stuck) return;
       var col = (el.style.getPropertyValue('--sc') || '#4A4640').trim();
@@ -683,10 +795,10 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       if (takenEl && takenEl !== el) takenEl.classList.remove('taken');
       el.classList.add('taken');
       takenEl = el;
-      if (smean) smean.textContent = '';
-      var sub = el.getAttribute('data-sub') || '';
+      hideMean();
+      var sub = (el.getAttribute('data-sub') || '');
       flyTo(el, stuck, -3, function(){
-        if (smean) smean.textContent = sub;
+        showMean(sub, 3200);
         stuck.style.pointerEvents = 'auto';
         stuck.setAttribute('tabindex', '0');
       });
@@ -697,18 +809,20 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
   /* ba kieu but va hai co chu: doi ngay tren o viet */
   (function(){
     var ta = document.getElementById('letter');
+    var WIDE = window.matchMedia('(min-width:1200px)');
     var PENS = {may:{f:'"Cormorant Garamond",Georgia,serif', s:20, st:'normal'},
-                bay:{f:'"Dancing Script",cursive', s:23, st:'normal'},
+                bay:{f:'"Dancing Script",cursive', s:21, st:'normal'},
                 dung:{f:'"EB Garamond",Georgia,serif', s:18, st:'normal'}};
     var SIZES = {vua:1, lon:1.18};
-    var pen = 'may', sz = 'vua';
+    var pen = 'bay', sz = 'vua';
     function apply(){
       var p = PENS[pen];
       ta.style.fontFamily = p.f;
       ta.style.fontStyle = p.st;
-      ta.style.fontSize = Math.round(p.s * SIZES[sz]) + 'px';
+      ta.style.fontSize = Math.round(p.s * SIZES[sz] * (WIDE.matches ? 1.19 : 1)) + 'px';
       grow();
     }
+    if (WIDE.addEventListener) WIDE.addEventListener('change', apply);
     /* o viet cao theo noi dung de tem dan nam ngay duoi dong cuoi */
     function grow(){
       ta.style.height = 'auto';
@@ -734,9 +848,10 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
   })();
   var stuckEl = document.getElementById('fstuck');
   if (stuckEl){
-    stuckEl.addEventListener('click', unstick);
+    /* bam vao tem da dan: nghia phu hien lai mot lat roi mo di */
+    stuckEl.addEventListener('click', function(){ showMean(null, 2600); });
     stuckEl.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); unstick(); }
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); showMean(null, 2600); }
     });
   }
   var pickP = group('.pst', null, false);
