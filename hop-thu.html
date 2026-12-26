@@ -193,10 +193,12 @@ body.dark .demo button:hover{color:#F6F3EB}
 .pens button[aria-pressed="true"]::after{opacity:1}
 /* con hac giay cua trang chu (img/hac-giay.svg), to thanh mot khoi muc dac */
 .crane{display:block;position:relative;width:32px;height:26px}
-.crane::before,.crane::after{content:"";position:absolute;inset:0;
+.crane::after{content:"";position:absolute;inset:0;z-index:1;
+  -webkit-mask:url("img/hac-giay.svg") center/contain no-repeat;mask:url("img/hac-giay.svg") center/contain no-repeat;
+  background:currentColor}
+.crane .folds{position:absolute;inset:0;z-index:2;width:100%;height:100%;
   -webkit-mask:url("img/hac-giay.svg") center/contain no-repeat;mask:url("img/hac-giay.svg") center/contain no-repeat}
-.crane::before{background:var(--stamp-ink);transform:scale(1.07)}
-.crane::after{background:currentColor}
+.crane .folds path{fill:none;stroke:var(--stamp-bg);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
 .sendhint{margin:0;align-self:stretch;text-align:right;font-family:var(--serif);font-size:15px;color:#8C3B3B}
 textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
 .sheetfoot{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:16px}
@@ -339,7 +341,7 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
           <div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div>
         </div>
         <div class="feels" role="group" aria-label="Tem cảm xúc">
-          <button class="st fst" type="button" style="--ic:#A8493F" data-sub="Hoài niệm, Giữ ấm, Thương nhớ" aria-pressed="false" aria-label="Dán tem Yêu Thương: Hoài niệm, Giữ ấm, Thương nhớ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4c1.5 2.4 2.9 4 2.9 6 0 1.9-1.3 3.2-2.9 3.2S9.1 12.3 9.1 10.4c0-2 1.4-3.6 2.9-6Z"/><path d="M5.8 13.6c.4 4 3 6.2 6.2 6.2s5.8-2.2 6.2-6.2"/><path d="M5.8 13.6 5.2 11M7.6 13.2 7 10.4M9.4 13 9 10.6"/></svg><span class="n">Yêu Thương</span></button>
+          <button class="st fst" type="button" style="--ic:#A8493F" data-sub="Hoài niệm, Giữ ấm, Thương nhớ" aria-pressed="false" aria-label="Dán tem Yêu Thương: Hoài niệm, Giữ ấm, Thương nhớ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3c-4.9-4.3-7.7-7.2-7.7-10.2a4.4 4.4 0 0 1 7.7-2.9 4.4 4.4 0 0 1 7.7 2.9c0 3-2.8 5.9-7.7 10.2Z" fill="currentColor" stroke="none"/></svg><span class="n">Yêu Thương</span></button>
           <button class="st fst" type="button" style="--ic:#5C7A56" data-sub="An nhiên, Lắng đọng, Êm ả" aria-pressed="false" aria-label="Dán tem Bình yên: An nhiên, Lắng đọng, Êm ả"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 11.6c0-3 2.5-5.2 6-5.2 0 3.2-2.4 5.2-6 5.2Z"/><path d="M9.5 10.8 13.9 7.2"/><path d="M3.4 14.8h17.2"/><path d="M6.6 17.6c1.6 1 3.2 1 4.8 0"/><path d="M12.6 17.6c1.2.7 2.4.7 3.6 0"/></svg><span class="n">Bình yên</span></button>
           <button class="st fst" type="button" style="--ic:#46587A" data-sub="Vấn vương, Trông ngóng, Chờ đợi" aria-pressed="false" aria-label="Dán tem Mong nhớ: Vấn vương, Trông ngóng, Chờ đợi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 4.8A7.3 7.3 0 1 0 14.4 19.2 5.8 5.8 0 1 1 14.4 4.8Z"/><path d="M18.9 5.6v2.6M17.6 6.9h2.6"/></svg><span class="n">Mong nhớ</span></button>
           <button class="st fst" type="button" style="--ic:#7A4E2D" data-sub="Tri ân, Dịu dàng, Ấm áp" aria-pressed="false" aria-label="Dán tem Cảm ơn: Tri ân, Dịu dàng, Ấm áp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.4h10v2.8c0 2.4-2 4-5 4s-5-1.6-5-4Z"/><path d="M17 12c2.3 0 2.3 3.2 0 3.2"/><path d="M9.8 8.8c1.2-1.4-.4-2.4.8-3.8"/><path d="M13.4 8.8c1.2-1.4-.4-2.4.8-3.8"/></svg><span class="n">Cảm ơn</span></button>
@@ -354,7 +356,7 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
           <button class="st fst" type="button" style="--ic:#5C7285" data-sub="rã rời, kiệt, chẳng muốn" aria-pressed="false" aria-label="Dán tem Mỏi mệt: rã rời, kiệt, chẳng muốn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.8c2.3 3.3 3.8 5.7 3.8 7.9a3.8 3.8 0 0 1-7.6 0c0-2.2 1.5-4.6 3.8-7.9Z"/></svg><span class="n">Mỏi mệt</span></button>
           <button class="st fst" type="button" style="--ic:#8E6420" data-sub="bồn chồn, chông chênh, chưa yên" aria-pressed="false" aria-label="Dán tem Lo lắng: bồn chồn, chông chênh, chưa yên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 16.8c-1.6-2.6.4-6 3.4-5.6 2.8.4 3.4 3.8 1 5-2.2 1.2-4.4-1.2-2.8-3 1.2-1.4 3.8-1.2 5.2.6 1 1.4 1.6 2.6 2.6 3.2"/></svg><span class="n">Lo lắng</span></button>
           <button class="st fst" type="button" style="--ic:#85536B" data-sub="đau, rát, còn ngấn" aria-pressed="false" aria-label="Dán tem Tổn thương: đau, rát, còn ngấn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 4.8 11.2 9.4l1.4.8-1.6 4.4 1.2.8-1.6 4"/><path d="M11.6 11.8 8.8 13.6"/></svg><span class="n">Tổn thương</span></button>
-          <button class="st fst" type="button" style="--ic:#FBF6EA" data-sub="" aria-pressed="false" aria-label="Dán tem Tiễn Đưa"><span class="crane" aria-hidden="true"></span><span class="n">Tiễn Đưa</span></button>
+          <button class="st fst" type="button" style="--ic:#3B362D" data-sub="" aria-pressed="false" aria-label="Dán tem Tiễn Đưa"><span class="crane" aria-hidden="true"><svg class="folds" viewBox="0 0 32 26" preserveAspectRatio="none"><path d="M16.4 9.9 18.9 24.6"/><path d="M16.4 9.9 12.3 14.6"/><path d="M26.4 15.9 28.6 17.4"/></svg></span><span class="n">Tiễn Đưa</span></button>
         </div>
         <p class="feelcap" id="feelcap" aria-live="polite"></p>
         <div class="sheetfoot"><button class="gfold" id="gfold">Dán tem và gửi thư</button></div>
