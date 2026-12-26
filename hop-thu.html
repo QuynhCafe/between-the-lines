@@ -107,24 +107,24 @@ body.dark .demo button:hover{color:#F6F3EB}
 .fst .n{display:block;white-space:nowrap}
 .fst .n.sm{font-size:9px;letter-spacing:-.03em}
 .fst[aria-pressed="true"]{transform:rotate(-2.5deg);background-color:var(--stamp-bg-on);box-shadow:0 1px 2px rgba(24,24,24,.22)}
-/* tem da dan: goc tren phai to giay, nam ngoai dong chu */
-.corner{display:none;position:absolute;top:9px;right:11px;width:120px;z-index:3;pointer-events:none;
+/* tem da dan: mot tem o goc tren phai to giay, nam trong le giay, ngoai dong chu */
+.corner{display:none;position:absolute;top:16px;right:22px;width:136px;z-index:3;pointer-events:none;
   flex-direction:column;align-items:flex-end;gap:6px}
 .corner.has{display:flex}
-.cornerzone{position:relative;padding-right:136px;min-height:152px}
+.cornerzone{position:relative}
+.lhead{padding-right:170px}
+.prow{margin-top:22px}
 .swrap{display:inline-flex;filter:drop-shadow(0 1.6px 2.4px rgba(24,24,24,.27))}
-.smean{font-family:var(--serif);font-style:italic;font-size:11.5px;color:#4A4640;line-height:1.24;
-  max-width:120px;text-align:right}
+.smean{font-family:var(--serif);font-style:italic;font-size:11.5px;color:#4A4640;line-height:1.26;
+  max-width:136px;text-align:right}
 .smean:empty{display:none}
-.pstuck,.fstuck{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
-.pstuck{width:auto;min-width:74px;height:38px;font-size:11.5px;flex-direction:row;gap:6px;padding:0 11px;line-height:1;transform:rotate(2.5deg)}
-.pstuck .ic{width:14px;height:14px;display:block;flex:0 0 auto}
-.pstuck.on{opacity:1;transform:rotate(2.5deg)}
-.fstuck{width:auto;min-width:100px;max-width:120px;height:56px;font-size:10px;flex-direction:row;gap:7px;padding:0 11px;
+.fstuck{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;
+  width:auto;min-width:104px;max-width:136px;height:58px;font-size:10.5px;flex-direction:row;gap:7px;padding:0 12px;
   transform:rotate(-3deg) scale(.96)}
 .fstuck.on{opacity:1;transform:rotate(-3deg) scale(1)}
-.fstuck .ic{width:21px;height:21px;display:block;flex:0 0 auto}
-.fstuck .n{font-size:10px;line-height:1;white-space:nowrap}
+.fstuck.on:focus-visible{outline:1px dashed rgba(24,24,24,.5);outline-offset:3px}
+.fstuck .ic{width:22px;height:22px;display:block;flex:0 0 auto}
+.fstuck .n{font-size:10.5px;line-height:1;white-space:nowrap}
 /* o tem da roi khoi dai: khung con lai, ruot trong */
 .fst.taken{background-color:var(--stamp-bg);transform:none;opacity:.72}
 .fst.taken .ic,.fst.taken .n,.fst.taken .crane{visibility:hidden}
@@ -132,7 +132,7 @@ body.dark .demo button:hover{color:#F6F3EB}
 .flyclone{position:fixed;left:0;top:0;margin:0!important;pointer-events:none;z-index:90;opacity:1!important;
   will-change:transform,filter}
 @media (prefers-reduced-motion:reduce){
-  .pstuck,.fstuck{transition:none!important}
+  .fstuck{transition:none!important}
   .flyclone{display:none!important}
 }
 @media (max-width:820px){
@@ -144,13 +144,13 @@ body.dark .demo button:hover{color:#F6F3EB}
   .fst{width:auto;height:54px;font-size:8.5px;line-height:1.05;padding:3px 3px 4px;gap:3px;letter-spacing:0}
   .fst .ic{width:19px;height:19px}
 
-  .smean{font-size:11px;max-width:108px}
-  .corner{width:108px;top:7px;right:9px;gap:5px}
-  .cornerzone{padding-right:124px;min-height:150px}
-  .fstuck{width:auto;min-width:92px;max-width:108px;height:54px;font-size:9.5px;gap:6px;padding:0 10px}
+  .smean{font-size:11px;max-width:118px}
+  .corner{width:118px;top:13px;right:11px;gap:5px}
+  .lhead{padding-right:137px}
+  .prow{margin-top:24px}
+  .fstuck{width:auto;min-width:92px;max-width:118px;height:54px;font-size:9.5px;gap:6px;padding:0 10px}
   .fstuck .ic{width:20px;height:20px}
   .fstuck .n{font-size:9.5px}
-  .pstuck{min-width:68px;height:36px;font-size:11px;padding:0 10px}
   .pnote{margin:0 0 12px}
   .pst{width:auto;min-width:68px;height:36px;gap:6px;padding:0 12px}
   .pst .ic{width:13px;height:13px}
@@ -220,7 +220,12 @@ body.dark .demo button:hover{color:#F6F3EB}
 .crane .folds path{fill:none;stroke:var(--stamp-bg);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
 .sendhint{margin:0;align-self:stretch;text-align:right;font-family:var(--serif);font-size:15px;color:#8C3B3B}
 textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
-.sheetfoot{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:16px}
+.sheetfoot{position:relative;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;
+  gap:9px;margin-top:16px;min-height:150px}
+/* canh hoa ep: mot net mong, mau muc mo, nam trong le giay duoi khoi tem */
+.sprig{position:absolute;left:-2px;top:2px;width:112px;height:140px;pointer-events:none;opacity:.4;z-index:0;
+  overflow:visible}
+.sprig g{stroke-linecap:round}
 .gfold{display:inline-flex;align-items:center;justify-content:center;
   min-height:48px;padding:0 24px;border:0;border-radius:2px;cursor:pointer;
   background:#E4DFD4;color:#241F18;font-family:var(--mono);font-size:13px;font-weight:500;
@@ -302,6 +307,16 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+@media (max-width:820px){
+  .sheetfoot{min-height:128px}
+  .sprig{width:94px;height:118px;left:-3px;top:4px;opacity:.38}
+}
+@media (max-width:430px){
+  .sprig{width:78px;height:124px;left:-3px}
+}
+@media (max-width:380px){
+  .sprig{width:56px;height:122px;left:-3px}
+}
 </style>
 </head>
 <body>
@@ -346,9 +361,8 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       </div>
       <div class="sheet">
         <div class="corner" id="stuckrow">
-          <div class="swrap"><div class="st fstuck" id="fstuck" aria-hidden="true"></div></div>
+          <div class="swrap"><div class="st fstuck" id="fstuck" role="button" tabindex="-1" aria-label="Bỏ tem đã dán"></div></div>
           <div class="smean" id="smean" aria-live="polite"></div>
-          <div class="swrap"><div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div></div>
         </div>
         <div class="cornerzone">
         <div class="lhead">
@@ -363,24 +377,47 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
         <p class="pnote">Lá thư sẽ được gửi đến J. Nếu chỉ muốn gửi thư riêng tư, vui lòng chọn thư kín. Nếu bạn cho phép, thư được giữ gìn nơi Góc Thi Hữu, chọn thư Mở.</p>
         <textarea id="letter" spellcheck="false" placeholder="J,&#10;&#10;Có một buổi chiều tôi ngồi lại thật lâu bên mấy dòng thơ của chị."></textarea>
         <div class="feels" role="group" aria-label="Tem cảm xúc">
-          <button class="st fst" type="button" style="--ic:#A8493F" data-sub="Hoài niệm, Giữ ấm, Thương nhớ" aria-pressed="false" aria-label="Dán tem Yêu Thương: Hoài niệm, Giữ ấm, Thương nhớ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3c-4.9-4.3-7.7-7.2-7.7-10.2a4.4 4.4 0 0 1 7.7-2.9 4.4 4.4 0 0 1 7.7 2.9c0 3-2.8 5.9-7.7 10.2Z" fill="currentColor" stroke="none"/></svg><span class="n">Yêu Thương</span></button>
-          <button class="st fst" type="button" style="--ic:#5C7A56" data-sub="An nhiên, Lắng đọng, Êm ả" aria-pressed="false" aria-label="Dán tem Bình yên: An nhiên, Lắng đọng, Êm ả"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 11.6c0-3 2.5-5.2 6-5.2 0 3.2-2.4 5.2-6 5.2Z"/><path d="M9.5 10.8 13.9 7.2"/><path d="M3.4 14.8h17.2"/><path d="M6.6 17.6c1.6 1 3.2 1 4.8 0"/><path d="M12.6 17.6c1.2.7 2.4.7 3.6 0"/></svg><span class="n">Bình yên</span></button>
-          <button class="st fst" type="button" style="--ic:#46587A" data-sub="Vấn vương, Trông ngóng, Chờ đợi" aria-pressed="false" aria-label="Dán tem Mong nhớ: Vấn vương, Trông ngóng, Chờ đợi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 4.8A7.3 7.3 0 1 0 14.4 19.2 5.8 5.8 0 1 1 14.4 4.8Z"/><path d="M18.9 5.6v2.6M17.6 6.9h2.6"/></svg><span class="n">Mong nhớ</span></button>
-          <button class="st fst" type="button" style="--ic:#7A4E2D" data-sub="Tri ân, Dịu dàng, Ấm áp" aria-pressed="false" aria-label="Dán tem Cảm ơn: Tri ân, Dịu dàng, Ấm áp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.4h10v2.8c0 2.4-2 4-5 4s-5-1.6-5-4Z"/><path d="M17 12c2.3 0 2.3 3.2 0 3.2"/><path d="M9.8 8.8c1.2-1.4-.4-2.4.8-3.8"/><path d="M13.4 8.8c1.2-1.4-.4-2.4.8-3.8"/></svg><span class="n">Cảm ơn</span></button>
-          <button class="st fst" type="button" style="--ic:#A97A2B" data-sub="Rạng rỡ, Đủ đầy, Nở hoa" aria-pressed="false" aria-label="Dán tem Hạnh phúc: Rạng rỡ, Đủ đầy, Nở hoa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 12.4c0-3 1.6-5.2 3.6-5.2s3.6 2.2 3.6 5.2"/><path d="M12 7.2v5.2"/><path d="M9.8 8c.5 1.3.7 2.6.7 4.4"/><path d="M14.2 8c-.5 1.3-.7 2.6-.7 4.4"/><path d="M12 12.4v6.2"/><path d="M12 15.4c1.6-.4 2.6.2 3.2 1.4"/></svg><span class="n">Hạnh phúc</span></button>
-          <button class="st fst" type="button" style="--ic:#7E6E92" data-sub="Phiêu bồng, Chênh vênh, Mờ sương" aria-pressed="false" aria-label="Dán tem Lãng đãng: Phiêu bồng, Chênh vênh, Mờ sương"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 8.6 8.2 5.6M10.6 8.6 10.4 5M10.6 8.6l2.4-3"/><path d="M10.6 8.6 12.2 11.6"/><circle cx="12.8" cy="12.8" r="1.2"/><path d="M5.6 19.2c4.6-2.4 9.4-2.6 13.2-1.2"/></svg><span class="n">Lãng đãng</span></button>
-          <button class="st fst" type="button" style="--ic:#6E4652" data-sub="Trầm tư, Lặng thầm, Chưa nói" aria-pressed="false" aria-label="Dán tem Nỗi niềm: Trầm tư, Lặng thầm, Chưa nói"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 5.4h10.4v13.2H6.8Z"/><path d="M6.8 5.4 12 11.4 17.2 5.4"/><path d="M6.8 13.4h10.4"/></svg><span class="n">Nỗi niềm</span></button>
-          <button class="st fst" type="button" style="--ic:#3C6A66" data-sub="Tương phùng, Trở về, Còn gặp" aria-pressed="false" aria-label="Dán tem Hẹn nhau: Tương phùng, Trở về, Còn gặp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 19.6 11.6 12.4"/><path d="M19.2 19.6 12.4 12.4"/><path d="M12 12.2V5.2"/></svg><span class="n">Hẹn nhau</span></button>
-          <button class="st fst" type="button" style="--ic:#B25C31" data-sub="Vỗ về, Nương tựa, Sưởi ấm" aria-pressed="false" aria-label="Dán tem Một chiếc ôm: Vỗ về, Nương tựa, Sưởi ấm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 18.8c-1.6-6.2 1-11.6 3.8-12.6"/><path d="M15.8 18.8c1.6-6.2-1-11.6-3.8-12.6"/><circle cx="12" cy="6.2" r="1.1"/></svg><span class="n">Một chiếc ôm</span></button>
-          <button class="st fst" type="button" style="--ic:#8A6A47" data-sub="Đồng điệu, Gắn kết, Chung nhịp" aria-pressed="false" aria-label="Dán tem Kết nối: Đồng điệu, Gắn kết, Chung nhịp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.3" cy="12" r="3.6"/><circle cx="14.7" cy="12" r="3.6"/></svg><span class="n">Kết nối</span></button>
-          <button class="st fst" type="button" style="--ic:#837A6C" data-sub="một mình, vắng, lạnh" aria-pressed="false" aria-label="Dán tem Cô đơn: một mình, vắng, lạnh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 5.6h7.2"/><path d="M8.4 5.6v6.2"/><path d="M15.6 5.6v6.2"/><path d="M6.6 11.8h10.8"/><path d="M7.8 11.8v6.8"/><path d="M16.2 11.8v6.8"/></svg><span class="n">Cô đơn</span></button>
-          <button class="st fst" type="button" style="--ic:#7E3B2E" data-sub="bực, gắt, khó chịu" aria-pressed="false" aria-label="Dán tem Bực bội: bực, gắt, khó chịu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 18.4 10.4 12.6"/><path d="M12.8 10.2 19.2 3.6"/></svg><span class="n">Bực bội</span></button>
-          <button class="st fst" type="button" style="--ic:#5C7285" data-sub="rã rời, kiệt, chẳng muốn" aria-pressed="false" aria-label="Dán tem Mỏi mệt: rã rời, kiệt, chẳng muốn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.8c2.3 3.3 3.8 5.7 3.8 7.9a3.8 3.8 0 0 1-7.6 0c0-2.2 1.5-4.6 3.8-7.9Z"/></svg><span class="n">Mỏi mệt</span></button>
-          <button class="st fst" type="button" style="--ic:#8E6420" data-sub="bồn chồn, chông chênh, chưa yên" aria-pressed="false" aria-label="Dán tem Lo lắng: bồn chồn, chông chênh, chưa yên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 16.8c-1.6-2.6.4-6 3.4-5.6 2.8.4 3.4 3.8 1 5-2.2 1.2-4.4-1.2-2.8-3 1.2-1.4 3.8-1.2 5.2.6 1 1.4 1.6 2.6 2.6 3.2"/></svg><span class="n">Lo lắng</span></button>
-          <button class="st fst" type="button" style="--ic:#85536B" data-sub="đau, rát, còn ngấn" aria-pressed="false" aria-label="Dán tem Tổn thương: đau, rát, còn ngấn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 4.8 11.2 9.4l1.4.8-1.6 4.4 1.2.8-1.6 4"/><path d="M11.6 11.8 8.8 13.6"/></svg><span class="n">Tổn thương</span></button>
-          <button class="st fst" type="button" style="--ic:#3B362D" data-sub="" aria-pressed="false" aria-label="Dán tem Tiễn Đưa"><span class="crane" aria-hidden="true"><svg class="folds" viewBox="0 0 32 26" preserveAspectRatio="none"><path d="M16.4 9.9 18.9 24.6"/><path d="M16.4 9.9 12.3 14.6"/><path d="M26.4 15.9 28.6 17.4"/></svg></span><span class="n">Tiễn Đưa</span></button>
+          <button class="st fst" type="button" style="--ic:#A8493F" data-sub="đôi dòng hoài niệm, nhớ giữ ấm, với tất cả chân thành" aria-pressed="false" aria-label="Dán tem Yêu Thương: đôi dòng hoài niệm, nhớ giữ ấm, với tất cả chân thành"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3c-4.9-4.3-7.7-7.2-7.7-10.2a4.4 4.4 0 0 1 7.7-2.9 4.4 4.4 0 0 1 7.7 2.9c0 3-2.8 5.9-7.7 10.2Z" fill="currentColor" stroke="none"/></svg><span class="n">Yêu Thương</span></button>
+          <button class="st fst" type="button" style="--ic:#5C7A56" data-sub="an nhiên, lắng đọng, thân tâm yên an" aria-pressed="false" aria-label="Dán tem Bình yên: an nhiên, lắng đọng, thân tâm yên an"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 11.6c0-3 2.5-5.2 6-5.2 0 3.2-2.4 5.2-6 5.2Z"/><path d="M9.5 10.8 13.9 7.2"/><path d="M3.4 14.8h17.2"/><path d="M6.6 17.6c1.6 1 3.2 1 4.8 0"/><path d="M12.6 17.6c1.2.7 2.4.7 3.6 0"/></svg><span class="n">Bình yên</span></button>
+          <button class="st fst" type="button" style="--ic:#46587A" data-sub="một chút vấn vương, trông ngóng, chờ đợi" aria-pressed="false" aria-label="Dán tem Mong nhớ: một chút vấn vương, trông ngóng, chờ đợi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 4.8A7.3 7.3 0 1 0 14.4 19.2 5.8 5.8 0 1 1 14.4 4.8Z"/><path d="M18.9 5.6v2.6M17.6 6.9h2.6"/></svg><span class="n">Mong nhớ</span></button>
+          <button class="st fst" type="button" style="--ic:#7A4E2D" data-sub="tri ân, nỗi dịu dàng, biết ơn điều ấm áp" aria-pressed="false" aria-label="Dán tem Cảm ơn: tri ân, nỗi dịu dàng, biết ơn điều ấm áp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.4h10v2.8c0 2.4-2 4-5 4s-5-1.6-5-4Z"/><path d="M17 12c2.3 0 2.3 3.2 0 3.2"/><path d="M9.8 8.8c1.2-1.4-.4-2.4.8-3.8"/><path d="M13.4 8.8c1.2-1.4-.4-2.4.8-3.8"/></svg><span class="n">Cảm ơn</span></button>
+          <button class="st fst" type="button" style="--ic:#A97A2B" data-sub="rạng rỡ, đủ đầy, trái tim nở hoa" aria-pressed="false" aria-label="Dán tem Hạnh phúc: rạng rỡ, đủ đầy, trái tim nở hoa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 12.4c0-3 1.6-5.2 3.6-5.2s3.6 2.2 3.6 5.2"/><path d="M12 7.2v5.2"/><path d="M9.8 8c.5 1.3.7 2.6.7 4.4"/><path d="M14.2 8c-.5 1.3-.7 2.6-.7 4.4"/><path d="M12 12.4v6.2"/><path d="M12 15.4c1.6-.4 2.6.2 3.2 1.4"/></svg><span class="n">Hạnh phúc</span></button>
+          <button class="st fst" type="button" style="--ic:#7E6E92" data-sub="một chút phiêu bồng, chênh vênh, mơ mộng" aria-pressed="false" aria-label="Dán tem Lãng đãng: một chút phiêu bồng, chênh vênh, mơ mộng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 8.6 8.2 5.6M10.6 8.6 10.4 5M10.6 8.6l2.4-3"/><path d="M10.6 8.6 12.2 11.6"/><circle cx="12.8" cy="12.8" r="1.2"/><path d="M5.6 19.2c4.6-2.4 9.4-2.6 13.2-1.2"/></svg><span class="n">Lãng đãng</span></button>
+          <button class="st fst" type="button" style="--ic:#6E4652" data-sub="đây nét trầm tư, lặng thầm, điều chưa nói" aria-pressed="false" aria-label="Dán tem Nỗi niềm: đây nét trầm tư, lặng thầm, điều chưa nói"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 5.4h10.4v13.2H6.8Z"/><path d="M6.8 5.4 12 11.4 17.2 5.4"/><path d="M6.8 13.4h10.4"/></svg><span class="n">Nỗi niềm</span></button>
+          <button class="st fst" type="button" style="--ic:#3C6A66" data-sub="một mai tương phùng, trở về, còn gặp nhau" aria-pressed="false" aria-label="Dán tem Hẹn nhau: một mai tương phùng, trở về, còn gặp nhau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 19.6 11.6 12.4"/><path d="M19.2 19.6 12.4 12.4"/><path d="M12 12.2V5.2"/></svg><span class="n">Hẹn nhau</span></button>
+          <button class="st fst" type="button" style="--ic:#B25C31" data-sub="gửi đây sự vỗ về, nương tựa, sưởi ấm" aria-pressed="false" aria-label="Dán tem Một chiếc ôm: gửi đây sự vỗ về, nương tựa, sưởi ấm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 18.8c-1.6-6.2 1-11.6 3.8-12.6"/><path d="M15.8 18.8c1.6-6.2-1-11.6-3.8-12.6"/><circle cx="12" cy="6.2" r="1.1"/></svg><span class="n">Một chiếc ôm</span></button>
+          <button class="st fst" type="button" style="--ic:#8A6A47" data-sub="có điều gì đó đồng điệu, gắn kết, cảm chung nhịp" aria-pressed="false" aria-label="Dán tem Kết nối: có điều gì đó đồng điệu, gắn kết, cảm chung nhịp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.3" cy="12" r="3.6"/><circle cx="14.7" cy="12" r="3.6"/></svg><span class="n">Kết nối</span></button>
+          <button class="st fst" type="button" style="--ic:#837A6C" data-sub="một mình, vắng lặng, lẻ loi và lạnh lùng" aria-pressed="false" aria-label="Dán tem Cô đơn: một mình, vắng lặng, lẻ loi và lạnh lùng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 5.6h7.2"/><path d="M8.4 5.6v6.2"/><path d="M15.6 5.6v6.2"/><path d="M6.6 11.8h10.8"/><path d="M7.8 11.8v6.8"/><path d="M16.2 11.8v6.8"/></svg><span class="n">Cô đơn</span></button>
+          <button class="st fst" type="button" style="--ic:#7E3B2E" data-sub="một chúc bực cáu, gắt gỏng và khó chịu" aria-pressed="false" aria-label="Dán tem Bực bội: một chúc bực cáu, gắt gỏng và khó chịu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 18.4 10.4 12.6"/><path d="M12.8 10.2 19.2 3.6"/></svg><span class="n">Bực bội</span></button>
+          <button class="st fst" type="button" style="--ic:#5C7285" data-sub="một tôi rã rời, cạn kiệt, không muốn điều gì hơn" aria-pressed="false" aria-label="Dán tem Mỏi mệt: một tôi rã rời, cạn kiệt, không muốn điều gì hơn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.8c2.3 3.3 3.8 5.7 3.8 7.9a3.8 3.8 0 0 1-7.6 0c0-2.2 1.5-4.6 3.8-7.9Z"/></svg><span class="n">Mỏi mệt</span></button>
+          <button class="st fst" type="button" style="--ic:#8E6420" data-sub="rất bồn chồn, chông chênh, chưa yên trong nỗi sợ" aria-pressed="false" aria-label="Dán tem Lo lắng: rất bồn chồn, chông chênh, chưa yên trong nỗi sợ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 16.8c-1.6-2.6.4-6 3.4-5.6 2.8.4 3.4 3.8 1 5-2.2 1.2-4.4-1.2-2.8-3 1.2-1.4 3.8-1.2 5.2.6 1 1.4 1.6 2.6 2.6 3.2"/></svg><span class="n">Lo lắng</span></button>
+          <button class="st fst" type="button" style="--ic:#85536B" data-sub="cảm giác đau khổ, rát bỏng, nặng nề" aria-pressed="false" aria-label="Dán tem Tổn thương: cảm giác đau khổ, rát bỏng, nặng nề"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 4.8 11.2 9.4l1.4.8-1.6 4.4 1.2.8-1.6 4"/><path d="M11.6 11.8 8.8 13.6"/></svg><span class="n">Tổn thương</span></button>
+          <button class="st fst" type="button" style="--ic:#3B362D" data-sub="tạm biệt J, an nghỉ, sẽ nhớ nhau, phân ưu" aria-pressed="false" aria-label="Dán tem Tiễn Đưa: tạm biệt J, an nghỉ, sẽ nhớ nhau, phân ưu"><span class="crane" aria-hidden="true"><svg class="folds" viewBox="0 0 32 26" preserveAspectRatio="none"><path d="M16.4 9.9 18.9 24.6"/><path d="M16.4 9.9 12.3 14.6"/><path d="M26.4 15.9 28.6 17.4"/></svg></span><span class="n">Tiễn Đưa</span></button>
         </div>
-        <div class="sheetfoot"><button class="gfold" id="gfold">Dán tem và gửi thư</button></div>
+        <div class="sheetfoot">
+        <svg class="sprig" viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs><g id="bl">
+            <path d="M0 0C-2.3-3.2-1.4-6.4 0-6.8 1.4-6.4 2.3-3.2 0 0Z"/>
+            <path d="M0 0C-2.3-3.2-1.4-6.4 0-6.8 1.4-6.4 2.3-3.2 0 0Z" transform="rotate(72)"/>
+            <path d="M0 0C-2.3-3.2-1.4-6.4 0-6.8 1.4-6.4 2.3-3.2 0 0Z" transform="rotate(144)"/>
+            <path d="M0 0C-2.3-3.2-1.4-6.4 0-6.8 1.4-6.4 2.3-3.2 0 0Z" transform="rotate(216)"/>
+            <path d="M0 0C-2.3-3.2-1.4-6.4 0-6.8 1.4-6.4 2.3-3.2 0 0Z" transform="rotate(288)"/>
+            <circle cx="0" cy="-.4" r=".8"/>
+          </g></defs>
+          <g fill="none" stroke="#3B362D" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+            <path d="M23 123C26 104 29.5 88 37 72.5 44.5 56.5 51.5 40 57 22"/>
+            <path d="M37 72.5C45 68 53 62 63.5 57"/>
+            <path d="M30.5 96C38 93 45 91 52.5 90.5"/>
+            <path d="M43.5 63.5c6-2.4 10.6-7 11.6-13.2-6.6 1.2-10.6 6-11.6 13.2z"/>
+            <path d="M34.5 86c-6.8-2.8-10-8.4-9.2-14.6 6 2.2 8.8 7.6 9.2 14.6z"/>
+            <path d="M51.5 45.5c5.8-3 9.6-7.8 9.6-13.8-6 2.2-9.4 7-9.6 13.8z"/>
+            <path d="M28 108c-6.6-2.2-10.4-7-10.8-13.2 5.8 1.8 9.6 6 10.8 13.2z"/>
+            <use href="#bl" transform="translate(57.5 13.5) scale(1.08)"/>
+            <use href="#bl" transform="translate(70 53.5) scale(.86) rotate(12)"/>
+            <use href="#bl" transform="translate(58.5 86.5) scale(.74) rotate(-9)"/>
+          </g>
+        </svg>
+        <button class="gfold" id="gfold">Dán tem và gửi thư</button></div>
         <div class="sender">
           <p class="sender-h">địa chỉ người gửi</p>
           <div class="field"><span class="lbl">tên:</span><input id="ten" type="text" autocomplete="name" spellcheck="false" aria-label="Tên người gửi"></div>
@@ -609,17 +646,36 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     requestAnimationFrame(frame);
     return true;
   }
+  /* bo tem da dan: tra lai o trong trong dai */
+  function unstick(){
+    var st = document.getElementById('fstuck');
+    if (!st || !st.classList.contains('on')) return;
+    st.innerHTML = '';
+    st.classList.remove('on');
+    st.style.pointerEvents = 'none';
+    st.setAttribute('tabindex', '-1');
+    if (smean) smean.textContent = '';
+    [].slice.call(document.querySelectorAll('.fst.taken')).forEach(function(b){
+      b.classList.remove('taken');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    takenEl = null;
+    var c = document.getElementById('stuckrow');
+    if (c) c.classList.remove('has');
+  }
   function group(sel, stuck, isFeels){
     var list = Array.prototype.slice.call(document.querySelectorAll(sel));
     function pick(el){
       if (!el) return;
       list.forEach(function(b){ b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
+      if (!stuck) return;
       var col = (el.style.getPropertyValue('--sc') || '#4A4640').trim();
       stuck.innerHTML = el.innerHTML;
       stuck.style.setProperty('--sc', col);
       var ic = (el.style.getPropertyValue('--ic') || '').trim();
       if (ic) stuck.style.setProperty('--ic', ic);
       stuck.classList.add('on');
+      stuck.style.pointerEvents = 'none';
       var corner = document.getElementById('stuckrow');
       if (corner) corner.classList.toggle('has', !!corner.querySelector('.on'));
       if (!isFeels) return;
@@ -628,7 +684,11 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       takenEl = el;
       if (smean) smean.textContent = '';
       var sub = el.getAttribute('data-sub') || '';
-      flyTo(el, stuck, -3, function(){ if (smean) smean.textContent = sub; });
+      flyTo(el, stuck, -3, function(){
+        if (smean) smean.textContent = sub;
+        stuck.style.pointerEvents = 'auto';
+        stuck.setAttribute('tabindex', '0');
+      });
     }
     list.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
     return pick;
@@ -671,7 +731,14 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     });
     apply();
   })();
-  var pickP = group('.pst', document.getElementById('pstuck'), false);
+  var stuckEl = document.getElementById('fstuck');
+  if (stuckEl){
+    stuckEl.addEventListener('click', unstick);
+    stuckEl.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); unstick(); }
+    });
+  }
+  var pickP = group('.pst', null, false);
   var pickF = group('.fst', document.getElementById('fstuck'), true);
   var preP = document.querySelector('.pst[aria-pressed="true"]');
   if (preP) pickP(preP);
