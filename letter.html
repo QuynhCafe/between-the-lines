@@ -52,6 +52,13 @@ body{
 .nhac-btn:hover,.nhac-btn:focus-visible{color:var(--moss);border-bottom-color:var(--moss)}
 .nhac-btn.dang-phat{color:var(--moss);border-bottom-color:var(--moss)}
 .nhac-btn:focus-visible{outline:2px solid var(--line2);outline-offset:5px}
+/* nut nhac thu hai: chi hien tren dien thoai, khi cot loi da xuong duoi thu */
+.nhac-btn-loi{display:none}
+@media (max-width:720px){
+  .nhac-btn-loi{display:inline-flex;margin:0 0 .9em;font-family:var(--loi-font);font-size:inherit;
+    font-style:normal;letter-spacing:.01em;color:var(--sepia)}
+  .nhac-btn-loi svg{width:13px;height:17px}
+}
 .nhac-cred{display:flex;flex-direction:column;gap:.42em;width:100%;margin-top:13px;
   border-top:.5px solid var(--line2);border-bottom:.5px solid var(--line2);padding:.6em 0;
   font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));line-height:1;letter-spacing:.12em;
@@ -219,7 +226,7 @@ body{
   <p class="jtext">Vốn dĩ, Jammy Nguyễn - J. Chim Gõ Kiến - Thuỵ Dương  - Tuệ Hương - Minh Đan…  Dù là vệt mực nào, cũng đều là tôi - một phiến thơ độc hành, một người viết lại lòng mình dưới trời viễn xứ. Và, một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui và trân trọng vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ còn tiếng lá thở bên nhịp trôi thong thả của thời gian.</p>
   <p class="jtext"><em>Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống từng nét chữ ngổn ngang. Nơi đây, thật gần gũi… <strong>Giữa Những Dòng</strong>… riêng mang.</em></p>
   <p class="jquote">"Và ta đi, những bước chân mộng mị. Mang trái tim thương đời si luỵ, như phận phàm trần, sống - còn vẫn phải đi. "</p>
-  <p class="jtext">Dẫu đang đi trên hành trình nào, vẫn thương chúc tách trà trên tay người luôn ấm, thân tâm bình an, có đủ những khoảng lặng để trái tim nở hoa, và đôi môi luôn nở nụ cười thương, rực rỡ chan hòa.</p>
+  <p class="jtext">Dẫu đang đi trên hành trình nào, vẫn thương chúc tách trà trên tay người luôn ấm, thân tâm bình an, có đủ những khoảng lặng để trái tim nở hoa, và đôi môi luôn nở nụ cười thương, rực rỡ dịu dàng.</p>
   <p class="sig-line">/ người viết lòng mình dưới trời viễn xứ <svg class="inf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg> /</p>
   <p class="jsign">Biển Đảo, Bali<br>Mùa mưa. Tháng 12. 2026</p>
   <header class="letter-mast letter-mast-end">
@@ -230,6 +237,7 @@ body{
   </div>
 
                   <aside class="loi-col" id="loi-col" aria-label="Lời bài hát Những Bước Trần Mộng Mị">
+<button class="nhac-btn nhac-btn-loi" id="nhac-btn-loi" type="button" aria-pressed="false" aria-label="Phát bài hát"><svg viewBox="0 0 14 18" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><ellipse cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg><span id="nhac-label-loi">Nghe bài hát</span></button>
     <div class="loi-kho">
       <p class="loi-dong"><span class="lw"><span class="lc" style="--i:0">v</span><span class="lc" style="--i:1">à</span></span> <span class="lw"><span class="lc" style="--i:3">t</span><span class="lc" style="--i:4">a</span></span> <span class="lw"><span class="lc" style="--i:6">đ</span><span class="lc" style="--i:7">i</span></span></p>
       <p class="loi-dong"><span class="lw"><span class="lc" style="--i:0">n</span><span class="lc" style="--i:1">h</span><span class="lc" style="--i:2">ữ</span><span class="lc" style="--i:3">n</span><span class="lc" style="--i:4">g</span></span> <span class="lw"><span class="lc" style="--i:6">b</span><span class="lc" style="--i:7">ư</span><span class="lc" style="--i:8">ớ</span><span class="lc" style="--i:9">c</span></span> <span class="lw"><span class="lc" style="--i:11">c</span><span class="lc" style="--i:12">h</span><span class="lc" style="--i:13">â</span><span class="lc" style="--i:14">n</span></span> <span class="lw"><span class="lc" style="--i:16">m</span><span class="lc" style="--i:17">ộ</span><span class="lc" style="--i:18">n</span><span class="lc" style="--i:19">g</span></span> <span class="lw"><span class="lc" style="--i:21">m</span><span class="lc" style="--i:22">ị</span></span></p>
@@ -453,6 +461,7 @@ body{
 (function(){
   var b = document.getElementById('nhac-btn'), lab = document.getElementById('nhac-label');
   if (!b) return;
+  var b2 = document.getElementById('nhac-btn-loi'), lab2 = document.getElementById('nhac-label-loi');
   var song = document.createElement('audio');
   song.src = 'audio/nhung-buoc-tran-mong-mi.mp3';
   song.preload = 'none';
@@ -460,27 +469,35 @@ body{
   song.setAttribute('data-bai-hat','1');
   song.style.display = 'none';
   document.body.appendChild(song);
-  var on = false, resumeAfterRead = false;
+  var on = false, resumeAfterRead = false, stoppedByUser = false, autoDone = false;
 
+  /* hai nut cung mot trang thai: nut tren thanh tren va nut nho dau cot loi */
   function paint(){
     b.classList.toggle('dang-phat', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.setAttribute('aria-label', on ? 'Tắt nhạc' : 'Phát bài hát');
     if (lab) lab.textContent = on ? 'Tắt Nhạc' : 'Cùng Nghe Một Bài Nhạc';
-  }
-
-  b.addEventListener('click', function(e){
-    e.preventDefault();
-    if (on){
-      on = false; resumeAfterRead = false;
-      song.pause(); song.currentTime = 0; paint();
-      return;
+    if (b2){
+      b2.classList.toggle('dang-phat', on);
+      b2.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b2.setAttribute('aria-label', on ? 'Tắt nhạc' : 'Nghe bài hát');
+      if (lab2) lab2.textContent = on ? 'Tắt nhạc' : 'Nghe bài hát';
     }
+  }
+  function play(){
     on = true; resumeAfterRead = false;
     song.currentTime = 0; paint();
     var pr = song.play();
     if (pr && pr.catch) pr.catch(function(){ on = false; paint(); });
-  });
+  }
+  function stop(){
+    on = false; resumeAfterRead = false;
+    song.pause(); song.currentTime = 0; paint();
+  }
+  function toggle(){ if (on) stop(); else play(); }
+
+  b.addEventListener('click', function(e){ e.preventDefault(); if (on) stoppedByUser = true; toggle(); });
+  if (b2) b2.addEventListener('click', function(e){ e.preventDefault(); if (on) stoppedByUser = true; toggle(); });
 
   song.addEventListener('ended', function(){ on = false; song.currentTime = 0; paint(); });
 
@@ -499,6 +516,31 @@ body{
     doc.addEventListener('pause', resume);
     doc.addEventListener('ended', resume);
   }
+
+  /* tu phat mot lan khi cot loi vao khung nhin, chi khi nguoi xem da co tuong tac
+     va chua tu tat nhac; bi chan tu phat thi im lang, nut nho la duong du phong */
+  var interacted = false;
+  function markInteract(){ interacted = true; }
+  ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){
+    window.addEventListener(ev, markInteract, {passive:true});
+  });
+  var col = document.getElementById('loi-col');
+  if (b2 && col && 'IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(es){
+      for (var i = 0; i < es.length; i++){
+        if (!es[i].isIntersecting) continue;
+        io2.disconnect();
+        if (autoDone) return;
+        autoDone = true;
+        if (!interacted || stoppedByUser || on) return;
+        if (getComputedStyle(b2).display === 'none') return;
+        var pr = song.play();
+        if (pr && pr.then) pr.then(function(){ on = true; paint(); }).catch(function(){});
+      }
+    }, {threshold:0.2});
+    io2.observe(col);
+  }
+
   paint();
 })();
 </script>
