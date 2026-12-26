@@ -37,16 +37,33 @@ body{
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   margin:clamp(14px,3vh,30px) var(--gut) 0}
 .topbar .back-home{margin:0}
-.nghe-btn{display:inline-flex;align-items:center;gap:.55em;border:0;background:none;padding:0 0 3px;
+/* khối nhạc: tên bài và tác giả kẹp giữa hai đường gạch mảnh, như khối Cõi Lá Bay ở trang chủ */
+.nhac-block{display:flex;flex-direction:column;gap:.5em;align-items:flex-start;max-width:100%}
+.nhac-btn{display:inline-flex;align-items:center;gap:.55em;border:0;background:none;padding:0 0 4px;
   font-family:var(--serif);font-size:clamp(13px,1.5vw,16px);letter-spacing:.01em;color:var(--ink);
   border-bottom:.5px solid var(--line2);cursor:pointer;white-space:nowrap;
   transition:color .25s ease,border-color .25s ease}
-.nghe-btn svg{display:block;width:15px;height:19px;flex:0 0 auto;fill:none;
+.nhac-btn svg{display:block;width:15px;height:19px;flex:0 0 auto;fill:none;
   stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
-.nghe-btn:hover,.nghe-btn:focus-visible{color:var(--moss);border-bottom-color:var(--moss)}
-.nghe-btn.dang-phat{color:var(--moss);border-bottom-color:var(--moss)}
-.nghe-btn:focus-visible{outline:2px solid var(--line2);outline-offset:5px}
-@media (max-width:430px){.nghe-btn{font-size:13px}}
+.nhac-btn:hover,.nhac-btn:focus-visible{color:var(--moss);border-bottom-color:var(--moss)}
+.nhac-btn.dang-phat{color:var(--moss);border-bottom-color:var(--moss)}
+.nhac-btn:focus-visible{outline:2px solid var(--line2);outline-offset:5px}
+.nhac-cred{display:flex;flex-direction:column;gap:.42em;width:100%;
+  border-top:.5px solid var(--line2);border-bottom:.5px solid var(--line2);padding:.6em 0;
+  font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));line-height:1.4;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--sepia-2)}
+/* nút nghe đọc: nằm dưới dòng "Cảm ơn người đã mở thư", có hình cái loa */
+.nghe-doc-hang{margin:clamp(14px,2.4vh,24px) 0 clamp(10px,1.8vh,18px)}
+.nghe-doc{display:inline-flex;align-items:center;gap:.6em;border:0;background:none;padding:0 0 4px;
+  font-family:var(--serif);font-size:clamp(15px,1.7vw,18px);letter-spacing:.01em;color:var(--ink);
+  border-bottom:.5px solid var(--line2);cursor:pointer;white-space:nowrap;
+  transition:color .25s ease,border-color .25s ease}
+.nghe-doc svg{display:block;width:19px;height:17px;flex:0 0 auto;fill:none;
+  stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.nghe-doc:hover,.nghe-doc:focus-visible{color:var(--moss);border-bottom-color:var(--moss)}
+.nghe-doc.dang-phat{color:var(--moss);border-bottom-color:var(--moss)}
+.nghe-doc:focus-visible{outline:2px solid var(--line2);outline-offset:5px}
+@media (max-width:430px){.nhac-btn{font-size:13px}.nghe-doc{font-size:15px}}
 .letter{max-width:1320px;margin:0;padding:clamp(8px,2.6vh,30px) var(--gut) clamp(30px,5vh,58px);
   display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:clamp(22px,3vw,46px);
   align-items:start;
@@ -111,10 +128,17 @@ body{
 <body>
 <div class="topbar">
 <a class="back-home mono" href="index.html"><span>&#8249; Trang ch&#7911;</span></a>
-<button class="nghe-btn" id="nghe-doc" type="button" aria-pressed="false" aria-label="Nghe đọc lá thư">
+<div class="nhac-block">
+<button class="nhac-btn" id="nhac-btn" type="button" aria-pressed="false" aria-label="Ph&#225;t nh&#7841;c n&#7873;n">
 <svg viewBox="0 0 14 18" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><ellipse cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
-<span>Cùng Nghe Lá Thư</span>
+<span id="nhac-label">C&#249;ng Nghe M&#7897;t B&#224;i Nh&#7841;c</span>
 </button>
+<div class="nhac-cred">
+<span>Những Bước Trần Mộng Mị</span>
+<span>Nhạc: Thường Duệ Hi &amp; AI</span>
+<span>Lời: Minh Đan</span>
+</div>
+</div>
 </div>
 <main class="letter" id="letter">
   <aside class="col-img"><img src="img/j.jpg" alt="Chân dung người viết" width="864" height="1152"></aside>
@@ -122,6 +146,12 @@ body{
   <div class="dearest-wrap" id="wrap"><h1 class="dearest" id="dearest">Dearest,</h1></div>
   <div class="jbody">
   <p class="jhead">Cảm ơn người đã mở thư!</p>
+  <div class="nghe-doc-hang">
+  <button class="nghe-doc" id="nghe-doc" type="button" aria-pressed="false" aria-label="Nghe đọc lá thư">
+  <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M3 6.9h3.1L10.6 2.6v12.8L6.1 11.1H3z"/><path d="M13.7 6.3a4.2 4.2 0 0 1 0 5.4"/><path d="M16 3.9a7.6 7.6 0 0 1 0 10.2"/></svg>
+  <span id="doc-label">Nghe &#272;&#7885;c L&#225; Th&#432;</span>
+  </button>
+  </div>
   <p class="jtext">Cuộc người thì hữu hạn, những điều tuyệt vời nho nhỏ lại vô cùng. Đi hơn nửa đời người, qua đủ những chênh chao được và mất, lòng chỉ muốn nương náu vào bình yên, khe khẽ ngắm nghía nỗi buồn, niềm vui mà hát ca khi còn có thể.</p>
   <p class="jtext">Vốn dĩ, Jammy Nguyễn - J. Chim Gõ Kiến - Thuỵ Dương  - Tuệ Hương - Minh Đan…  Dù là vệt mực nào, cũng đều là tôi - một phiến thơ độc hành, một người viết lại lòng mình dưới trời viễn xứ. Và, một tách trà đã rót, một vệt nắng bên thềm vừa giăng. Rất vui và trân trọng vì được lặng lẽ ngồi lại cùng nhau trong sự hữu duyên của khoảnh khắc này. Tất cả ranh giới lùi lại phía sau, chỉ còn tiếng lá thở bên nhịp trôi thong thả của thời gian.</p>
   <p class="jtext"><em>Nơi đây, những vết xước sâu qua muôn trùng bão nổi đã được đặt xuống từng nét chữ ngổn ngang. Nơi đây, thật gần gũi… <strong>Giữa Những Dòng</strong>… riêng mang.</em></p>
@@ -273,10 +303,12 @@ body{
 (function(){
   var au = document.getElementById('lt-audio'), btn = document.getElementById('nghe-doc');
   if (!au || !btn) return;
+  var lab = document.getElementById('doc-label');
   function paint(on){
     btn.classList.toggle('dang-phat', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Tạm dừng đọc lá thư' : 'Nghe đọc lá thư');
+    btn.setAttribute('aria-label', on ? 'Tắt đọc lá thư' : 'Nghe đọc lá thư');
+    if (lab) lab.textContent = on ? 'Tắt Đọc Lá Thư' : 'Nghe Đọc Lá Thư';
   }
   au.addEventListener('play', function(){ paint(true); if (window.BTL_NHAC) window.BTL_NHAC.forReading(true); });
   au.addEventListener('pause', function(){ paint(false); if (window.BTL_NHAC) window.BTL_NHAC.forReading(false); });
@@ -292,7 +324,20 @@ body{
 </script>
 <script>
 /* nhạc nền trang lá thư: chờ lần chạm hay cuộn đầu tiên rồi chạy, âm lượng nhỏ, lặp lại */
-(function(){ if (window.BTL_NHAC) window.BTL_NHAC.arm(); })();
+(function(){
+  if (!window.BTL_NHAC) return;
+  window.BTL_NHAC.arm();
+  var b = document.getElementById('nhac-btn'), lab = document.getElementById('nhac-label');
+  function paint(on){
+    if (!b) return;
+    b.classList.toggle('dang-phat', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Phát nhạc nền');
+    if (lab) lab.textContent = on ? 'Tắt Nhạc Nền' : 'Cùng Nghe Một Bài Nhạc';
+  }
+  window.BTL_NHAC.onchange(paint);
+  if (b) b.addEventListener('click', function(e){ e.preventDefault(); window.BTL_NHAC.toggle(); });
+})();
 </script>
 </body>
 </html>
