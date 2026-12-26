@@ -90,7 +90,8 @@ body.dark .demo button:hover{color:#F6F3EB}
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
 .prow{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
-.pst{width:60px;height:32px;font-size:11.5px}
+.pst{width:62px;height:38px;font-size:11.5px;flex-direction:column;gap:2.5px;line-height:1}
+.pst .ic{width:14px;height:14px;display:block}
 .pst[aria-pressed="false"]{opacity:.5}
 .pst[aria-pressed="true"]{transform:rotate(-2deg)}
 .pnote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#3E3A32;margin:0}
@@ -101,14 +102,18 @@ body.dark .demo button:hover{color:#F6F3EB}
 .fst .n.sm{font-size:9px;letter-spacing:-.03em}
 .feelcap{font-family:var(--serif);font-style:italic;font-size:12.5px;color:#4A4640;margin:8px 0 0;min-height:17px;text-align:right;line-height:1.3}
 .fst[aria-pressed="true"]{transform:rotate(-2.5deg);box-shadow:0 1px 2px rgba(24,24,24,.22)}
-.pstuck,.fstuck{position:absolute;opacity:0;pointer-events:none;
-  transition:opacity .35s ease,transform .35s ease;z-index:3}
-.pstuck{top:7px;right:10px;width:62px;height:33px;font-size:11.5px;
-  transform:rotate(6deg) translateY(-3px)}
-.pstuck.on{opacity:1;transform:rotate(6deg) translateY(0)}
-.fstuck{bottom:16px;left:12px;width:78px;height:50px;font-size:10px;flex-direction:column;gap:3px;
-  transform:rotate(-6deg) scale(.94)}
-.fstuck.on{opacity:1;transform:rotate(-6deg) scale(1)}
+/* tem da dan nam trong to giay, ngay duoi dong cuoi cua noi dung thu, khong ghim vao goc */
+.stuckrow{display:none;position:relative;z-index:1;align-items:flex-end;gap:12px;
+  margin:14px 0 20px;min-height:58px}
+.stuckrow.has{display:flex}
+.pstuck,.fstuck{opacity:0;pointer-events:none;
+  transition:opacity .35s ease,transform .35s ease}
+.pstuck{width:64px;height:40px;font-size:11.5px;flex-direction:column;gap:2.5px;line-height:1;transform:rotate(4deg) translateY(-2px)}
+.pstuck .ic{width:13px;height:13px;display:block}
+.pstuck.on{opacity:1;transform:rotate(4deg) translateY(0)}
+.fstuck{width:78px;height:50px;font-size:10px;flex-direction:column;gap:3px;
+  transform:rotate(-4deg) scale(.94)}
+.fstuck.on{opacity:1;transform:rotate(-4deg) scale(1)}
 .fstuck .ic{width:19px;height:19px}
 .fstuck .n{font-size:8.5px;line-height:1.05;white-space:normal;text-wrap:balance}
 @media (max-width:820px){
@@ -122,7 +127,8 @@ body.dark .demo button:hover{color:#F6F3EB}
 
   .feelcap{font-size:11.5px;margin-top:7px}
   .fstuck{bottom:14px;left:10px;width:70px;height:46px}
-  .pst{width:66px;height:38px}
+  .pst{width:70px;height:44px;gap:3px}
+  .pst .ic{width:15px;height:15px}
   .sheet{padding:20px 14px 22px}
   .write{padding-bottom:78px}
 }
@@ -135,17 +141,13 @@ body.dark .demo button:hover{color:#F6F3EB}
   opacity:0;transition:opacity .6s ease}
 .write.lit .veil{opacity:1}
 .wrap{position:relative;width:100%;max-width:660px}
-.note{position:relative;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;
-  color:rgba(250,247,238,.95);margin:0 0 7px;text-align:center;line-height:1.7}
-.note2{position:relative;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
-  color:rgba(250,247,238,.7);margin:0 0 18px;text-align:center;line-height:1.7}
 .sheet{position:relative;background:#FBF7EC;border-radius:2px;
   padding:clamp(28px,4vw,44px) clamp(24px,4vw,46px) clamp(30px,4vw,46px);
   box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 2px 0 rgba(255,255,255,.4) inset,0 0 0 .5px rgba(24,24,24,.14);
   transform-origin:50% 50%}
 .sheet::before{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
   background:url("assets/linen.png") repeat;opacity:.55;mix-blend-mode:multiply}
-.sheet textarea{position:relative;width:100%;min-height:clamp(240px,44vh,392px);display:block;
+.sheet textarea{position:relative;width:100%;min-height:clamp(190px,32vh,300px);display:block;
   background:transparent;border:0;outline:0;resize:none;color:#221E18;
   font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,22px);line-height:1.95;
   cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><path d='M3 23l1.6-5.2L17.4 4.9a2.1 2.1 0 013 3L7.6 20.7 3 23z' fill='%23221E18'/><path d='M3 23l1.6-5.2 3.6 3.6L3 23z' fill='%236E6A63'/></svg>") 2 24, text}
@@ -163,21 +165,38 @@ body.dark .demo button:hover{color:#F6F3EB}
 .backend{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(clamp(46px,8vh,64px) + 18px);width:max-content;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
   color:rgba(246,243,235,.8);text-decoration:none;border-bottom:.5px solid rgba(246,243,235,.35);padding-bottom:3px;opacity:0;transition:opacity .7s ease .25s}
 .backend.on{opacity:1}
-.pens{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em .55em;margin:0 0 18px;
-  font-family:var(--serif);font-style:italic;font-size:14px;color:rgba(246,243,235,.82)}
-.pens .pens-l{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,243,235,.5)}
-.pens button{font:inherit;color:inherit;background:none;border:0;padding:0 0 1px;cursor:pointer;border-bottom:.5px solid transparent}
-.pens button[aria-pressed="true"]{color:#F3EEE1;border-bottom-color:rgba(243,238,225,.65)}
-.pens .sep{opacity:.4}
-.crane{display:block;width:26px;height:26px;background:currentColor;
-  -webkit-mask:url("img/hac-tem.png") center/contain no-repeat;mask:url("img/hac-tem.png") center/contain no-repeat}
-.sendhint{margin:.7em 0 0;font-family:var(--serif);font-size:15px;color:#8C3B3B}
+/* hai hang chon: 'loai but' va 'co chu'. Moi muc la mot hinh, khong chu */
+.pens{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0 0 15px;
+  font-family:var(--serif);font-style:normal;font-size:14px;color:rgba(246,243,235,.58)}
+.penrow{display:flex;align-items:center;gap:1px;width:100%}
+.pens-l{flex:0 0 auto;min-width:76px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(246,243,235,.40);line-height:1}
+.pens button{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  color:inherit;line-height:1;-webkit-tap-highlight-color:transparent}
+.pens button .gl{display:block;line-height:1;transform:translateY(-1px)}
+/* chu mau trong nut to hon co than bai de nhin ra dang chu: manh thanh / viet tay / chac khoe */
+.pens .pen[data-f="may"] .gl{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:400}
+.pens .pen[data-f="bay"] .gl{font-family:"Dancing Script",cursive;font-size:26px}
+.pens .pen[data-f="dung"] .gl{font-family:"EB Garamond",Georgia,serif;font-size:26px;font-weight:600}
+.pens .psz .gl{font-family:"EB Garamond",Georgia,serif;font-size:15px}
+.pens .psz[data-s="lon"] .gl{font-size:24px}
+.pens button::after{content:"";position:absolute;left:50%;bottom:5px;width:20px;height:.5px;margin-left:-10px;
+  background:rgba(243,238,225,.75);opacity:0;transition:opacity .25s ease}
+.pens button[aria-pressed="true"]{color:#F3EEE1}
+.pens button[aria-pressed="true"]::after{opacity:1}
+/* con hac giay cua trang chu (img/hac-giay.svg), to thanh mot khoi muc dac */
+.crane{display:block;width:32px;height:26px;background:currentColor;
+  -webkit-mask:url("img/hac-giay.svg") center/contain no-repeat;mask:url("img/hac-giay.svg") center/contain no-repeat}
+.sendhint{margin:0;align-self:stretch;text-align:right;font-family:var(--serif);font-size:15px;color:#8C3B3B}
 textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
-.sheetfoot{position:relative;display:flex;justify-content:flex-end;margin-top:10px}
-.gfold{font-family:var(--mono);font-size:13px;letter-spacing:.06em;
-  color:#2B2721;background:none;border:0;border-bottom:1px solid rgba(24,24,24,.5);
-  padding:0 0 5px;cursor:pointer;transition:color .3s,border-color .3s}
-.gfold:hover{color:var(--ink);border-color:var(--line)}
+.sheetfoot{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:16px}
+.gfold{display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 24px;border:0;border-radius:2px;cursor:pointer;
+  background:#D9A24C;color:#241F18;font-family:var(--mono);font-size:13px;font-weight:500;
+  letter-spacing:.06em;transition:background .3s ease}
+.gfold:hover{background:#CF9740}
+.gfold:active{background:#C48C38}
 
 /* ---------- 3. khoảnh khắc gửi ---------- */
 .send{position:relative;min-height:100vh;display:grid;place-items:center;background:var(--night);overflow:hidden}
@@ -244,13 +263,11 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
   .seal{width:78px;height:64px}
   .seal .ic{width:46px;height:46px}
   .slotcap .t{font-size:17px;letter-spacing:.11em}
-  .note{font-size:11.5px;letter-spacing:.06em}
-  .note2{font-size:11px;letter-spacing:.05em;margin-bottom:14px}
   .sendslot{width:110px;right:7%}
   .envcard .t{max-width:none}
 }
 @media (max-width:820px){
-  .sheet textarea{min-height:276px}
+  .sheet textarea{min-height:190px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -285,29 +302,33 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     <div class="veil"></div>
     <div class="wrap">
       <div class="pens" role="group" aria-label="Kiểu bút và cỡ chữ">
-        <span class="pens-l">bút</span>
-        <button class="pen" type="button" data-f="may" aria-pressed="true">máy</button>
-        <button class="pen" type="button" data-f="bay" aria-pressed="false">bay</button>
-        <button class="pen" type="button" data-f="dung" aria-pressed="false">đứng</button>
-        <span class="sep">·</span>
-        <span class="pens-l">cỡ</span>
-        <button class="psz" type="button" data-s="vua" aria-pressed="true">vừa</button>
-        <button class="psz" type="button" data-s="lon" aria-pressed="false">lớn</button>
+        <div class="penrow">
+          <span class="pens-l" aria-hidden="true">loại bút</span>
+          <button class="pen" type="button" data-f="may" aria-pressed="true" aria-label="kiểu bút máy"><span class="gl" aria-hidden="true">Aa</span></button>
+          <button class="pen" type="button" data-f="bay" aria-pressed="false" aria-label="kiểu bút bay"><span class="gl" aria-hidden="true">Aa</span></button>
+          <button class="pen" type="button" data-f="dung" aria-pressed="false" aria-label="kiểu bút đứng"><span class="gl" aria-hidden="true">Aa</span></button>
+        </div>
+        <div class="penrow">
+          <span class="pens-l" aria-hidden="true">cỡ chữ</span>
+          <button class="psz" type="button" data-s="vua" aria-pressed="true" aria-label="cỡ chữ vừa"><span class="gl" aria-hidden="true">A</span></button>
+          <button class="psz" type="button" data-s="lon" aria-pressed="false" aria-label="cỡ chữ lớn"><span class="gl" aria-hidden="true">A</span></button>
+        </div>
       </div>
-      <p class="note">Thật xúc động, khi người đang cùng lưu lại đôi dòng nơi đây...</p>
-      <p class="note2">Trang thư này riêng tư. Nếu bạn muốn cho phép đăng, bấm vào dòng chọn bên dưới nhé.</p>
       <div class="sheet">
-        <div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div>
         <div class="lhead">
           <div class="field"><span class="lbl">Từ:</span><input id="from" type="text" autocomplete="off" spellcheck="false" aria-label="Từ"></div>
           <div class="field"><span class="lbl">Đến:</span><span class="val">J</span></div>
         </div>
         <div class="prow" role="group" aria-label="Cách gửi">
-          <button class="st pst" type="button" style="--sc:#4A4640" aria-pressed="false" aria-label="Tem Kín: chỉ mình J đọc">Kín</button>
-          <button class="st pst" type="button" style="--sc:#635F3A" aria-pressed="false" aria-label="Tem Mở: cho phép treo ở Góc Dành Riêng Với Thi Hữu">Mở</button>
+          <button class="st pst" type="button" style="--sc:#4A4640" aria-pressed="false" aria-label="Tem Kín: chỉ mình J đọc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 7h17.2v10.6H3.4z"/><path d="M3.4 7 12 13.6 20.6 7"/></svg><span>Kín</span></button>
+          <button class="st pst" type="button" style="--sc:#635F3A" aria-pressed="false" aria-label="Tem Mở: cho phép treo ở Góc Dành Riêng Với Thi Hữu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6h17.2V19H3.4z"/><path d="M3.4 10.6 12 4.4 20.6 10.6"/></svg><span>Mở</span></button>
           <span class="pnote">Lá thư sẽ được trao và nếu bạn chọn cho phép, thư sẽ được giữ gìn nơi Góc Thi Hữu.</span>
         </div>
         <textarea id="letter" spellcheck="false" placeholder="J,&#10;&#10;Có một buổi chiều tôi ngồi lại thật lâu bên mấy dòng thơ của chị."></textarea>
+        <div class="stuckrow" id="stuckrow">
+          <div class="st fstuck" id="fstuck" aria-hidden="true"></div>
+          <div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div>
+        </div>
         <div class="feels" role="group" aria-label="Tem cảm xúc">
           <button class="st fst" type="button" style="--sc:#8C3B3B;--tc:#FBF7EC" data-sub="Hoài niệm, Giữ ấm, Thương nhớ" aria-pressed="false" aria-label="Dán tem Yêu Thương: Hoài niệm, Giữ ấm, Thương nhớ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4c1.5 2.4 2.9 4 2.9 6 0 1.9-1.3 3.2-2.9 3.2S9.1 12.3 9.1 10.4c0-2 1.4-3.6 2.9-6Z"/><path d="M5.8 13.6c.4 4 3 6.2 6.2 6.2s5.8-2.2 6.2-6.2"/><path d="M5.8 13.6 5.2 11M7.6 13.2 7 10.4M9.4 13 9 10.6"/></svg><span class="n">Yêu Thương</span></button>
           <button class="st fst" type="button" style="--sc:#5F7A61;--tc:#FBF7EC" data-sub="An nhiên, Lắng đọng, Êm ả" aria-pressed="false" aria-label="Dán tem Bình yên: An nhiên, Lắng đọng, Êm ả"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 11.6c0-3 2.5-5.2 6-5.2 0 3.2-2.4 5.2-6 5.2Z"/><path d="M9.5 10.8 13.9 7.2"/><path d="M3.4 14.8h17.2"/><path d="M6.6 17.6c1.6 1 3.2 1 4.8 0"/><path d="M12.6 17.6c1.2.7 2.4.7 3.6 0"/></svg><span class="n">Bình yên</span></button>
@@ -322,7 +343,6 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
           <button class="st fst" type="button" style="--sc:#1A1A1A;--tc:#FBF7EC" data-sub="" aria-pressed="false" aria-label="Dán tem Tiễn Đưa"><span class="crane" aria-hidden="true"></span><span class="n">Tiễn Đưa</span></button>
         </div>
         <p class="feelcap" id="feelcap" aria-live="polite"></p>
-        <div class="st fstuck" id="fstuck" aria-hidden="true"></div>
         <div class="sheetfoot"><button class="gfold" id="gfold">Dán tem và gửi thư</button></div>
         <div class="sender">
           <p class="sender-h">địa chỉ người gửi</p>
@@ -468,6 +488,8 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       stuck.innerHTML = el.innerHTML;
       stuck.style.setProperty('--sc', col);
       stuck.classList.add('on');
+      var row = document.getElementById('stuckrow');
+      if (row) row.classList.toggle('has', !!row.querySelector('.on'));
     }
     list.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
     return pick;
@@ -496,7 +518,15 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       ta.style.fontFamily = p.f;
       ta.style.fontStyle = p.st;
       ta.style.fontSize = Math.round(p.s * SIZES[sz]) + 'px';
+      grow();
     }
+    /* o viet cao theo noi dung de tem dan nam ngay duoi dong cuoi */
+    function grow(){
+      ta.style.height = 'auto';
+      ta.style.height = ta.scrollHeight + 'px';
+    }
+    ta.addEventListener('input', grow);
+    window.addEventListener('resize', grow);
     [].slice.call(document.querySelectorAll('.pen')).forEach(function(b){
       b.addEventListener('click', function(){
         pen = b.getAttribute('data-f');

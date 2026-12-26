@@ -722,10 +722,10 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   font-family:var(--serif);font-size:var(--cue-fs);letter-spacing:.01em;text-transform:none}
 /* hai loi vao: doc la thu, va gui thu - cung mot dong, cung kieu chu nho gach chan */
 .mast .cue-row{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:4.6em;
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.5em 1.6em}
+  display:flex;flex-direction:column;align-items:flex-start;gap:1.05em}
 .mast .cue-row .hero-cue{margin-top:0}
 .sol-stack{position:static;right:auto;top:auto;display:block;align-items:flex-start;
-  grid-column:1;grid-row:1;align-self:start;justify-self:start;margin-top:9.4em}
+  grid-column:1;grid-row:1;align-self:start;justify-self:start;margin-top:10.9em}
 .sol-cred{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;
   gap:.42em;text-align:left;margin:13px 0 0;padding-left:calc(1.5 * var(--cue-fs));max-width:34em;
   font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));letter-spacing:.12em;text-transform:uppercase;
@@ -743,7 +743,7 @@ body.reading .sol-stack{opacity:0;pointer-events:none}
   .mast h1{font-size:clamp(30px, 10.6vw, 64px);line-height:1.02;white-space:nowrap}
   .mast .viet{margin-left:0.4095vw}
   .mast .intro{margin:1.4em 0 0;max-width:100%}
-  .mast .cue-row{margin-top:1.6em;gap:.35em 1.1em}
+  .mast .cue-row{margin-top:1.6em;gap:.85em}
 }
 
 /* ---------- tập Lòng Đã Cháy: bìa, mục lục, trang bài thơ ---------- */
@@ -909,7 +909,7 @@ window.__onWidthChange = (function(){
       </div>
       <div class="cue-row">
         <a class="hero-cue" href="letter.html"><svg viewBox="0 0 16 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><rect x=".6" y=".6" width="14.8" height="10.8" rx=".9"/><path d="M.9 1.2 8 6.6 15.1 1.2"/></svg>Cùng Đọc Một Lá Thư</a>
-        <a class="hero-cue" href="hop-thu.html"><svg viewBox="0 0 16 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><rect x=".6" y=".6" width="14.8" height="10.8" rx=".9"/><path d="M.9 1.2 8 6.6 15.1 1.2"/><path d="M9.6 1.1h4.8v4.2H9.6z"/></svg>Gửi Thư Cho J</a>
+        <a class="hero-cue" href="hop-thu.html"><svg viewBox="0 0 16 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><rect x=".6" y="6.2" width="14.8" height="5.2" rx=".7"/><path d="M.6 6.2 8 1.2 15.4 6.2"/><path d="M4.6 6.2V2.8h6.8v3.4"/></svg>Gửi Thư Cho J</a>
       </div>
       <div class="sol-stack" id="sol-stack">
   <button class="sol mono" id="sol" aria-pressed="false" aria-label="Phát nhạc nền">
