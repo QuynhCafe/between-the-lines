@@ -6601,6 +6601,7 @@ var views = {};
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ band.classList.add('drawn'); }); });
     }
     if (window.__tpDraw && v.classList.contains('tp')) requestAnimationFrame(window.__tpDraw);
+    if (id !== 'bai-tho'){ try { if (window.BTL_NHAC) window.BTL_NHAC.stop(); } catch(e){} }
     var L = document.getElementById('letters');
     if (L) L.style.display = (id === 'home' || (!views[id] && !titles[id])) ? 'block' : 'none';
     window.scrollTo(0,0);
@@ -6829,6 +6830,8 @@ var views = {};
     reader.classList.add('on');
     document.body.style.overflow = 'hidden';
     document.body.classList.add('reading');
+    /* nhạc nền bài thơ: chờ lần chạm/scroll/phím đầu tiên rồi chạy, âm lượng nhỏ, lặp lại */
+    try { if (window.BTL_NHAC) window.BTL_NHAC.arm(); } catch(e){}
     var rb = document.getElementById('rback');
     if (rb) setTimeout(function(){ rb.focus({preventScroll:true}); }, 30);
   }
@@ -6857,6 +6860,7 @@ var views = {};
   });
   function closeReader(){
     closeToc(); hideJump(); solStop();
+    try { if (window.BTL_NHAC) window.BTL_NHAC.stop(); } catch(e){}
     reader.classList.remove('on');
     reader.classList.remove('scrolled');
     document.body.style.overflow = '';
@@ -6928,6 +6932,7 @@ var views = {};
     });
     box.insertAdjacentHTML('beforeend', SIGN);
     show('bai-tho');
+    try { if (window.BTL_NHAC) window.BTL_NHAC.arm(); } catch(e){}
   }
 
   /* ---------- routing ---------- */
@@ -8311,5 +8316,6 @@ window.BTL_AUDIO = {
   window.__btlPlaceCrane = place;
 })();
 </script>
+<script src="nhac-nen.js?v=2"></script>
 </body>
 </html>

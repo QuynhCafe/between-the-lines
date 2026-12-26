@@ -267,6 +267,7 @@ body{
 <source src="audio/la-thu-hue.ogg" type="audio/ogg; codecs=opus">
 <source src="audio/la-thu-hue.m4a" type="audio/mp4">
 </audio>
+<script src="nhac-nen.js?v=2"></script>
 <script>
 /* Nghe đọc lá thư: bấm mới phát, không tự phát, không khung - cùng kiểu nút ở trang chủ */
 (function(){
@@ -277,9 +278,9 @@ body{
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? 'Tạm dừng đọc lá thư' : 'Nghe đọc lá thư');
   }
-  au.addEventListener('play', function(){ paint(true); });
-  au.addEventListener('pause', function(){ paint(false); });
-  au.addEventListener('ended', function(){ paint(false); au.currentTime = 0; });
+  au.addEventListener('play', function(){ paint(true); if (window.BTL_NHAC) window.BTL_NHAC.forReading(true); });
+  au.addEventListener('pause', function(){ paint(false); if (window.BTL_NHAC) window.BTL_NHAC.forReading(false); });
+  au.addEventListener('ended', function(){ paint(false); au.currentTime = 0; if (window.BTL_NHAC) window.BTL_NHAC.forReading(false); });
   btn.addEventListener('click', function(e){
     e.preventDefault();
     if (!au.paused){ au.pause(); return; }
@@ -288,6 +289,10 @@ body{
   });
   paint(false);
 })();
+</script>
+<script>
+/* nhạc nền trang lá thư: chờ lần chạm hay cuộn đầu tiên rồi chạy, âm lượng nhỏ, lặp lại */
+(function(){ if (window.BTL_NHAC) window.BTL_NHAC.arm(); })();
 </script>
 </body>
 </html>
