@@ -90,11 +90,6 @@ body{
   mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 11%,#000 89%,rgba(0,0,0,0) 100%),
     linear-gradient(to bottom,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
-/* tu 721px tro len: khung anh la chu nhat NAM NGANG 4:3, cat bot phan giay trong phia tren, giu nguyen mat */
-@media (min-width:721px){
-  .col-img{aspect-ratio:4/3;overflow:hidden}
-  .col-img img{height:100%;object-fit:cover;object-position:50% 45%}
-}
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(calc(46px * var(--ts)), calc(6vw * var(--ts)), calc(86px * var(--ts)));line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
@@ -177,6 +172,19 @@ body{
   /* 1200-1299: chua du cho cho gutter 60, thu lai le 32px de cot thu va khoang giua con du */
   .topbar,.letter{padding-left:32px;padding-right:32px}
   .letter{grid-template-columns:402px minmax(0,400px) minmax(40px,1fr) 345px}
+}
+@media (min-width:1440px){
+  /* tro ve dung hinh hoc ban dau (be44243 do o 1440: anh 403x537, thu 673, cach anh 43);
+     chi them mot khoang 165px vua phai cho cot loi sat mep phai, phan du chia deu hai le */
+  .letter{grid-template-columns:403px 43px minmax(0,673px) minmax(120px,165px) 345px;column-gap:0;justify-content:center}
+  .letter>.col-img{grid-column:1;grid-row:1}
+  .letter>.col-text{grid-column:3;grid-row:1}
+  .loi-col{grid-column:5;grid-row:1}
+  .nhac-block{width:calc(345px + var(--cred-indent))}
+}
+@media (min-width:1600px){
+  /* be44243 do o 1600/1800/1920: anh 396x528, thu 658 - dung lai dung so do */
+  .letter{grid-template-columns:396px 43px minmax(0,658px) minmax(120px,165px) 345px}
 }
 </style>
 </head>
