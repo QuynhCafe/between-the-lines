@@ -90,6 +90,11 @@ body{
   mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 11%,#000 89%,rgba(0,0,0,0) 100%),
     linear-gradient(to bottom,rgba(0,0,0,0) 0,#000 7%,#000 93%,rgba(0,0,0,0) 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
+/* tu 721px tro len: khung anh la chu nhat NAM NGANG 4:3, cat bot phan giay trong phia tren, giu nguyen mat */
+@media (min-width:721px){
+  .col-img{aspect-ratio:4/3;overflow:hidden}
+  .col-img img{height:100%;object-fit:cover;object-position:50% 45%}
+}
 .dearest-wrap{position:relative;margin:0 0 clamp(24px,4.5vh,46px)}
 .dearest{font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:clamp(calc(46px * var(--ts)), calc(6vw * var(--ts)), calc(86px * var(--ts)));line-height:1.05;letter-spacing:.01em;margin:0;color:var(--ink);opacity:0}
@@ -103,11 +108,11 @@ body{
   font-size:clamp(calc(17px * var(--ts)), calc(1.45vw * var(--ts)), calc(20px * var(--ts)));color:var(--ink);margin:clamp(34px,6vh,64px) 0 0;letter-spacing:.1em}
 .jhead{font-family:var(--mono);font-size:max(11px, calc(8.5px * var(--ts)));line-height:1.9;letter-spacing:.18em;text-transform:uppercase;
   color:var(--sepia-2);margin:0 0 clamp(24px,3.6vh,36px)}
-.jtext{font-family:var(--serif);font-size:clamp(calc(18px * var(--ts)), calc(1.6vw * var(--ts)), calc(21px * var(--ts)));line-height:1.74;color:var(--sepia);
+.jtext{text-wrap:pretty;font-family:var(--serif);font-size:clamp(calc(18px * var(--ts)), calc(1.6vw * var(--ts)), calc(21px * var(--ts)));line-height:1.74;color:var(--sepia);
   margin:0 0 clamp(18px,2.8vh,28px);max-width:74ch}
 .jtext em{font-style:italic}
 .jtext strong{font-weight:600;font-style:normal;white-space:nowrap}
-.jquote{font-family:var(--serif);font-style:italic;font-size:clamp(calc(18px * var(--ts)), calc(1.6vw * var(--ts)), calc(21px * var(--ts)));line-height:1.7;color:var(--sepia);
+.jquote{text-wrap:pretty;font-family:var(--serif);font-style:italic;font-size:clamp(calc(18px * var(--ts)), calc(1.6vw * var(--ts)), calc(21px * var(--ts)));line-height:1.7;color:var(--sepia);
   text-align:left;max-width:none;margin:clamp(26px,4vh,40px) 0 0;padding:0}
 .jsign{font-family:var(--serif);font-style:italic;font-size:clamp(calc(14px * var(--ts)), calc(1.15vw * var(--ts)), calc(16px * var(--ts)));line-height:1.62;
   color:rgba(110,106,99,.8);margin:clamp(30px,5vh,54px) 0 0;letter-spacing:.01em}
@@ -135,7 +140,7 @@ body{
   border-top:.5px solid var(--line2);padding-top:.9em;padding-right:2px}
 .loi-kho{margin:0}
 .loi-kho+.loi-kho{margin-top:1.55em}
-.loi-dong{margin:0}
+.loi-dong{margin:0;text-wrap:pretty}
 .loi-col .nb{white-space:nowrap}
 .loi-col .lw{display:inline-block;white-space:pre}
 .loi-col .lc{display:inline-block;will-change:transform,opacity}
@@ -160,6 +165,18 @@ body{
   /* cot anh to lai nhu ban dau (402px), cot loi van 272px, khoang ho 110px */
   .letter{grid-template-columns:minmax(0,402px) minmax(0,1fr) 348px;column-gap:34px}
   .loi-col{margin-left:76px}
+}
+@media (min-width:1200px){
+  /* tu 1200 tro len: bo khung 1440, anh va thu sat mep trai, cot loi sat mep phai, giua la khoang trong lon */
+  .topbar,.letter{max-width:none;margin-left:0;margin-right:0;padding-left:60px;padding-right:60px}
+  .letter{grid-template-columns:402px minmax(0,400px) minmax(0,1fr) 345px;column-gap:0}
+  .nhac-block{width:calc(345px + var(--cred-indent))}
+  .loi-col{grid-column:4;width:auto;max-width:none;margin-left:0}
+}
+@media (min-width:1200px) and (max-width:1299px){
+  /* 1200-1299: chua du cho cho gutter 60, thu lai le 32px de cot thu va khoang giua con du */
+  .topbar,.letter{padding-left:32px;padding-right:32px}
+  .letter{grid-template-columns:402px minmax(0,400px) minmax(40px,1fr) 345px}
 }
 </style>
 </head>
