@@ -779,7 +779,6 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
     var list = Array.prototype.slice.call(document.querySelectorAll(sel));
     function pick(el){
       if (!el) return;
-      if (isFeels && el.classList.contains('taken')) { unstick(); return; }
       list.forEach(function(b){ b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
       if (!stuck) return;
       var col = (el.style.getPropertyValue('--sc') || '#4A4640').trim();
@@ -848,10 +847,10 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
   })();
   var stuckEl = document.getElementById('fstuck');
   if (stuckEl){
-    /* bam vao tem da dan: nghia phu hien lai mot lat roi mo di */
-    stuckEl.addEventListener('click', function(){ showMean(null, 2600); });
+    /* bam vao tem da dan: go tem ra, tra lai o trong trong dai */
+    stuckEl.addEventListener('click', unstick);
     stuckEl.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); showMean(null, 2600); }
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); unstick(); }
     });
   }
   var pickP = group('.pst', null, false);
