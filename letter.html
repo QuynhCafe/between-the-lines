@@ -33,6 +33,20 @@ body{
 .back-home span{border-bottom:.5px solid var(--line);padding-bottom:3px;white-space:nowrap}
 .back-home:hover span,.back-home:focus-visible span{border-bottom-color:var(--moss)}
 .back-home:focus-visible{outline:2px solid var(--line2);outline-offset:6px}
+/* thanh tren: loi vao trai, nut nhac phai - cung kieu nut nhac cua trang chu */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:clamp(14px,3vh,30px) var(--gut) 0}
+.topbar .back-home{margin:0}
+.nghe-btn{display:inline-flex;align-items:center;gap:.55em;border:0;background:none;padding:0 0 3px;
+  font-family:var(--serif);font-size:clamp(13px,1.5vw,16px);letter-spacing:.01em;color:var(--ink);
+  border-bottom:.5px solid var(--line2);cursor:pointer;white-space:nowrap;
+  transition:color .25s ease,border-color .25s ease}
+.nghe-btn svg{display:block;width:15px;height:19px;flex:0 0 auto;fill:none;
+  stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.nghe-btn:hover,.nghe-btn:focus-visible{color:var(--moss);border-bottom-color:var(--moss)}
+.nghe-btn.dang-phat{color:var(--moss);border-bottom-color:var(--moss)}
+.nghe-btn:focus-visible{outline:2px solid var(--line2);outline-offset:5px}
+@media (max-width:430px){.nghe-btn{font-size:13px}}
 .letter{max-width:1320px;margin:0;padding:clamp(8px,2.6vh,30px) var(--gut) clamp(30px,5vh,58px);
   display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:clamp(22px,3vw,46px);
   align-items:start;
@@ -95,7 +109,13 @@ body{
 </style>
 </head>
 <body>
+<div class="topbar">
 <a class="back-home mono" href="index.html"><span>&#8249; Trang ch&#7911;</span></a>
+<button class="nghe-btn" id="nghe-doc" type="button" aria-pressed="false" aria-label="Nghe đọc lá thư">
+<svg viewBox="0 0 14 18" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><ellipse cx="3.1" cy="15.05" rx="2.25" ry="1.65" transform="rotate(-18 3.1 15.05)"/><path d="M5.35 15.05V3.5"/><ellipse cx="10.6" cy="13.25" rx="2.25" ry="1.65" transform="rotate(-18 10.6 13.25)"/><path d="M12.85 13.25V1.7"/><path d="M5.35 3.5 12.85 1.7"/><path d="M5.35 5.9 12.85 4.1"/></svg>
+<span>Cùng Nghe Lá Thư</span>
+</button>
+</div>
 <main class="letter" id="letter">
   <aside class="col-img"><img src="img/j.jpg" alt="Chân dung người viết" width="864" height="1152"></aside>
   <div class="col-text">
@@ -241,6 +261,32 @@ body{
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+<audio id="lt-audio" preload="none">
+<source src="audio/la-thu-hue.ogg" type="audio/ogg; codecs=opus">
+<source src="audio/la-thu-hue.m4a" type="audio/mp4">
+</audio>
+<script>
+/* Nghe đọc lá thư: bấm mới phát, không tự phát, không khung - cùng kiểu nút ở trang chủ */
+(function(){
+  var au = document.getElementById('lt-audio'), btn = document.getElementById('nghe-doc');
+  if (!au || !btn) return;
+  function paint(on){
+    btn.classList.toggle('dang-phat', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Tạm dừng đọc lá thư' : 'Nghe đọc lá thư');
+  }
+  au.addEventListener('play', function(){ paint(true); });
+  au.addEventListener('pause', function(){ paint(false); });
+  au.addEventListener('ended', function(){ paint(false); au.currentTime = 0; });
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    if (!au.paused){ au.pause(); return; }
+    var p = au.play();
+    if (p && p.catch) p.catch(function(){ paint(false); });
+  });
+  paint(false);
 })();
 </script>
 </body>
