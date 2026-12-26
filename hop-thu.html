@@ -100,36 +100,37 @@ body.dark .demo button:hover{color:#F6F3EB}
 .st .crane{color:var(--ic,currentColor)}
 .pst .ic{width:13px;height:13px;display:block;flex:0 0 auto}
 .pst[aria-pressed="true"]{transform:rotate(-2deg);background-color:var(--stamp-bg-on)}
-.pnote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#3E3A32;margin:0}
+.pnote{font-family:var(--serif);font-style:italic;font-size:13.5px;color:#3E3A32;margin:0 0 12px}
 .feels{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
 .fst{flex:0 0 auto;width:clamp(82px,6.1vw,88px);height:56px;font-size:10px;letter-spacing:.01em;line-height:1.15;text-align:center;padding:4px 3px 5px;flex-direction:column;gap:3px}
 .fst .ic{width:21px;height:21px;display:block}
 .fst .n{display:block;white-space:nowrap}
 .fst .n.sm{font-size:9px;letter-spacing:-.03em}
 .fst[aria-pressed="true"]{transform:rotate(-2.5deg);background-color:var(--stamp-bg-on);box-shadow:0 1px 2px rgba(24,24,24,.22)}
-/* tem da dan nam trong to giay, ngay duoi dong cuoi cua noi dung thu, khong ghim vao goc */
-.stuckrow{display:none;position:relative;z-index:1;align-items:flex-end;gap:14px;
-  margin:16px 0 22px}
-.stuckrow.has{display:flex}
-.sflex{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-.swrap{display:inline-flex;filter:drop-shadow(0 1.5px 2.2px rgba(24,24,24,.26))}
-.smean{font-family:var(--serif);font-style:italic;font-size:11.5px;color:#4A4640;line-height:1.25;max-width:210px}
+/* tem da dan: goc tren phai to giay, nam ngoai dong chu */
+.corner{display:none;position:absolute;top:9px;right:11px;width:120px;z-index:3;pointer-events:none;
+  flex-direction:column;align-items:flex-end;gap:6px}
+.corner.has{display:flex}
+.cornerzone{position:relative;padding-right:136px;min-height:152px}
+.swrap{display:inline-flex;filter:drop-shadow(0 1.6px 2.4px rgba(24,24,24,.27))}
+.smean{font-family:var(--serif);font-style:italic;font-size:11.5px;color:#4A4640;line-height:1.24;
+  max-width:120px;text-align:right}
 .smean:empty{display:none}
 .pstuck,.fstuck{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease}
-.pstuck{width:auto;min-width:78px;height:44px;font-size:12px;flex-direction:row;gap:6px;padding:0 12px;line-height:1;transform:rotate(2.5deg)}
-.pstuck .ic{width:15px;height:15px;display:block;flex:0 0 auto}
+.pstuck{width:auto;min-width:74px;height:38px;font-size:11.5px;flex-direction:row;gap:6px;padding:0 11px;line-height:1;transform:rotate(2.5deg)}
+.pstuck .ic{width:14px;height:14px;display:block;flex:0 0 auto}
 .pstuck.on{opacity:1;transform:rotate(2.5deg)}
-.fstuck{width:auto;min-width:104px;height:60px;font-size:10.5px;flex-direction:row;gap:8px;padding:0 13px;
+.fstuck{width:auto;min-width:100px;max-width:120px;height:56px;font-size:10px;flex-direction:row;gap:7px;padding:0 11px;
   transform:rotate(-3deg) scale(.96)}
 .fstuck.on{opacity:1;transform:rotate(-3deg) scale(1)}
-.fstuck .ic{width:24px;height:24px;display:block;flex:0 0 auto}
-.fstuck .n{font-size:10.5px;line-height:1;white-space:nowrap}
+.fstuck .ic{width:21px;height:21px;display:block;flex:0 0 auto}
+.fstuck .n{font-size:10px;line-height:1;white-space:nowrap}
 /* o tem da roi khoi dai: khung con lai, ruot trong */
 .fst.taken{background-color:var(--stamp-bg);transform:none;opacity:.72}
 .fst.taken .ic,.fst.taken .n,.fst.taken .crane{visibility:hidden}
 /* con tem dang bay tu dai len la thu */
-.flyclone{position:fixed;margin:0!important;pointer-events:none;z-index:90;opacity:1!important;
-  filter:drop-shadow(0 2px 3px rgba(24,24,24,.24))}
+.flyclone{position:fixed;left:0;top:0;margin:0!important;pointer-events:none;z-index:90;opacity:1!important;
+  will-change:transform,filter}
 @media (prefers-reduced-motion:reduce){
   .pstuck,.fstuck{transition:none!important}
   .flyclone{display:none!important}
@@ -143,8 +144,14 @@ body.dark .demo button:hover{color:#F6F3EB}
   .fst{width:auto;height:54px;font-size:8.5px;line-height:1.05;padding:3px 3px 4px;gap:3px;letter-spacing:0}
   .fst .ic{width:19px;height:19px}
 
-  .smean{font-size:11px;max-width:186px}
-  .fstuck{width:auto;min-width:98px;height:56px}
+  .smean{font-size:11px;max-width:108px}
+  .corner{width:108px;top:7px;right:9px;gap:5px}
+  .cornerzone{padding-right:124px;min-height:150px}
+  .fstuck{width:auto;min-width:92px;max-width:108px;height:54px;font-size:9.5px;gap:6px;padding:0 10px}
+  .fstuck .ic{width:20px;height:20px}
+  .fstuck .n{font-size:9.5px}
+  .pstuck{min-width:68px;height:36px;font-size:11px;padding:0 10px}
+  .pnote{margin:0 0 12px}
   .pst{width:auto;min-width:68px;height:36px;gap:6px;padding:0 12px}
   .pst .ic{width:13px;height:13px}
   .sheet{padding:20px 14px 22px}
@@ -338,6 +345,12 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
         </div>
       </div>
       <div class="sheet">
+        <div class="corner" id="stuckrow">
+          <div class="swrap"><div class="st fstuck" id="fstuck" aria-hidden="true"></div></div>
+          <div class="smean" id="smean" aria-live="polite"></div>
+          <div class="swrap"><div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div></div>
+        </div>
+        <div class="cornerzone">
         <div class="lhead">
           <div class="field"><span class="lbl">Từ:</span><input id="from" type="text" autocomplete="off" spellcheck="false" aria-label="Từ"></div>
           <div class="field"><span class="lbl">Đến:</span><span class="val">J</span></div>
@@ -345,16 +358,10 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
         <div class="prow" role="group" aria-label="Cách gửi">
           <button class="st pst" type="button" aria-pressed="false" aria-label="Tem Kín: chỉ mình J đọc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 7h17.2v10.6H3.4z"/><path d="M3.4 7 12 13.6 20.6 7"/></svg><span>Kín</span></button>
           <button class="st pst" type="button" aria-pressed="false" aria-label="Tem Mở: cho phép treo ở Góc Dành Riêng Với Thi Hữu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6h17.2V19H3.4z"/><path d="M3.4 10.6 12 4.4 20.6 10.6"/></svg><span>Mở</span></button>
-          <span class="pnote">Lá thư sẽ được gửi đến J. Nếu chỉ muốn gửi thư riêng tư, vui lòng chọn thư kín. Nếu bạn cho phép, thư được giữ gìn nơi Góc Thi Hữu, chọn thư Mở.</span>
         </div>
+        </div>
+        <p class="pnote">Lá thư sẽ được gửi đến J. Nếu chỉ muốn gửi thư riêng tư, vui lòng chọn thư kín. Nếu bạn cho phép, thư được giữ gìn nơi Góc Thi Hữu, chọn thư Mở.</p>
         <textarea id="letter" spellcheck="false" placeholder="J,&#10;&#10;Có một buổi chiều tôi ngồi lại thật lâu bên mấy dòng thơ của chị."></textarea>
-        <div class="stuckrow" id="stuckrow">
-          <div class="sflex">
-            <div class="swrap"><div class="st fstuck" id="fstuck" aria-hidden="true"></div></div>
-            <div class="smean" id="smean" aria-live="polite"></div>
-          </div>
-          <div class="swrap"><div class="st pstuck" id="pstuck" aria-hidden="true">Kín</div></div>
-        </div>
         <div class="feels" role="group" aria-label="Tem cảm xúc">
           <button class="st fst" type="button" style="--ic:#A8493F" data-sub="Hoài niệm, Giữ ấm, Thương nhớ" aria-pressed="false" aria-label="Dán tem Yêu Thương: Hoài niệm, Giữ ấm, Thương nhớ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3c-4.9-4.3-7.7-7.2-7.7-10.2a4.4 4.4 0 0 1 7.7-2.9 4.4 4.4 0 0 1 7.7 2.9c0 3-2.8 5.9-7.7 10.2Z" fill="currentColor" stroke="none"/></svg><span class="n">Yêu Thương</span></button>
           <button class="st fst" type="button" style="--ic:#5C7A56" data-sub="An nhiên, Lắng đọng, Êm ả" aria-pressed="false" aria-label="Dán tem Bình yên: An nhiên, Lắng đọng, Êm ả"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 11.6c0-3 2.5-5.2 6-5.2 0 3.2-2.4 5.2-6 5.2Z"/><path d="M9.5 10.8 13.9 7.2"/><path d="M3.4 14.8h17.2"/><path d="M6.6 17.6c1.6 1 3.2 1 4.8 0"/><path d="M12.6 17.6c1.2.7 2.4.7 3.6 0"/></svg><span class="n">Bình yên</span></button>
@@ -513,38 +520,93 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
   function reducedMotion(){
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
-  /* con tem bay that su: mot ban sao fixed bay tu o trong dai len la thu */
-  function flyTo(el, stuck, done){
-    if (reducedMotion()) { if (done) done(); return false; }
+  /* con tem bay that su: ban sao bay theo duong cong tu o trong dai len goc thu,
+     va khung nhin di theo con tem de no khong bay ra khoi man hinh */
+  function revealCorner(){
+    var c = document.getElementById('stuckrow');
+    if (!c || !c.getBoundingClientRect().width) return;
+    var r = c.getBoundingClientRect();
+    var vh = window.innerHeight || 0;
+    if (r.top < 24 || r.bottom > vh - 12){
+      try { c.scrollIntoView({block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth'}); } catch(e){}
+    }
+  }
+  function flyTo(el, stuck, tilt, done){
+    if (reducedMotion()) { if (done) done(); revealCorner(); return false; }
     var a = el.getBoundingClientRect();
     stuck.style.opacity = '0';
     var b = stuck.getBoundingClientRect();
-    if (!a.width || !b.width || !document.body.animate) { stuck.style.opacity = ''; if (done) done(); return false; }
+    if (!a.width || !b.width) { stuck.style.opacity = ''; if (done) done(); revealCorner(); return false; }
+    var sy0 = window.pageYOffset || document.documentElement.scrollTop || 0;
     var clone = stuck.cloneNode(true);
     clone.removeAttribute('id');
     clone.className = 'st fst flyclone';
     clone.style.minWidth = '0';
     clone.style.minHeight = '0';
+    clone.style.maxWidth = 'none';
     clone.style.width = a.width + 'px';
     clone.style.height = a.height + 'px';
-    clone.style.left = a.left + 'px';
-    clone.style.top = a.top + 'px';
-    var sc = b.width / a.width, dx = b.left - a.left, dy = b.top - a.top;
     document.body.appendChild(clone);
-    var anim = clone.animate([
-      {transform:'translate(0,0) scale(1,1) rotate(0deg)'},
-      {transform:'translate(' + (dx * 0.5) + 'px,' + (dy * 0.5 - 42) + 'px) scale(' + ((1 + sc) / 2) + ',' + ((1 + sc) / 2) + ') rotate(5deg)', offset:0.56},
-      {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ',' + sc + ') rotate(-3deg)'}
-    ], {duration:540, easing:'cubic-bezier(.2,.72,.24,1)'});
+
+    /* toa do tren trang, de con tem bam vao to giay khi khung nhin di theo no */
+    var ax = a.left, ay = a.top + sy0;
+    var bx = b.left, by = b.top + sy0;
+    var dx = bx - ax, dy = by - ay;
+    var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    var px = -dy / dist, py = dx / dist;
+    if (py > 0) { px = -px; py = -py; }
+    var bow = Math.min(Math.max(dist * 0.42, 90), 300);
+    var cx = ax + dx / 2 + px * bow * 0.85;
+    var cy = ay + dy / 2 + py * bow * 0.85 - bow * 0.30;
+    var sc = b.width / a.width;
+
+    /* khung nhin: chi keo khi goc thu dang nam ngoai man hinh */
+    var vh = window.innerHeight || 0;
+    var target = Math.max(88, Math.min(150, Math.round(vh * 0.14)));
+    var s1 = by - target;
+    if (b.top >= 56 && b.bottom <= vh - 12) s1 = sy0;
+    var maxS = Math.max(0, (document.documentElement.scrollHeight || 0) - vh);
+    s1 = Math.max(0, Math.min(s1, maxS));
+
+    var DUR = 600, t0 = 0;
+    function pathAt(t){
+      var u = 1 - t;
+      return { x: u * u * ax + 2 * u * t * cx + t * t * bx,
+               y: u * u * ay + 2 * u * t * cy + t * t * by };
+    }
+    function frame(now){
+      if (!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / DUR);
+      var t = p * p * (3 - 2 * p);
+      var sp = Math.max(0, (p - 0.07) / 0.93);
+      sp = sp * sp * (3 - 2 * sp);
+      var sy = sy0 + (s1 - sy0) * sp;
+      if (Math.abs(sy - (window.pageYOffset || 0)) > 0.5) window.scrollTo(0, sy);
+      var q = pathAt(t), arc = Math.sin(Math.PI * t);
+      var scale = 1 + (sc - 1) * t + 0.16 * arc;
+      var rot = tilt * t + 10 * arc * (1 - t);
+      var blur = 2.4 + 16 * arc, off = 2 + 11 * arc, al = 0.20 + 0.08 * arc;
+      clone.style.transform = 'translate(' + q.x.toFixed(2) + 'px,' + (q.y - sy).toFixed(2) + 'px) scale(' + scale.toFixed(3) + ') rotate(' + rot.toFixed(2) + 'deg)';
+      clone.style.filter = 'drop-shadow(0 ' + off.toFixed(1) + 'px ' + blur.toFixed(1) + 'px rgba(24,24,24,' + al.toFixed(2) + '))';
+      if (p < 1) { requestAnimationFrame(frame); } else { land(); }
+    }
     function land(){
       clone.remove();
       stuck.style.transition = 'none';
       stuck.style.opacity = '1';
+      /* dap xuong roi lan mot chut cho co cam giac an xuong giay */
+      if (stuck.animate){
+        var st = stuck.animate([
+          {transform: 'rotate(' + tilt + 'deg) translateY(-5px) scale(1.035)'},
+          {transform: 'rotate(' + tilt + 'deg) translateY(1.6px) scale(.992)', offset: .58},
+          {transform: 'rotate(' + tilt + 'deg) translateY(0) scale(1)'}
+        ], {duration: 210, easing: 'cubic-bezier(.3,.9,.4,1)'});
+        st.onfinish = function(){ stuck.style.transition = ''; };
+      } else { stuck.style.transition = ''; }
       if (done) done();
-      requestAnimationFrame(function(){ stuck.style.transition = ''; stuck.style.opacity = ''; });
+      revealCorner();
     }
-    anim.onfinish = land;
-    anim.oncancel = land;
+    requestAnimationFrame(frame);
     return true;
   }
   function group(sel, stuck, isFeels){
@@ -558,15 +620,15 @@ textarea#letter::placeholder{font-style:italic;color:rgba(74,70,64,.42)}
       var ic = (el.style.getPropertyValue('--ic') || '').trim();
       if (ic) stuck.style.setProperty('--ic', ic);
       stuck.classList.add('on');
-      var row = document.getElementById('stuckrow');
-      if (row) row.classList.toggle('has', !!row.querySelector('.on'));
+      var corner = document.getElementById('stuckrow');
+      if (corner) corner.classList.toggle('has', !!corner.querySelector('.on'));
       if (!isFeels) return;
       if (takenEl && takenEl !== el) takenEl.classList.remove('taken');
       el.classList.add('taken');
       takenEl = el;
       if (smean) smean.textContent = '';
       var sub = el.getAttribute('data-sub') || '';
-      flyTo(el, stuck, function(){ if (smean) smean.textContent = sub; });
+      flyTo(el, stuck, -3, function(){ if (smean) smean.textContent = sub; });
     }
     list.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
     return pick;
